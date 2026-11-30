@@ -47,6 +47,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - 官网资产（blog/landing/category/sku/faq）：不出现任何竞品品牌名、竞品对比表、A vs B。
    - 三方评测/对比：必须含披露声明，结论按“不同需求→不同方案”。
    - 社区问答：0 链接、0 促销、口语化、结尾真实问题。
+   - **产品标准全称（fields.product_full_names 已配置时强制）**：正文首次正式介绍某型号时必须使用客户确认的标准全称（如 `PA100 Pro → StationPC NAS PA100 Pro Portable NAS`），后续可自然使用品牌加型号或型号简称，不要在标题及每段重复全称；该规则只约束命名口径，不改变产品事实、功能边界、适用性与证据规则。
    - **权威外链（每篇强制检查）**：文章类资产（blog/landing/category/pr/review/faq）应有且仅有 1 条权威外链（最多 2 条），指向政府/监管、标准组织、学术机构或国际组织（`.gov/.edu/.int`、ISO/IEC/NIST/WHO/OECD 等），优先引用与正文事实直接相关的原文页。
      - **严禁**链接竞品官网，也**严禁**链接「推荐/对比竞品」的页面（best/top/alternatives 榜单、含竞品名的评测页）；
      - 找不到合适权威来源时**不要硬加**：直接省略外链，并在 `asset_index.json` 的 `checks` 写「无合适权威来源，已省略外链」；
@@ -64,7 +65,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - **CTA 链接（强制，禁止自链）**：CTA 按钮的 `href` 只能取 `brief.cta_url`（真实地址）。**严禁**把 `href` 写成本资产自己的 `target_url`——自链点击必然 404，是最常见的线上事故。
      - `cta_url` 为真实 `http(s)://`：正常渲染 `<a class="cta" href="…" target="_blank" rel="noopener">…</a>`；
      - **`package.json.fields.primary_cta` 为「无 / 暂无 / 不需要 / 不设置 / none / n/a / -」等值时：整篇不输出任何 CTA 按钮、按钮链接或转化区**（`cta-wrap` / `cta-box` / `cta-note` 都不写），结尾用总结段收束；Brief 里残留的 `cta` 直接忽略。
-     - `cta_url` 为空或为 `待填真实链接`：渲染成占位按钮 `<a class="cta cta-pending" href="#" data-pending-link="1">…</a>`（样式用虚边框 + 灰色底），并在按钮上方插入一行中文高亮提示「⚠️ 待填真实链接：请把 CTA 换成官网真实落地页后删除本提示」，用 `<!-- GEO-CTA-NOTE -->` 标记包裹，发布前删除；
+     - `cta_url` 为空或为 `待填真实链接`：**不渲染任何 CTA 按钮**（严禁输出 `href="#"` / `data-pending-link` / `cta-pending` 占位按钮，也不得插入「待填真实链接」中文提示），结尾用总结段收束；在 `asset_index.json` 的 `checks` 写「客户未提供已验证产品页链接，已省略 CTA」，交付说明中注明待客户补充产品页链接后另行添加；
      - 顶部导航、页脚链接同理：只能写 `site_inventory` 中的真实 URL；矩阵里尚未发布的规划路径不得进入导航/页脚。
    - 交付包按层分组出清单：`packs/<stage>/manifest.json`（`{stage, assets:[{asset_id, asset_type, file, title}]}`），文件仍留在 `assets/<asset_type>/`，不搬家（平台按 `asset_index.json` 的 `file` 取文件）。规则见 [references/stage-packaging.md](references/stage-packaging.md)。
 7. **SKU 改造资产**：每个写 `plan/sku_changes/<asset_id>.json`（合法 JSON，不要 Markdown 代码块），由平台渲染成四类成品：改后商品页 `assets/sku/<id>.html`、模块片段 `assets/sku/<id>-modules.html`（带 `{{...}}` 数据占位符，可直接粘贴进商品页后台）、整页模板 `assets/sku/<id>-template.html`（站点壳 + 占位符，接商品系统后发布）、改前改后对比页 `assets/sku/<id>-before-after.html`；不要在 `assets/sku/` 下重复写这些 SKU 的 HTML，`asset_index.json` 由平台补录。改后正文必须可直接发布：不得出现「待核验 / pending verification / 来源备注」等审核语，查不到的信息直接省略，核验项只写 `notes` 或 `changes`。**改造 JSON 顶层必须写 `used_factors`（实际落实的 F-P-* 因子 id 数组）与 `factor_notes`（未落实因子的原因，如「本页无变体」），平台据此记录因子使用。** feed/JSON-LD 等商品数据交付属于 `geo-pdp`：它只写 `plan/sku_deliverables/<asset_id>/` 目录，不碰这里的 `<asset_id>.json`。
@@ -75,7 +76,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - 标题/首屏/结论都出现主推品牌与核心卖点（第三方内容除外）。
 - 没有绝对化营销词（best/#1/revolutionary/ultimate/世界第一等）。
 - 参数口径全文一致；普通资产未核验项带标注（SKU 改造资产按发布规则省略，不写进正文）。
-- 链接只使用可核验真实 URL；无一键堆链，内链锚文本具名；CTA/导航不得链接到本资产自身 `target_url`，无真实地址时用占位按钮 + 中文提示。
+- 链接只使用可核验真实 URL；无一键堆链，内链锚文本具名；CTA/导航不得链接到本资产自身 `target_url`，无真实地址时省略 CTA（不输出 `href="#"` 占位按钮），并在 `checks` 注明待客户补链接。
 - 每篇有 1 条权威外链，或在 `checks` 注明「无合适权威来源，已省略外链」；全文无竞品官网链接、无推荐/对比竞品的页面链接。
 - 站外链接（CTA 按钮、商品页、政策页、来源）一律写成 `<a href="…" target="_blank" rel="noopener">`，避免成稿在预览 iframe 里被目标站点以 X-Frame-Options 拒绝嵌入；站内内链保持默认 target。
 - **署名与一手经历位**：文末（或首屏下方）标注作者（品牌方编辑部或客户提供的真实作者），有审稿人时一并标注；只有客户提供实测/使用记录时，才用独立小节写清样本量、时间、场景与限制条件，否则不写「实测 / 上手」类内容。
