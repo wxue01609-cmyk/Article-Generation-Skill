@@ -106,6 +106,12 @@
         "description": "主转化动作，如 Buy now"
       },
       {
+        "name": "product_full_names",
+        "type": "string",
+        "required": false,
+        "description": "产品标准全称，每行一个：型号简称 → 标准全称。正文首次正式介绍该型号时必须用标准全称，后续可简称。如：PA100 Pro → StationPC NAS PA100 Pro Portable NAS"
+      },
+      {
         "name": "source_urls",
         "type": "string",
         "required": false,
