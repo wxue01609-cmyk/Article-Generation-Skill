@@ -18,7 +18,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - `source/`：用户提供的待改造页面（`index.json` + `page-NN/page.html` / `page.txt` / `meta.json`），仅带 `source_page` 的 sku 资产使用
 - 矩阵 item 的 `reference_citations`：AI 实际引用的同层页面摘要（结构/证据参考，禁止照抄原文句子；官网资产不由此引入竞品品牌名）
 - 矩阵 item 的 `factors` / `authority_actions`：本层重点因子与权威建设动作（取自 `factor_library.json`）；成稿必须逐条落实，不得只写进 brief 不执行
-- `factor_library.json`（优先平台根目录实时库；青蛙端读系统提示词 agent.md 末尾内置的「因子库数据」块（与本地实时库同源，全阶段可读）；本地无独立文件时直接读平台根目录实时库，禁止自造因子定义）：按 Brief `factors` 的 id 取该因子的 `definition` / `check` / `action`，成稿按 `check` 自检落点，禁止只看 id 猜要求；矩阵 item 已带 `factor_details` 时以它为准（不必再找文件）
+- `factor_library.json`（优先平台根目录实时库；青蛙端读 agent.md 末尾「因子库数据」块；本地无独立文件时直接读平台根目录实时库，禁止自造因子定义）：按 Brief `factors` 的 id 取该因子的 `definition` / `check` / `action`，成稿按 `check` 自检落点，禁止只看 id 猜要求；矩阵 item 已带 `factor_details` 时以它为准（不必再找文件）
 
 ## 执行步骤
 1. 读取矩阵，筛选 `selected_asset_ids`；无该字段时生成全部 item。**再按 `selected_stages` 过滤**：只保留 `stage` 命中的 item（其 `secondary_stage` 不另起资产，只在该资产正文里带一句 + 内链）。
@@ -26,7 +26,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 3. 每个资产按 [references/asset-specs.md](references/asset-specs.md) 的类型模板成稿，严格遵守 brief：
    - 标题、角度、H 结构、要点顺序、CTA、内链锚文本不得偏离 brief；确需调整时在 `asset_index.json` 的 `checks` 里说明。
    - `word_count` ±20% 内；FAQ 问题保留原问句。
-   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先取 item.factor_details 里的 `check`）自检是否真的做到；`authority_actions` 逐条执行，无法执行时在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的必须写进 `checks` 说明，不得静默跳过。若同批 ≥3 篇因子组合完全相同，自查是否同诉求；不同诉求同一组合的，按 brief 的 `factor_reason` 调整各篇重点段落。`authority_actions` 里的具体动作数据查不到，就在 `checks` 里注明「数据待核验」，正文不写，不得编造。
+   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先取 item.factor_details 里的 `check`）自检是否真的做到；`authority_actions` 逐条执行，无法执行时在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的必须写进 `checks` 说明，不得静默跳过。若同批 ≥3 篇因子组合完全相同，自查是否同诉求；不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 里的具体动作数据查不到，就在 `checks` 里注明「数据待核验」，正文不写，不得编造。
    - **互链开关**：若 `package.json.fields.internal_links` 以「否」开头（客户选择不做文章互链），正文禁止出现任何指向本次生成资产的站内内链，也不要自行编造 `/blog/...`、`/landing/...` 等站内路径；需要提及其他文章时只写文字不加 `<a>`；外部真实链接与 `site_inventory` 真实页不受影响。
    - 内链只允许指向三类目标：本次生成（`selected_asset_ids` 内且产出 `assets/<type>/<id>.html`）的站内资产、`site_inventory` 里真实存在的站内页面、真实 https 外部页；Brief 中指向未勾选/未生成、且不在 `site_inventory` 的规划路径一律不写（平台会在成稿后统一清洗，避免死链）。
    - 官网内容类资产（blog / landing / category / faq）正文至少带 1 条指向 `site_inventory` 真实页面的官网链接（首页/产品页/服务页均可，锚文本具名），用于强化站内权威与转化路径；社区问答仍按 0 链接执行；没有 `site_inventory` 时省略，不得用未发布路径凑数。
@@ -38,8 +38,9 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - `whitelist`（白名单词）命中时不算 wrong 词误报；备注方括号里的中文含义（如【共管公寓】）出现却没用白名单词时，改用 `whitelist` 里的说法；
    - 本地化只改说法、单位、案例与本地引用，产品事实、参数、价格、证据规则不变。
 
-4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台会在成稿后做代码级数字比对，不通过直接判失败。`待核验` 只允许出现在 Brief 或 `checks` 备注里，**正文不得出现「待核验 / pending verification / 来源备注」等审核语**；正文只写事实表能核到的数字与断言，查不到就改定性或省略；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。
+4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台会在成稿后做代码级数字比对，不通过直接判失败。`待核验` 只允许出现在 Brief 或 `checks` 备注里，**正文不得出现「待核验 / pending verification / 来源备注」等审核语**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。
 4.5 **定性断言同样受事实约束**：USB/Type-C 供电、硬接线、内置电池、投屏/CarPlay、吸盘/后视镜/背胶支架、内置 GPS、四路/三路/双录 —— 事实表对应字段（`power` / `mount` / `gps` / `carplay` / `cameras`）没有该取值时不得写；否定表述（`does not support …` / 不支持）不算违规。
+4.6 **表述严谨性（谁说的？什么条件下成立？是否只有一种表现？有无平台例外？）**：不替读者断言需求；承诺前写明前提；用 may/can/depend on 替代 always/never/definitely 绝对句；平台兼容性写清例外。细则见 agent.md「硬性禁令」。
    - 型号核心字段命中 < 5 项时（事实表 `param_capable=false`），本篇只写定性描述，不写任何具体参数。
    - 平台成稿后会跑代码级数字比对 + 定性断言比对（`qa/facts_check.json`），命中即判失败。
 
@@ -69,7 +70,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
      - `cta_url` 为空或为 `待填真实链接`：**不渲染任何 CTA 按钮**（严禁输出 `href="#"` / `data-pending-link` / `cta-pending` 占位按钮，也不得插入「待填真实链接」中文提示），结尾用总结段收束；在 `asset_index.json` 的 `checks` 写「客户未提供已验证产品页链接，已省略 CTA」，交付说明中注明待客户补充产品页链接后另行添加；
      - 顶部导航、页脚链接同理：只能写 `site_inventory` 中的真实 URL；矩阵里尚未发布的规划路径不得进入导航/页脚。
    - 交付包按层分组出清单：`packs/<stage>/manifest.json`（`{stage, assets:[{asset_id, asset_type, file, title}]}`），文件仍留在 `assets/<asset_type>/`，不搬家（平台按 `asset_index.json` 的 `file` 取文件）。规则见 [references/stage-packaging.md](references/stage-packaging.md)。
-7. **SKU 改造资产**：每个写 `plan/sku_changes/<asset_id>.json`（合法 JSON，不要 Markdown 代码块），由平台渲染成四类成品：改后商品页 `assets/sku/<id>.html`、模块片段 `assets/sku/<id>-modules.html`（带 `{{...}}` 数据占位符，可直接粘贴进商品页后台）、整页模板 `assets/sku/<id>-template.html`（站点壳 + 占位符，接商品系统后发布）、改前改后对比页 `assets/sku/<id>-before-after.html`；不要在 `assets/sku/` 下重复写这些 SKU 的 HTML，`asset_index.json` 由平台补录。改后正文必须可直接发布：不得出现「待核验 / pending verification / 来源备注」等审核语，查不到的信息直接省略，核验项只写 `notes` 或 `changes`。**改造 JSON 顶层必须写 `used_factors`（实际落实的 F-P-* 因子 id 数组）与 `factor_notes`（未落实因子的原因，如「本页无变体」），平台据此记录因子使用。** feed/JSON-LD 等商品数据交付属于 `geo-pdp`：它只写 `plan/sku_deliverables/<asset_id>/` 目录，不碰这里的 `<asset_id>.json`。
+7. **SKU 改造资产**：每个写 `plan/sku_changes/<asset_id>.json`（合法 JSON，不要 Markdown 代码块），由平台渲染成四类成品：改后商品页 `assets/sku/<id>.html`、模块片段 `assets/sku/<id>-modules.html`（带 `{{...}}` 数据占位符，可直接粘贴进商品页后台）、整页模板 `assets/sku/<id>-template.html`（站点壳 + 占位符，接商品系统后发布）、改前改后对比页 `assets/sku/<id>-before-after.html`；不要在 `assets/sku/` 下重复写这些 SKU 的 HTML，`asset_index.json` 由平台补录。改后正文必须可直接发布：查不到的信息直接省略，核验项只写 `notes` 或 `changes`。**改造 JSON 顶层必须写 `used_factors`（实际落实的 F-P-* 因子 id 数组）与 `factor_notes`（未落实因子的原因，如「本页无变体」），平台据此记录因子使用。** feed/JSON-LD 等商品数据交付属于 `geo-pdp`：它只写 `plan/sku_deliverables/<asset_id>/` 目录，不碰这里的 `<asset_id>.json`。
 8. 每个资产独立完整、禁止截断；写完后输出 `::STAGE:polish::` 与一行 `asset_index.json` 路径；有 SKU 改造资产时额外输出 `::STAGE:sku_rewrite::`。
 9. **质检与回流**：内容建设成稿必须走 geo-polish 的「全链路质检」模式（见 `geo-polish`），产出 `polish_report.json`；blocking 项清零后再交 `geo-diagnose` 做回流比对，规则见 [references/reflow.md](references/reflow.md)。
 
@@ -81,7 +82,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - 每篇有 1 条权威外链，或在 `checks` 注明「无合适权威来源，已省略外链」；全文无竞品官网链接、无推荐/对比竞品的页面链接。
 - 站外链接（CTA 按钮、商品页、政策页、来源）一律写成 `<a href="…" target="_blank" rel="noopener">`，避免成稿在预览 iframe 里被目标站点以 X-Frame-Options 拒绝嵌入；站内内链保持默认 target。
 - **署名与一手经历位**：文末（或首屏下方）标注作者（品牌方编辑部或客户提供的真实作者），有审稿人时一并标注；只有客户提供实测/使用记录时，才用独立小节写清样本量、时间、场景与限制条件，否则不写「实测 / 上手」类内容。
-- 语言全部为 `article_language`（缺省英文；选中文时按简体/繁体输出），不得混排其它语言。
+- 语言全部为 `article_language`（缺省英文；选中文按简/繁），不得混排其它语言。
 - 字数达标；FAQ 原问句保留。新建 SKU 页（无 `source_page`）：正文（不含导航/页脚/规格表）按 brief 的 `word_count` ±20%，建议 ≤400 词；不要写成 700+ 词的落地页。字数超限视为未达标，写完后回读 brief 核对。
 - HTML 完整闭合，浏览器直接打开即可发布；无外链依赖、无 Markdown 残留（`**`、`| 表格 |` 等）。
 - 改造类 SKU：`changes` ≥6 条，`before` 必须引用抓取原文（缺失写“（页面无此模块）”），`after` 为实际改后文案，`problem` 说明解决的问题；参数表不得出现“待核验”行。
