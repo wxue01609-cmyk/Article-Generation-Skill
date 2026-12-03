@@ -52,6 +52,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
      - **严禁**链接竞品官网，也**严禁**链接「推荐/对比竞品」的页面（best/top/alternatives 榜单、含竞品名的评测页）；
      - 找不到合适权威来源时**不要硬加**：直接省略外链，并在 `asset_index.json` 的 `checks` 写「无合适权威来源，已省略外链」；
      - 外链锚文本必须具名（如 "NIST Cybersecurity Framework"），不得写 "click here"；一律 `target="_blank" rel="noopener"`。平台成稿后会跑代码级检查（`qa/link_check.json`），竞品链接直接判失败。
+     - **官网/商品页链接不算权威外链**（客户自有域名按站内链接处理）；缺权威外链且 `checks` 未注明省略原因时，出口闸按 blocking 判失败——宁可省略并在 checks 注明，也不要拿官网商品链接冒充。
 6. 输出文件（普通资产唯一交付物是 HTML，不是 Markdown）：
    - 每个资产写 `assets/<asset_type>/<asset_id>.html`：完整可发布页面，必须包含 `<!doctype html>`、`<html>`、`<head><meta charset><meta name="viewport"><title><style>…</style></head>`、`<body>`。
    - **head 结构化字段（强制）**：`<head>` 还必须包含 `<meta name="description">`、`<link rel="canonical" href="最终发布绝对URL">`（`target_url` 是相对路径时拼 `site_domain` 或 `site_inventory` 的域名；两者都没填时平台会从本次采样里的自有域名推断，仍取不到才省略并记提示）、`og:title` / `og:description` / `og:type` / `og:url`、`<meta name="author">`、`article:published_time` / `article:modified_time`，以及 `Article` JSON-LD（headline / description / datePublished / dateModified / author / publisher / inLanguage）；正文有 FAQ 区块时再加 `FAQPage` JSON-LD，`mainEntity` 必须覆盖页面上全部可见问答（一组一条），问答文字必须与页面可见内容一致；只写第一条会被质检判为 blocking。平台成稿后会做代码校验（`qa/结构化检查.md`），新任务缺项直接阻断。
