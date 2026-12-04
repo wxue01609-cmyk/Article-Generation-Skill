@@ -69,6 +69,8 @@
 
 ## 字段约束
 - `intent` 只能取：informational / commercial / transactional / navigational / support / community / news / local
+- `question_type` / `core_object` / `constraints` / `answer_form` / `query_answer`：意图结构解析（步骤 2.1）必填；`core_object` 必须直接来自 `primary_query` 的宾语；`constraints` 只作筛选维度不得作主题；`query_answer` 是成稿首段直答与质检意图关的基准（官网资产=无竞品版）
+- 竞品口径：官网资产（blog/landing/category/sku/faq）禁止任何竞品信息（品牌名/平台名/竞品对比/“其他平台”推荐）；目录型 query（which websites/apps/where can I…）的完整答案只落 `thirdparty_pr` / `thirdparty_review` / `qna`
 - `stage` 只能取：ai_exposure / pdp / conversion（转化路径三层：AI曝光 / 对比决策 / 转化层）；`secondary_stage` 同三值之一或省略（null 时省略），不得等于 `stage`
 - `funnel` 只能取：TOFU / MOFU / BOFU / Retention
 - `priority` 只能取：P0 / P1 / P2

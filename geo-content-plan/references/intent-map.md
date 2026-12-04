@@ -39,3 +39,16 @@
 - `["starts with 'how to'", "no purchase modifier"]`
 - `["brand name + 'price'"]`
 禁止只写“根据语义判断”。
+
+## 意图结构解析（步骤 2.1 必做，写入 item）
+| 字段 | 说明 | 示例（Which websites list new launch condos in Singapore under S$1.5 million?） |
+|---|---|---|
+| question_type | 问题形态：which/what/how/why/where/compare/price/buy | which |
+| core_object | 用户要的答案对象（取自 query 宾语） | websites that list new launch condos under S$1.5 million |
+| constraints | 修饰条件数组，只作筛选维度 | ["Singapore", "new launch", "S$1.5 million"] |
+| answer_form | 答案形态：list / tutorial / compare / definition / spec / buy | list |
+| query_answer | 一句话英文直答模板（成稿首段同义复述基准；官网=无竞品版） | New-launch condos under S$1.5 million can be found through Singapore property portals and on Housebell's new-launch channel with a price filter. |
+
+硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；把 `constraints` 当主题（如把「预算 S$1.5M」当主题、全文不提 websites）的 item 无效，必须重写。
+- answer_form 与 outline 绑定：list→平台/选项清单结构；tutorial→步骤；compare→对比维度表；definition→定义+边界；spec→参数表；buy→转化路径与真实入口。
+- 目录型 query（which websites/apps/where can I…）的 `query_answer` 需点名平台时，资产只落 `thirdparty_pr` / `thirdparty_review` / `qna`；官网资产用无竞品版（仅自家+品类化表述）。

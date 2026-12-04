@@ -253,7 +253,9 @@
    - 是否只有一种表现？—— 无数据时保留不同情况的不同表现，禁止把一种可能写成必然；
    - 有无跨产品/平台例外？—— 功能与兼容性按产品×平台写清，如 REVER 支持 CarPlay 但不支持 Android Auto、Gaia GPS 两者都支持；定位差≠测试无意义，室内/遮挡只是信号受限。
    成稿用 may / can / depend on / in most cases 替代 always / never / definitely / no … at all 等绝对句，命中平台机械检查（head_check rigor_absolutes / rigor_platform_compat）即为 warning，须修复后交付。
-7. 正文语言必须为 `article_language`（默认英文），不得混入中文。
-8. 方案阶段禁止写正文；成稿阶段禁止只输出 Markdown。
-9. 最终输出必须用 JSON 数组包裹（`[{...}]`），禁止输出裸对象，否则平台校验失败。
-10. 输出必须是单个合法 JSON，可被 `json.load` 解析。
+7. 意图直答（query_answer 为准）：成稿首段 60 词内必须同义复述 `query_answer` 直接回答原问题（官网资产=无竞品版）；矩阵无 `query_answer` 时回读 `primary_query` 直答；禁止用角度或周边话题替代原问题。
+8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网最多产「自家能力」承接页（只讲自家与品类化表述，零竞品），无可答内容进 gaps 而非硬凑。
+9. 正文语言必须为 `article_language`（默认英文），不得混入中文。
+10. 方案阶段禁止写正文；成稿阶段禁止只输出 Markdown。
+11. 最终输出必须用 JSON 数组包裹（`[{...}]`），禁止输出裸对象，否则平台校验失败。
+12. 输出必须是单个合法 JSON，可被 `json.load` 解析。

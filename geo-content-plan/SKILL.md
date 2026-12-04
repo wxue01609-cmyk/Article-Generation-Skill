@@ -29,6 +29,8 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - 无 `research/` 产物时，读任务输入里的 `agent_params.persona_json`（青蛙通道由平台内联同一份产物，含 persona/questions/coverage summary）；两者都没有才跳过本节，回到按词包直接规划。
 1. **清洗 query**：`keyword_pack` 每行一条；`topics` 提供主题归属；按大小写/单复数/标点归一后去重，问句保留原始问法。
 2. **意图分类**：逐条按 [references/intent-map.md](references/intent-map.md) 判定，必须写 `intent_signals`（词面证据）与 `confidence`。
+2.1 **意图结构解析（每条 query 必做，写入 item）**：拆解 `primary_query`，输出 `question_type`（which/what/how/why/where/compare/price/buy）、`core_object`（用户真正要的答案对象，取自 query 宾语）、`constraints`（修饰条件数组：预算/距离/房型/学区等，只作筛选维度）、`answer_form`（list/tutorial/compare/definition/spec/buy，outline 按形态组织）、`query_answer`（一句话英文直答模板，覆盖 core_object 与 constraints）。硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；把 `constraints` 当主题、丢 `core_object` 的 item 无效，必须重写。字段规则与示例见 [references/intent-map.md](references/intent-map.md)。
+2.2 **竞品口径（客户硬性要求，官网零竞品）**：官网资产（blog/landing/category/sku/faq）任何情况禁止竞品品牌名、竞品平台名、竞品对比与“其他平台”推荐。当 `query_answer` 需要点名第三方平台/竞品才能回答（目录型：which websites/apps/where can I…）：完整答案资产只落 `thirdparty_pr` / `thirdparty_review` / `qna`（允许点名平台）；官网最多产「自家能力」承接页（只讲自家与品类化表述，零竞品）；官网无可答内容则只落三方或进 `gaps`，禁止在官网硬凑。
 3. **节点归属（stage）**：逐条把 query 归到三层（`ai_exposure` AI曝光 / `pdp` 转化层 / `conversion` 对比决策）。存在 `plan/path_plan.json` 时直接用其 `stage` / `secondary_stage`；缺失时按 [references/stage-map.md](references/stage-map.md) 就地打标（1 主节点 + 1 次节点，次节点可 null）。stage 只决定「在哪层发力」，不替代渠道落位。
 4. **聚合 cluster**：同实体 + 同意图 + 同主题合并；一个 query 只能有一个 `primary_query` 归属。**每个 item 必须写 `cluster`**（同主题聚合标识，建议「主实体-主题」），平台按它做规模化检查。
    - **规模化红线**：同一 `cluster` 最多 2 篇（1 篇 pillar + 1 篇 supporting）。同 cluster 超过 2 条 query 时，必须合并进同一资产的 `secondary_keywords` 或正文小节，禁止按 query 变体（同义改写、长尾堆叠）批量造页。
@@ -119,6 +121,8 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 - `asset_budget` 是资产总数上限；超预算按 P0→P2 截断，剩余 query 进 `gaps`，`reason` 写 `budget`。预算不足以同时满足篇数下限时，先保 `article_count`，再压缩其它资产，禁止为了凑资产数顶破预算。
 - `article_count` 是可发布文章数量下限：只有文章类资产（blog / landing / category / thirdparty_pr / thirdparty_review / qna / social / ecommerce / faq）计入文章数，SKU 改造不计；规划时先保证文章类资产数 ≥ `article_count`（不足时把低价值非文章 query 改落为文章类；启用类型中没有文章类可用的，在 `risk_notes` 说明），再在预算内补其它资产。
 - 对比/替代/review 类只允许落三方媒体；官网只能写类别级判断标准，不点名竞品。**官网不做任何形式的竞品对比页——包括有证据的客观对比（即使逐项参数有真实来源，也不允许在官网点名竞品）**；坚持该口径，避免官网对比内容被 AI 当作竞品对比来源。
+- **意图直答（硬性）**：每条 item 必须带 2.1 的意图结构字段；`angle` 与 `title` 直接回答 `core_object` / `query_answer`，把 `constraints` 当主题、丢失 `core_object` 的 item 无效，必须重写。
+- **竞品口径（客户硬性要求）**：官网资产零竞品信息；目录型 query（which websites/apps/where can I…）的完整答案只落三方/社区资产，官网最多产「自家能力」承接页（零竞品），不满足就进 `gaps`，禁止为凑数在官网写答非所问内容。
 - query 含问号或疑问词时，原问句必须进入对应 Brief 的 `query_text` 或 FAQ 问题列表。
 - 给了 URL 不等于必须改造：只有页面与 query 的产品/型号匹配时才挂 `source_page`；不匹配就在 `risk_notes` 说明并放弃使用该页面。
 - JSON 必须闭合、可被 `json.load` 解析；不要用 markdown 代码块包裹，不要写注释。

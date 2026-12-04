@@ -95,6 +95,13 @@ th { background: #f6f8fa; font-weight: 600; }
 - 否定表述（`does not support …` / 不支持 / 无法）不判违规；事实表为空且正文无高危数字时只记 warning，不算通过。
 - **CTA 关闭核对**：`fields.primary_cta` 为「无/暂无/不需要/不设置」等值时，正文出现任何 CTA 按钮（`class` 含 `cta`）、`cta-wrap`/`cta-box` 转化区或「Shop now / Buy now / Book a demo / Contact us」类行动号召 → blocking，必须删除后重跑该层。
 
+### 第 0.6 关 · 意图直答（先于五关，逐篇核）
+逐篇对照 matrix item 的 `query_answer`（无则用 `primary_query`）核验：
+- 首段 60 词内是否同义复述并直接回答原问题；只讲周边话题、把修饰条件当主题、丢核心宾语（如问「哪些网站」全文没提网站）→ `blocking`「答非所问」，按 `query_answer` 重写首段与 outline。
+- 标题与正文一致性：标题承诺的内容正文必须覆盖；整体偏离 → `blocking`，轻微缺漏 → `warning`。
+- 官网资产（blog/landing/category/sku/faq）：正文/标题/CTA 出现竞品品牌名、竞品平台名、“其他平台”推荐 → `blocking`（客户硬性要求；平台按 `known_competitors` 机械拦截，模型同样自查）。
+- 目录型 query（which websites/apps/where can I…）：资产必须为 `thirdparty_pr` / `thirdparty_review` / `qna`；若落在官网资产且点名平台 → `blocking`，改资产类型或按官网无竞品版重写。
+
 ### 3.5 因子核验与打分卡（先于五关跑，按因子库逐条核验）
 读取 `factor_library.json`（优先平台根目录实时库；青蛙端读系统提示词 agent.md 末尾内置的「因子库数据」块（与本地实时库同源，全阶段可读）；本地无独立文件时直接读平台根目录实时库，禁止自造因子定义），只对「本层因子 + 全局因子」逐条核验（矩阵 item 带 `factor_details` 时以其 `check` 为准，不必再找文件）：
 1. **准入因子（`admission_factors`，一票否决）**：a-01 核心 claim 全部 verified 且可发布（查证据账本；平台会在成稿收尾自动用「抓取事实表 + 客户知识库」生成最小账本。**未建账本时：正文含具体数字/政策/认证 → `blocking`；纯定性 → `not_applicable`**，并在报告标 `ledger_missing=true`）；a-02 官网类资产零竞品点名；a-03 正文零照抄（引用 excerpt 比对）；a-04 无禁用 claim / 合规限制；a-05 页面可抓取（**仅对已存在页面**：site_audit 200 且无 noindex/robots 拦截；本次新写、尚未发布的资产记 `not_applicable`，发布后再回测）；a-06 电商参数/价格可追溯到账本（无账本但改后属性写了参数/价格 → `blocking`；没有任何参数与价格时才记 `not_applicable`，缺失字段一律留空）。任一失败 → `blocking`，写进 `factor_audit.admission`，该资产不得交付。
