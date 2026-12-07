@@ -102,6 +102,15 @@ th { background: #f6f8fa; font-weight: 600; }
 - 官网资产（blog/landing/category/sku/faq）：正文/标题/CTA 出现竞品品牌名、竞品平台名、“其他平台”推荐 → `blocking`（客户硬性要求；平台按 `known_competitors` 机械拦截，模型同样自查）。
 - 目录型 query（which websites/apps/where can I…）：资产必须为 `thirdparty_pr` / `thirdparty_review` / `qna`；若落在官网资产且点名平台 → `blocking`，改资产类型或按官网无竞品版重写。
 
+同关补查（A–G 类）：
+- **A 企业事实无证据**：企业级断言（我们测试过 / 采用某标准 / 通过认证 / 平台核验流程）必须带 `data-evidence` 指向账本 verified+approved claim；无报告/官方页/说明书 → `blocking`。用「同行都做」替本品牌背书 → `blocking`。
+- **B 精确操作无出处**：按键映射、图标位置、长按秒数、菜单路径必须写清「型号 + 界面（原车/主机/手机 App）+ 来源」；缺来源或缺界面 → `blocking`「操作无出处」；文末「不同型号可能不同」不豁免。
+- **C 核实推给读者**：「请确认/请核实/请比较/check with」后必须紧跟官方链接、编号步骤或成功/失败判据；三样全无 → `blocking`，改成停靠状态下的可执行流程。
+- **D 标题大于交付**：标题承诺 checklist/guide/steps/检查/清单/指南，正文却没有对应检查项、步骤或表格 → `blocking`，改标题或补结构。
+- **E 重复与归属**：多篇共用同一模板（先定义需求→再核实→不要假设）、同组技术结论重复、与站内已有文章重叠仍另发 → `warning`；判断重复看用户问题与结论，不看关键词；同一结论只在一篇展开，其余内链引用。
+- **F 第三方顾问口吻**：candidate / requirement / workflow / arrangement / stakeholder / procurement 等采购审查用语，及「该产品有吸引人的功能」「决定是否满足你的需求」这类外部评测口吻 → `warning`，改为官网直接对用户说话。
+- **G 新旧信息与泛化**：把历史批次、他型号参数外推到现售型号，系统版本/接口新旧说法冲突，「所有型号/全系/有该功能即可」式泛化 → `blocking`；必须写具体型号与年份或固件版本。
+
 ### 3.5 因子核验与打分卡（先于五关跑，按因子库逐条核验）
 读取 `factor_library.json`（优先平台根目录实时库；青蛙端读系统提示词 agent.md 末尾内置的「因子库数据」块（与本地实时库同源，全阶段可读）；本地无独立文件时直接读平台根目录实时库，禁止自造因子定义），只对「本层因子 + 全局因子」逐条核验（矩阵 item 带 `factor_details` 时以其 `check` 为准，不必再找文件）：
 1. **准入因子（`admission_factors`，一票否决）**：a-01 核心 claim 全部 verified 且可发布（查证据账本；平台会在成稿收尾自动用「抓取事实表 + 客户知识库」生成最小账本。**未建账本时：正文含具体数字/政策/认证 → `blocking`；纯定性 → `not_applicable`**，并在报告标 `ledger_missing=true`）；a-02 官网类资产零竞品点名；a-03 正文零照抄（引用 excerpt 比对）；a-04 无禁用 claim / 合规限制；a-05 页面可抓取（**仅对已存在页面**：site_audit 200 且无 noindex/robots 拦截；本次新写、尚未发布的资产记 `not_applicable`，发布后再回测）；a-06 电商参数/价格可追溯到账本（无账本但改后属性写了参数/价格 → `blocking`；没有任何参数与价格时才记 `not_applicable`，缺失字段一律留空）。任一失败 → `blocking`，写进 `factor_audit.admission`，该资产不得交付。

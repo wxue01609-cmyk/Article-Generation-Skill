@@ -26,8 +26,8 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 3. 每个资产按 [references/asset-specs.md](references/asset-specs.md) 的类型模板成稿，严格遵守 brief：
    - 标题、角度、H 结构、要点顺序、CTA、内链锚文本不得偏离 brief；确需调整时在 `asset_index.json` 的 `checks` 里说明。
    - `word_count` ±20% 内；FAQ 问题保留原问句。
-   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先取 item.factor_details 里的 `check`）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。若同批 ≥3 篇因子组合完全相同，自查是否同诉求；不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 里的具体动作数据查不到，就在 `checks` 里注明「数据待核验」，正文不写，不得编造。
-   - **互链开关**：若 `package.json.fields.internal_links` 以「否」开头，正文禁止出现任何指向本次生成资产的站内内链与编造的 `/blog/...`、`/landing/...` 路径；提及其他文章只写文字不加链接；外部真实链接与 `site_inventory` 真实页不受影响。
+   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先 item.factor_details.check）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。同批≥3篇因子组合相同时自查诉求，不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 数据查不到就在 `checks` 注明「数据待核验」，正文不写，不得编造。
+   - **互链开关**：若 `package.json.fields.internal_links` 以「否」开头，正文禁止指向本次生成资产的站内内链与编造 `/blog/...`、`/landing/...` 路径；提及其他文章只写文字不加链接；外部真实链接与 `site_inventory` 真实页不受影响。
    - 内链只允许指向三类目标：本次生成（`selected_asset_ids` 内且产出 `assets/<type>/<id>.html`）的站内资产、`site_inventory` 里真实存在的站内页面、真实 https 外部页；Brief 中指向未勾选/未生成、且不在 `site_inventory` 的规划路径一律不写（平台会在成稿后统一清洗，避免死链）。
    - 官网内容类资产（blog / landing / category / faq）正文至少带 1 条指向 `site_inventory` 真实页面的官网链接（首页/产品页/服务页均可，锚文本具名），用于强化站内权威与转化路径；社区问答仍按 0 链接执行；没有 `site_inventory` 时省略，不得用未发布路径凑数。
 3.5 **本地化执行（按目标市场，只改说法不改事实）**：读取 `locale_profiles.json`（优先平台根目录实时库；skill 内 `assets/locale_profiles.json` 兜底），按 `fields.target_market` 解析市场代码：
@@ -38,10 +38,11 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - `whitelist`（白名单词）命中时不算 wrong 词误报；备注方括号里的中文含义（如【共管公寓】）出现却没用白名单词时，改用 `whitelist` 里的说法；
    - 本地化只改说法、单位、案例与本地引用，产品事实、参数、价格、证据规则不变。
 
-4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台会在成稿后做代码级数字比对，不通过直接判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。
+4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。
 4.5 **定性断言同样受事实约束**：USB/Type-C 供电、硬接线、内置电池、投屏/CarPlay、吸盘/后视镜/背胶支架、内置 GPS、四路/三路/双录 —— 事实表对应字段（`power` / `mount` / `gps` / `carplay` / `cameras`）没有该取值时不得写；否定表述（`does not support …` / 不支持）不算违规。
 4.6 **表述严谨性（谁说的？什么条件下成立？是否只有一种表现？有无平台例外？）**：不替读者断言需求；承诺前写明前提；用 may/can/depend on 替代 always/never/definitely 绝对句；平台兼容性写清例外。细则见 agent.md「硬性禁令」。
 4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版），无则回读 `primary_query`；官网资产零竞品（含竞品平台名/“其他平台”表述），平台机械拦截。细则见 agent.md。
+4.8 **来源与交付**：企业断言须 data-evidence 指向账本；操作写清型号+界面+来源；核实句给链接/步骤/判据；标题承诺须正文交付；禁顾问口吻；版本写清型号年份。细则见 agent.md。
    - 型号核心字段命中 < 5 项时（事实表 `param_capable=false`），本篇只写定性描述，不写任何具体参数。
    - 平台成稿后会跑代码级数字比对 + 定性断言比对（`qa/facts_check.json`），命中即判失败。
 
@@ -82,9 +83,9 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - 每篇有 1 条权威外链，或在 `checks` 注明「无合适权威来源，已省略外链」；全文无竞品官网链接、无推荐/对比竞品的页面链接。
 - 站外链接（CTA 按钮、商品页、政策页、来源）一律写成 `<a href="…" target="_blank" rel="noopener">`，避免成稿在预览 iframe 里被目标站点以 X-Frame-Options 拒绝嵌入；站内内链保持默认 target。
 - **署名与一手经历位**：文末（或首屏下方）标注作者（品牌方编辑部或客户提供的真实作者），有审稿人时一并标注；只有客户提供实测/使用记录时，才用独立小节写清样本量、时间、场景与限制条件，否则不写「实测 / 上手」类内容。
-- 语言全部为 `article_language`（缺省英文；选中文按简/繁），不得混排其它语言。
+- 语言为 `article_language`（缺省英文），不得混排其它语言。
 - 字数达标；FAQ 原问句保留。新建 SKU 页（无 `source_page`）：正文（不含导航/页脚/规格表）按 brief 的 `word_count` ±20%，建议 ≤400 词；不要写成 700+ 词的落地页。字数超限视为未达标，写完后回读 brief 核对。
-- HTML 完整闭合，浏览器直接打开即可发布；无外链依赖、无 Markdown 残留（`**`、`| 表格 |` 等）。
+- HTML 完整闭合，可直接打开发布；无外链依赖、无 Markdown 残留（`**`、`| 表格 |` 等）。
 - 改造类 SKU：`changes` ≥6 条，`before` 必须引用抓取原文（缺失写“（页面无此模块）”），`after` 为实际改后文案，`problem` 说明解决的问题；参数表不得出现“待核验”行。
 - 带 `reference_citations` 的资产：正文可借鉴其标题层级组织与证据点类型（让文章更贴近 AI 正在引用的形态），但任何句子、列表、段落不得照搬引用页原文；与知识库冲突时以知识库为准。
 - 因子覆盖：`used_factors` 至少覆盖 Brief `factors` 的 2/3；未覆盖的因子在 `checks` 说明（例如本资产类型不适用），不得静默跳过。
