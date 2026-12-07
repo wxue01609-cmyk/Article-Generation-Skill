@@ -99,6 +99,7 @@ th { background: #f6f8fa; font-weight: 600; }
 逐篇对照 matrix item 的 `query_answer`（无则用 `primary_query`）核验：
 - 首段 60 词内是否同义复述并直接回答原问题；只讲周边话题、把修饰条件当主题、丢核心宾语（如问「哪些网站」全文没提网站）→ `blocking`「答非所问」，按 `query_answer` 重写首段与 outline。
 - 标题与正文一致性：标题承诺的内容正文必须覆盖；整体偏离 → `blocking`，轻微缺漏 → `warning`。
+- 直接回答块（代码 `head_check` 同步查）：H1 后第一个 H2 必须逐字等于 primary_query，其下 60 词内首句以品牌名/We/Our 主语作答；缺失 → `blocking`「缺直接回答块」。
 - 官网资产（blog/landing/category/sku/faq）：正文/标题/CTA 出现竞品品牌名、竞品平台名、“其他平台”推荐 → `blocking`（客户硬性要求；平台按 `known_competitors` 机械拦截，模型同样自查）。
 - 目录型 query（which websites/apps/where can I…）：资产必须为 `thirdparty_pr` / `thirdparty_review` / `qna`；若落在官网资产且点名平台 → `blocking`，改资产类型或按官网无竞品版重写。
 
@@ -109,7 +110,8 @@ th { background: #f6f8fa; font-weight: 600; }
 - **D 标题大于交付**：标题承诺 checklist/guide/steps/检查/清单/指南，正文却没有对应检查项、步骤或表格 → `blocking`，改标题或补结构。
 - **E 重复与归属**：多篇共用同一模板（先定义需求→再核实→不要假设）、同组技术结论重复、与站内已有文章重叠仍另发 → `warning`；判断重复看用户问题与结论，不看关键词；同一结论只在一篇展开，其余内链引用。
 - **F 第三方顾问口吻**：candidate / requirement / workflow / arrangement / stakeholder / procurement 等采购审查用语，及「该产品有吸引人的功能」「决定是否满足你的需求」这类外部评测口吻 → `warning`，改为官网直接对用户说话。
-- **F2 FAQ 生硬**：FAQ 问句必须逐字取自 query / `persona_json.questions` / 采样原始 query；答案用 you/your 直答。出现 `Commercial buyers commonly request`、`Procurement teams often request` 这类第三人称主语或采购审查腔 → `blocking`，按买家视角问句与第二人称答案重写后再交付。
+- **F2 FAQ 生硬 / 品牌缺位**：FAQ 问句必须逐字取自 query / `persona_json.questions` / 采样原始 query；答案首句用 We/Our 或品牌名作主语直接回答（如「We maintain batch-level traceability…」），其后可用 you/your 给建议。出现 `Commercial buyers commonly request`、`Procurement teams often request`、`You should look for` 这类第三人称/说教开头 → `blocking`（代码 `faq_not_brand_first`），按品牌自荐重写后再交付。
+- **F3 品牌绑定 / 内部来源 / 模糊量词 / CTA 缺位**：① 开头 80 词内既无品牌名也无 We/Our（第三方/社区资产豁免）→ `warning brand_binding`，补品牌主语；② 正文出现「根据知识库 / According to the provided product knowledge base」等内部来源指代 → `blocking meta_source_leak`，改成第一人称事实句；③ several tons / many tons / 数吨 / 大量 等模糊量词代替数字 → `warning vague_quantity`，没有数值就改定性并列入待确认；④ landing 且 `fields.cta_url` 有值而正文没有该链接按钮 → `warning cta_missing`（`primary_cta=无` 时不报），补渲染 CTA。
 - **G 新旧信息与泛化**：把历史批次、他型号参数外推到现售型号，系统版本/接口新旧说法冲突，「所有型号/全系/有该功能即可」式泛化 → `blocking`；必须写具体型号与年份或固件版本。
 
 ### 3.5 因子核验与打分卡（先于五关跑，按因子库逐条核验）

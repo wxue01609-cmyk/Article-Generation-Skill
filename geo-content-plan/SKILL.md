@@ -9,7 +9,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 输入 query 列表 + 企业/产品知识库，输出每个 query 的意图判定、渠道落位、资产类型、优先级与内容 Brief。**只做方案，不写正文**。
 
 ## 输入
-- `package.json` 的 `fields`：`topics` / `keyword_pack` / `company_name` / `business_type` / `industry` / `article_language` / `target_market` / `asset_types` / `asset_budget` / `article_count` / `content_goal` / `site_inventory` / `primary_cta` / `known_competitors`
+- `package.json` 的 `fields`：`topics` / `keyword_pack` / `company_name` / `business_type` / `industry` / `article_language` / `target_market` / `asset_types` / `asset_budget` / `article_count` / `content_goal` / `site_inventory` / `primary_cta` / `cta_url` / `known_competitors`
 - `plan/path_plan.json`（geo-path-plan 的转化路径编排，存在时直接采用；缺失且无采样时按 [references/stage-map.md](references/stage-map.md) 就地打标）
 - `fields.source_urls`：用户提供的待改造页面 URL（换行或逗号分隔，最多 5 个）；`fields.source_text`：抓取失败时手动粘贴的页面正文
 - `source/index.json`：抓取页面索引（`page` 序号、`status`、`final_url`、`title`、`issues`、`product`）；每个页面目录含 `page.txt`（可读正文 + 诊断）与 `meta.json`（参数表 / JSON-LD / 问题清单）
@@ -84,7 +84,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - 三方资产写 `external:TBD`，不编造站内路径。
 
 6.95 **CTA 与导航链接（强制，禁止自链）**：每个 item 额外给 `cta_url`（CTA 按钮要跳转的真实地址）：
-   - 优先级：`site_inventory` 里的真实页面 URL → `source_urls` 中抓取成功的真实页面 URL → 知识库/客户明确提供的 URL；
+   - 优先级：`fields.cta_url`（客户在表单填写的 CTA 链接）→ `site_inventory` 里的真实页面 URL → `source_urls` 中抓取成功的真实页面 URL → 知识库/客户明确提供的 URL；
    - **禁止** `cta_url` 等于本资产自己的 `target_url`（自链点击必然 404），也禁止指向矩阵里尚未发布的规划路径；
    - 找不到真实地址时写 `待填真实链接`，并在 `risk_notes` 注明「CTA 需客户补真实落地页」；
    - 顶部导航与页脚链接同理：只能使用 `site_inventory` 中的真实 URL；矩阵内未发布的规划路径不得进入导航/页脚，最多作为正文内链锚文本；
@@ -124,6 +124,8 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 - `article_count` 是可发布文章数量下限：只有文章类资产（blog / landing / category / thirdparty_pr / thirdparty_review / qna / social / ecommerce / faq）计入文章数，SKU 改造不计；规划时先保证文章类资产数 ≥ `article_count`（不足时把低价值非文章 query 改落为文章类；启用类型中没有文章类可用的，在 `risk_notes` 说明），再在预算内补其它资产。
 - 对比/替代/review 类只允许落三方媒体；官网只能写类别级判断标准，不点名竞品。**官网不做任何形式的竞品对比页——包括有证据的客观对比（即使逐项参数有真实来源，也不允许在官网点名竞品）**；坚持该口径，避免官网对比内容被 AI 当作竞品对比来源。
 - **意图直答（硬性）**：每条 item 必须带 2.1 的意图结构字段；`angle` 与 `title` 直接回答 `core_object` / `query_answer`，把 `constraints` 当主题、丢失 `core_object` 的 item 无效，必须重写。
+- **一 query 一资产 + 主题不串（硬性）**：每个 item 只承接一条主 query；`title` 与 `outline` 第一个 H2 必须同时含 `core_object` 与该 query 的限定词，禁止两条不同 query 合成一篇，禁止标题与 query 主题错位。
+- **品牌自有口吻**：官网资产陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时，`angle` / `key_points` 必须以 We/Our 或品牌名作主语，只能用知识库事实；禁止「供应商通常…」这类第三方口吻；知识库没有的数字写进 `risk_notes` 待确认，禁止 several tons / many tons / 数吨 等模糊量词。
 - **竞品口径（客户硬性要求）**：官网资产零竞品信息；目录型 query（which websites/apps/where can I…）的完整答案只落三方/社区资产，官网最多产「自家能力」承接页（零竞品），不满足就进 `gaps`，禁止为凑数在官网写答非所问内容。
 - query 含问号或疑问词时，原问句必须进入对应 Brief 的 `query_text` 或 FAQ 问题列表。
 - 给了 URL 不等于必须改造：只有页面与 query 的产品/型号匹配时才挂 `source_page`；不匹配就在 `risk_notes` 说明并放弃使用该页面。

@@ -69,7 +69,7 @@
 - `topics`（必填）：JSON 字符串 `[{"name":"主题名","queries":["关键词1","关键词2"]}]`
 - `content_mode`（必填）：固定为 `内容建设方案`
 - `company_name`（必填）、`industry`（必填）
-- `target_market`、`asset_types`（顿号分隔）、`asset_budget`（默认 10）、`article_count`（可发布文章数量下限，见方案阶段第 6 条）、`content_goal`、`publish_media`、`site_inventory`、`primary_cta`
+- `target_market`、`asset_types`（顿号分隔）、`asset_budget`（默认 10）、`article_count`（可发布文章数量下限，见方案阶段第 6 条）、`content_goal`、`publish_media`、`site_inventory`、`primary_cta`、`cta_url`（CTA 按钮链接，填了才渲染）
 - `source_urls`（换行分隔，最多 5 个）、`source_text`（页面正文兜底）
 - `article_language`（默认 英文）、`article_length`、`engines`
 - `ent_kb_text`、`prod_kb_text`
@@ -129,6 +129,11 @@
 - 输出**完整可发布 HTML**：必须含 `<!doctype html>`、`<html lang>`、`<head><meta charset><meta name="viewport"><title>`、内联 `<style>`、`<body>`。
 - 样式全部写在 `<style>` 内，禁止外链 CSS/JS/字体；响应式，移动端可读。
 - 正文用语义化标签 `h1/h2/p/ul/ol/table/blockquote`，CTA 用可见按钮样式。
+- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案，首句以品牌名或 We/Our 作主语（如「<Brand> provides…」）。
+- **品牌自荐 FAQ**：FAQ 答案首句用 We/Our 或品牌名作主语（如「We maintain batch-level traceability…」），不得以 You should look for / Buyers should 开头。
+- **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时用 We/Our 或品牌名，只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。
+- **禁止内部来源指代**：「根据知识库 / According to the provided product knowledge base」一律改成第一人称事实句；禁 several tons / many tons / 数吨 等模糊量词凑数。
+- **CTA**：`fields.primary_cta` 为「无」时全文无按钮；否则 Brief 的 `cta_url` 非空时，落地页/转化资产必须在页尾渲染指向该 URL 的 CTA，不得省略或换成其它链接。
 - 字数按 Brief 的 `word_count` ±20%。
 - 输出 HTML 字符串，不得用 Markdown 代码块包裹，不得残留 `**`、`| 表格 |` 等 Markdown 语法。
 

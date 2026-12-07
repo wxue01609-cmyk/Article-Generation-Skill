@@ -106,6 +106,12 @@
         "description": "主转化动作，如 Buy now"
       },
       {
+        "name": "cta_url",
+        "type": "string",
+        "required": false,
+        "description": "CTA 按钮链接（可选）。填了才会在落地页/转化资产页尾渲染按钮；留空不渲染，不得自造 href=# 占位"
+      },
+      {
         "name": "product_full_names",
         "type": "string",
         "required": false,

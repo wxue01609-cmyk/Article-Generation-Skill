@@ -25,7 +25,9 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 2. **先分流**：`asset_type=sku` 且 item 带 `source_page`（或 `rewrite_mode=existing_page`）的资产，**不写 HTML**，按 [references/source-rewrite.md](references/source-rewrite.md) 输出结构化改造 JSON；其余资产按下一条走普通成稿。
 3. 每个资产按 [references/asset-specs.md](references/asset-specs.md) 的类型模板成稿，严格遵守 brief：
    - 标题、角度、H 结构、要点顺序、CTA、内链锚文本不得偏离 brief；确需调整时在 `asset_index.json` 的 `checks` 里说明。
-   - `word_count` ±20% 内；FAQ 问句逐字用 Brief 的 faq/query_text（≤14 词），答案 40-80 词、you/your 直答，禁止以 buyers / procurement teams / importers 作主语（如「Commercial buyers commonly request…」）；FAQ 区块只写 Brief 给定问句，不得新增，采样答案只作事实来源，禁照抄其主语句式。
+   - **直接回答块（每篇必做）**：H1 之后第一个 H2 逐字使用 Brief 的 `primary_query`（买家原问句，可去掉句末问号），其下 60 词内先给直接答案，首句以客户品牌名或 We/Our 作主语（如「<Brand> provides…」），先答后展开；不得用角度标题替代原问题。
+   - **品牌自有口吻（每篇必做）**：陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时用 We/Our 或品牌名作主语，只能引用事实表/知识库的事实；知识库没有的数字不写，列入待确认；禁止「供应商通常…」「多数厂商可能…」这类第三方口吻。
+   - `word_count` ±20% 内；FAQ 问句逐字用 Brief 的 faq/query_text（≤14 词），答案 40-80 词，首句用 We/Our 或品牌名作主语直接回答（如「We maintain batch-level traceability…」），其后可用 you/your 给建议；禁止以 buyers / procurement teams / importers / You should look for / Buyers should 开头；FAQ 区块只写 Brief 给定问句，不得新增，采样答案只作事实来源，禁照抄其主语句式。
    - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先 item.factor_details.check）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。同批≥3篇因子组合相同时自查诉求，不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 数据查不到就在 `checks` 注明「数据待核验」，正文不写，不得编造。
    - **互链开关**：`internal_links` 以「否」开头时，禁止站内互链与编造 `/blog/...`、`/landing/...`；提及其他文章只写文字不加链接；真实外链与 `site_inventory` 不受影响。
    - 内链只允许三类目标：本次生成（`selected_asset_ids` 内且有 `assets/<type>/<id>.html`）、`site_inventory` 真实站内页、真实 https 外部页；Brief 中未勾选/未生成且不在 `site_inventory` 的路径一律不写（平台成稿后统一清洗）。
@@ -38,7 +40,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - `whitelist`（白名单词）命中时不算 wrong 词误报；备注方括号里的中文含义（如【共管公寓】）出现却没用白名单词时，改用 `whitelist` 里的说法；
    - 本地化只改说法、单位、案例与本地引用，产品事实、参数、价格、证据规则不变。
 
-4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。
+4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。 **正文禁止出现「根据知识库 / According to the provided product knowledge base / the provided knowledge base」等内部来源指代**，一律改写为第一人称事实句（We maintain / Our factory…）；禁止用 several tons / many tons / 数吨 / 大量 等模糊量词代替可核实数字，没有具体数值就写定性表述并列入待确认清单。
 4.5 **定性断言同样受事实约束**：USB/Type-C 供电、硬接线、内置电池、投屏/CarPlay、吸盘/后视镜/背胶支架、内置 GPS、四路/三路/双录 —— 事实表对应字段（`power` / `mount` / `gps` / `carplay` / `cameras`）没有该取值时不得写；否定表述（`does not support …` / 不支持）不算违规。
 4.6 **表述严谨性（谁说的？什么条件下成立？是否只有一种表现？有无平台例外？）**：不替读者断言需求；承诺前写明前提；用 may/can/depend on 替代 always/never/definitely 绝对句；平台兼容性写清例外。细则见 agent.md「硬性禁令」。
 4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版），无则回读 `primary_query`；官网资产零竞品（含竞品平台名/“其他平台”表述），平台机械拦截。细则见 agent.md。
@@ -68,6 +70,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - **发布提示（强制）**：`internal_links` 以「否」开头时，整篇不加任何发布提示（含 target_url 为空时的红色提示）。若本资产的 `target_url` 是站内相对路径（以 `/` 开头），必须在 `<body>` 内第一行插入一段中文高亮提示，说明「本文档需发布到官网路径 `<target_url>`，否则引用本文的其他文章内链会失效，发布前请删除本提示」。属运营标注、非正文，用 `<!-- GEO-PUBLISH-NOTE -->` 标记包裹，浅黄底橙边框；`target_url` 为空时改为红色提示「尚未指定发布路径，若被内链引用需先补路径」；`target_url` 为 `http(s)://` 或 `external:TBD` 时不加提示。
    - **CTA 链接（强制，禁止自链）**：CTA 按钮的 `href` 只能取 `brief.cta_url`（真实地址）。**严禁**把 `href` 写成本资产自己的 `target_url`——自链点击必然 404，是最常见的线上事故。
      - `cta_url` 为真实 `http(s)://`：正常渲染 `<a class="cta" href="…" target="_blank" rel="noopener">…</a>`；
+     - 落地页/转化类资产（landing/pdp/conversion）只要 Brief 的 `cta_url` 非空，就必须在页尾渲染 CTA，不得省略或换成其它链接；这类资产的品牌名还必须出现在 H1、首段与每个主要 section。
      - **`package.json.fields.primary_cta` 为「无 / 暂无 / 不需要 / 不设置 / none / n/a / -」等值时：整篇不输出任何 CTA 按钮、按钮链接或转化区**（`cta-wrap` / `cta-box` / `cta-note` 都不写），结尾用总结段收束；Brief 里残留的 `cta` 直接忽略。
      - `cta_url` 为空或为 `待填真实链接`：**不渲染任何 CTA 按钮**（严禁输出 `href="#"` / `data-pending-link` / `cta-pending` 占位按钮，也不得插入「待填真实链接」中文提示），结尾用总结段收束；在 `asset_index.json` 的 `checks` 写「客户未提供已验证产品页链接，已省略 CTA」，交付说明中注明待客户补充产品页链接后另行添加；
      - 顶部导航、页脚链接同理：只能写 `site_inventory` 中的真实 URL；矩阵里尚未发布的规划路径不得进入导航/页脚。

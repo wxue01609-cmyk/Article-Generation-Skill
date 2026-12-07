@@ -149,6 +149,37 @@ def minify_json(text):
         return text
 
 
+LOCALE_DIGEST_SKILLS = ('geo-content-write', 'geo-polish')
+
+
+def compact_locale_json(text):
+    """本地化词库瘦身版：只保留术语（wrong/right/level/zh）、白名单与市场元信息，
+    丢掉 note/source/added_at 等审阅字段；成稿/质检提示词用这份，避免撑爆 64KB。
+    本地平台与 references 仍是完整词库，规则不丢。"""
+    try:
+        data = json.loads(text)
+    except Exception:
+        return text
+    out = {'version': data.get('version'), 'market_aliases': data.get('market_aliases') or {}}
+    markets = {}
+    for mk, mv in (data.get('markets') or {}).items():
+        terms = []
+        whitelist = []
+        for t in (mv.get('terms') or []):
+            terms.append([t.get('wrong'), t.get('right'), t.get('level'), t.get('zh')])
+        for t in ((mv.get('learned') or {}).get('terms') or []):
+            terms.append([t.get('wrong'), t.get('right'), t.get('level'), t.get('zh')])
+            if t.get('whitelist'):
+                whitelist.append(t['whitelist'])
+        markets[mk] = {
+            'terms': terms, 'whitelist': whitelist,
+            'meta': {k: mv.get(k) for k in ('label', 'locale', 'spelling', 'currency', 'units',
+                                            'payment', 'logistics', 'regulatory', 'authority_sources', 'calendar')},
+        }
+    out['markets'] = markets
+    return json.dumps(_prune_empty(out), ensure_ascii=False, separators=(',', ':'))
+
+
 def collect_assets(skill_dir, skip=()):
     """收集 assets 下的 JSON 数据文件（如 factor_library.json），压缩后内联进提示词。
 
@@ -165,7 +196,11 @@ def collect_assets(skill_dir, skip=()):
         rel = path.relative_to(adir).as_posix()
         if rel in skip:
             continue
-        items.append((rel, minify_json(path.read_text(encoding='utf-8').strip())))
+        raw = path.read_text(encoding='utf-8').strip()
+        if rel == 'locale_profiles.json' and skill_dir.name in LOCALE_DIGEST_SKILLS:
+            items.append((rel, compact_locale_json(raw)))
+        else:
+            items.append((rel, minify_json(raw)))
     return items
 
 
