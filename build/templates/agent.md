@@ -20,12 +20,13 @@
 0. **运行前准备**：如果本次提供了上传文档，先调工具 `geo_parse_doc` 解析，把结果回填到 `topics` / `ent_kb_text` / `prod_kb_text` 等字段，再开始。
 1. **分层与编排（方案阶段必做，成稿阶段只读结果）**：调用工具 `geo_sample`（技能 `geo-layered-sampling`）按 AI 曝光 / 对比决策 / 转化层给词包分层，拿到 `query→stage`（含 `query_secondary_stage` 次层级）与平台×层基线；`geo_sample` 不可用或返回离线分层时，若任务带有 `plan/path_plan.json`（技能 `geo-path-plan` 的编排结果）直接采用其 `stage` / `secondary_stage`；两者都没有时按 stage-map 就地打标。矩阵每个 item 必须带 `stage`，`secondary_stage` 有值就写（只做内链位，不另产文章）。
    - 若本次带有 `citations_json`（平台抓取的「AI 实际引用的第三方页面」摘要）：把与 item 同层的引用条目写进 Brief 的 `reference_citations`，只借鉴标题层级与证据点类型，**禁止照抄原文句子**；官网资产不得因此出现竞品品牌名。
+   - 若本次带有 `persona_json`（平台生成的消费者画像与买家问题集）：方案 Brief 的 FAQ 问句必须逐字取自 `persona_json.questions`（P0 优先）或词包原问句，禁止自造采购审查式问句；没有 `persona_json` 时才用 query 派生，且用买家口语问法（Which… / Can I… / How do I…）。
 2. **阶段判定**（只走其中一个，不要两个都做）：
    - 任务带 `monitoring_json`（监测平台导出的 AI 答案）且未带 `selected_asset_ids` → **诊断阶段（diagnose）**：调用技能 `geo-diagnose` 按问题族统计提及/排位/份额/引用来源/商品卡，判定每条 query 卡在哪个失败层，输出回流建议（不改稿、不产资产）。
    - `selected_asset_ids` 为空 → **方案阶段（plan）**：调用技能 `geo-content-plan`，按它的规则清洗词包、意图分类、渠道落位、聚合资产、输出内容矩阵。**矩阵每项字段名必须严格用 `asset_id` / `primary_query`（不是 id/query）**，否则平台勾选导出会失败。如果提供了 `source_urls` 且可能落 SKU 资产，先用 `geo_fetch_page` 抓取页面标题/型号用于匹配（只用于判断归属，不写正文）。**先给方案，等用户确认后再成稿，不要跳过确认直接写正文。**
    - `selected_asset_ids` 有值 → **成稿阶段（write）**：只写这些资产，继续第 3 步。若带 `selected_stages`，只生成指定层的资产（增量重跑不丢其它层）。
 3. **成稿阶段 · 按资产类型分流**：
-   - 普通资产（blog / landing / category / pr / review / community / social / listing / faq）：调用技能 `geo-content-write` 生成英文正文；需要整页成品时调工具 `geo_render_html`（mode=asset）渲染成完整可发布 HTML。
+   - 普通资产（blog / landing / category / pr / review / community / social / listing / faq）：调用技能 `geo-content-write` 生成英文正文；需要整页成品时调工具 `geo_render_html`（mode=asset）渲染成完整可发布 HTML。FAQ 问句逐字沿用 Brief 的 faq/query_text，答案用 you/your 直答，禁止以 buyers / procurement teams / importers 等第三人称作主语（如「Commercial buyers commonly request…」）。
    - SKU 资产（asset_type=sku 且挂 `source_page`）：
      1. 若该页面尚未抓取，先调工具 `geo_fetch_page` 按 `source_page` 抓页面，再按技能 `geo-source-fetch` 的字段规范整理快照；
      2. **切换判据（命中任一即走 `geo-pdp`，否则走 `geo-sku-rewrite`）**：

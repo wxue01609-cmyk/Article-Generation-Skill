@@ -109,6 +109,7 @@ th { background: #f6f8fa; font-weight: 600; }
 - **D 标题大于交付**：标题承诺 checklist/guide/steps/检查/清单/指南，正文却没有对应检查项、步骤或表格 → `blocking`，改标题或补结构。
 - **E 重复与归属**：多篇共用同一模板（先定义需求→再核实→不要假设）、同组技术结论重复、与站内已有文章重叠仍另发 → `warning`；判断重复看用户问题与结论，不看关键词；同一结论只在一篇展开，其余内链引用。
 - **F 第三方顾问口吻**：candidate / requirement / workflow / arrangement / stakeholder / procurement 等采购审查用语，及「该产品有吸引人的功能」「决定是否满足你的需求」这类外部评测口吻 → `warning`，改为官网直接对用户说话。
+- **F2 FAQ 生硬**：FAQ 问句必须逐字取自 query / `persona_json.questions` / 采样原始 query；答案用 you/your 直答。出现 `Commercial buyers commonly request`、`Procurement teams often request` 这类第三人称主语或采购审查腔 → `warning`；同篇 3 条以上 → `blocking`，按买家视角问句与第二人称答案重写。
 - **G 新旧信息与泛化**：把历史批次、他型号参数外推到现售型号，系统版本/接口新旧说法冲突，「所有型号/全系/有该功能即可」式泛化 → `blocking`；必须写具体型号与年份或固件版本。
 
 ### 3.5 因子核验与打分卡（先于五关跑，按因子库逐条核验）
