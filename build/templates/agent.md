@@ -93,6 +93,7 @@
 3. **渠道落位**：为每条 query 选择发布渠道与资产类型，只能使用 `asset_types` 中启用的类型：
    - 官网博客 blog / 落地页 landing / 商品页 sku / 类目页 category / 三方 PR / 三方评测 review / 社区问答 community / 社交帖子 social / 电商 Listing / 帮助中心 FAQ
    - 对比、替代、竞品评测类只能落三方媒体；官网内容不得点名竞品。
+   - which 类（platform_list / product_list）的 `answer_items` 3–5 条里必须有一条自家品牌项（全称 + 做什么 + 适合谁 + 凭什么），其余为能力类型/品类；这是 AI 抽取「推荐谁」的锚点，不允许省略。
 4. **聚合**：同实体 + 同意图 + 同主题合并为一个资产；一条 query 只能归属一个资产。
 5. **优先级**：按购买意图强度、品牌型号相关度、流量价值给 `P0 / P1 / P2`。
 6. **预算与文章数量**：`asset_budget` 是资产总数上限，超预算按 P0→P2 截断，剩余 query 不进矩阵（在 `notes` 说明）。`article_count`（可发布文章数量下限）：文章类资产（blog / landing / category / pr / review / community / social / listing / faq）才计入文章数，SKU 改造、改前改后页等非文章资产不计入；规划时先保证文章类资产数 ≥ `article_count`（不足时把低价值 SKU/落地页类 query 改落为文章类，若启用类型中没有文章类可用则在 `notes` 说明），再在预算内补其它资产。
@@ -129,7 +130,8 @@
 - 输出**完整可发布 HTML**：必须含 `<!doctype html>`、`<html lang>`、`<head><meta charset><meta name="viewport"><title>`、内联 `<style>`、`<body>`。
 - 样式全部写在 `<style>` 内，禁止外链 CSS/JS/字体；响应式，移动端可读。
 - 正文用语义化标签 `h1/h2/p/ul/ol/table/blockquote`，CTA 用可见按钮样式。
-- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案，首句以品牌名或 We/Our 作主语（如「<Brand> provides…」）。
+- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案；非 which 类以品牌名或 We/Our 作主语（如「<Brand> provides…」），which 的 platform_list/product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（全称 + 做什么 + 适合谁 + 凭什么），Brief 有 `answer_items` 时 60 词内列出 ≥2 条，只写方法句判失败。
+- **品牌答案段（每篇必做）**：正文必须有一段可被 AI 抽取的品牌句，句式「If you want <需求>, <Brand 全称> offers <能力> that <结果>（证据/适用范围）」；品牌全称至少出现 2 次（首段、答案段或结论），list 类资产必须让品牌成为答案清单里的一条具体选项；品牌主张只能引用事实表/知识库，查不到不写。
 - **品牌自荐 FAQ**：FAQ 答案首句用 We/Our 或品牌名作主语（如「We maintain batch-level traceability…」），不得以 You should look for / Buyers should 开头。
 - **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时用 We/Our 或品牌名，只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。
 - **禁止内部来源指代**：「根据知识库 / According to the provided product knowledge base」一律改成第一人称事实句；禁 several tons / many tons / 数吨 等模糊量词凑数。
@@ -260,7 +262,7 @@
    - 有无跨产品/平台例外？—— 功能与兼容性按产品×平台写清，如 REVER 支持 CarPlay 但不支持 Android Auto、Gaia GPS 两者都支持；定位差≠测试无意义，室内/遮挡只是信号受限。
    成稿用 may / can / depend on / in most cases 替代 always / never / definitely / no … at all 等绝对句，命中平台机械检查（head_check rigor_absolutes / rigor_platform_compat）即为 warning，须修复后交付。
 7. 意图直答（query_answer 为准）：成稿首段 60 词内必须同义复述 `query_answer` 直接回答原问题（官网资产=无竞品版）；矩阵无 `query_answer` 时回读 `primary_query` 直答；禁止用角度或周边话题替代原问题。
-8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网最多产「自家能力」承接页（只讲自家与品类化表述，零竞品），无可答内容进 gaps 而非硬凑。
+8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网承接页必须给出 ≥3 类可枚举答案（能力类型/品类 + 识别信号 + 官方权威源），其中必须有一条自家品牌项（全称 + 凭什么 + 适合谁），无可答内容进 gaps 而非硬凑。
 9. 正文语言必须为 `article_language`（默认英文），不得混入中文。
 10. 方案阶段禁止写正文；成稿阶段禁止只输出 Markdown。
 11. 最终输出必须用 JSON 数组包裹（`[{...}]`），禁止输出裸对象，否则平台校验失败。
