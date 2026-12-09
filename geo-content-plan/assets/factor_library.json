@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "updated_at": "2026-11-27 12:49:19",
+  "updated_at": "2026-12-09 15:42:10",
   "generated_at": "2026-11-11",
   "status": "draft_cold_start",
   "scenario": "dtc_ecommerce",
@@ -143,8 +143,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 33,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 84,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -178,9 +178,60 @@
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-36c6f90b35794163888118099b862911",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-102dab34cc0340b5a2c64261ba98b765",
+        "frog-1a518649345547eba6192316d42882ec",
+        "frog-da7f4498525241d78aa0c0d5fdeb5f16",
+        "frog-142ae4be0c2c44ef8320b9e963677dc2",
+        "frog-e45ba5ae36ca4cd09366c34a376a9785",
+        "frog-520a8e2e0af344cca00cdb79181723a0",
+        "frog-1d58007e429f49b6aa50d7d79db49f0e",
+        "frog-eee9412b305340689cacd0531d7d12c0",
+        "frog-58b7f67b8241489e947941ab44d71cc2",
+        "frog-0db98d7371904774add75862d133d0b3",
+        "frog-fed62a3ab4ad430cb6ee39137f76be36",
+        "frog-bfe8bb8c3e904d9c896614977ee6d21e",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-fb069eae4a384f74bf9bf191df4c1b16",
+        "frog-74d344cccfb44f18b1283cb79e41fd21",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-7337946f5ca5420f90ef1d5055e58dee",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-45caa05036c848a79e433af7c66e6c32",
+        "frog-760e2ce2943e446da1f54d53a230ee66",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-0a5dec309c494020af41a863383bf3e2",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-6460ea320b6b4edf86cbbd147a2110cb",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-002",
@@ -196,8 +247,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 30,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 81,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -228,9 +279,60 @@
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-36c6f90b35794163888118099b862911",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-102dab34cc0340b5a2c64261ba98b765",
+        "frog-1a518649345547eba6192316d42882ec",
+        "frog-da7f4498525241d78aa0c0d5fdeb5f16",
+        "frog-142ae4be0c2c44ef8320b9e963677dc2",
+        "frog-e45ba5ae36ca4cd09366c34a376a9785",
+        "frog-520a8e2e0af344cca00cdb79181723a0",
+        "frog-1d58007e429f49b6aa50d7d79db49f0e",
+        "frog-eee9412b305340689cacd0531d7d12c0",
+        "frog-58b7f67b8241489e947941ab44d71cc2",
+        "frog-0db98d7371904774add75862d133d0b3",
+        "frog-fed62a3ab4ad430cb6ee39137f76be36",
+        "frog-bfe8bb8c3e904d9c896614977ee6d21e",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-fb069eae4a384f74bf9bf191df4c1b16",
+        "frog-74d344cccfb44f18b1283cb79e41fd21",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-7337946f5ca5420f90ef1d5055e58dee",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-45caa05036c848a79e433af7c66e6c32",
+        "frog-760e2ce2943e446da1f54d53a230ee66",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-0a5dec309c494020af41a863383bf3e2",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-6460ea320b6b4edf86cbbd147a2110cb",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-003",
@@ -246,8 +348,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 33,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 61,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -281,9 +383,37 @@
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-36c6f90b35794163888118099b862911",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-6460ea320b6b4edf86cbbd147a2110cb",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-004",
@@ -299,8 +429,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 17,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 43,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -318,9 +448,35 @@
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-7337946f5ca5420f90ef1d5055e58dee",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-0a5dec309c494020af41a863383bf3e2",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-005",
@@ -336,8 +492,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 12,
-      "last_used_at": "2026-11-27 12:43:11",
+      "used_count": 30,
+      "last_used_at": "2026-12-09 14:55:17",
       "used_tasks": [
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
         "frog-d7004b8a27cd4a96a1d8e208afff3b1f",
@@ -350,9 +506,27 @@
         "frog-fc10056017dd409692cbfe42f4bfb540",
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
-        "frog-c7a89ccd95234fb88c97e0c706b71b2f"
+        "frog-c7a89ccd95234fb88c97e0c706b71b2f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc"
       ],
-      "last_used_task": "frog-c7a89ccd95234fb88c97e0c706b71b2f"
+      "last_used_task": "frog-757486a097d54fd193889669177872bc"
     },
     {
       "factor_id": "F-G-006",
@@ -368,8 +542,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 27,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 54,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-0e197a9540b240e993590dcc4d24969a",
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
@@ -397,9 +571,36 @@
         "frog-a572c7518dba4772883d77db1c7ca200",
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-007",
@@ -415,14 +616,17 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 3,
-      "last_used_at": "2026-11-20 11:39:07",
+      "used_count": 6,
+      "last_used_at": "2026-12-09 14:55:17",
       "used_tasks": [
         "frog-e7225d2e336c418bb71f0ed7cb1a7744",
         "frog-b96ab4b07c884777abc7acadecf87fd5",
-        "frog-fc10056017dd409692cbfe42f4bfb540"
+        "frog-fc10056017dd409692cbfe42f4bfb540",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc"
       ],
-      "last_used_task": "frog-fc10056017dd409692cbfe42f4bfb540"
+      "last_used_task": "frog-757486a097d54fd193889669177872bc"
     },
     {
       "factor_id": "F-G-008",
@@ -438,15 +642,34 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 4,
-      "last_used_at": "2026-11-24 20:19:52",
+      "used_count": 23,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
         "frog-d34c595a98a94778994321d65cda34d5",
-        "frog-32896db6283b42b89657571a5ac3cb3e"
+        "frog-32896db6283b42b89657571a5ac3cb3e",
+        "frog-102dab34cc0340b5a2c64261ba98b765",
+        "frog-1a518649345547eba6192316d42882ec",
+        "frog-da7f4498525241d78aa0c0d5fdeb5f16",
+        "frog-142ae4be0c2c44ef8320b9e963677dc2",
+        "frog-e45ba5ae36ca4cd09366c34a376a9785",
+        "frog-520a8e2e0af344cca00cdb79181723a0",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-32896db6283b42b89657571a5ac3cb3e"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-G-009",
@@ -462,14 +685,16 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 3,
-      "last_used_at": "2026-11-20 11:39:07",
+      "used_count": 5,
+      "last_used_at": "2026-12-09 14:55:17",
       "used_tasks": [
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
         "frog-b96ab4b07c884777abc7acadecf87fd5",
-        "frog-fc10056017dd409692cbfe42f4bfb540"
+        "frog-fc10056017dd409692cbfe42f4bfb540",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc"
       ],
-      "last_used_task": "frog-fc10056017dd409692cbfe42f4bfb540"
+      "last_used_task": "frog-757486a097d54fd193889669177872bc"
     },
     {
       "factor_id": "F-G-010",
@@ -485,8 +710,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 12,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 20,
+      "last_used_at": "2026-12-09 14:55:17",
       "used_tasks": [
         "frog-0e197a9540b240e993590dcc4d24969a",
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
@@ -499,9 +724,17 @@
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-757486a097d54fd193889669177872bc"
     },
     {
       "factor_id": "F-A-001",
@@ -522,8 +755,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 13,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 18,
+      "last_used_at": "2026-12-09 14:55:17",
       "used_tasks": [
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
         "frog-d7004b8a27cd4a96a1d8e208afff3b1f",
@@ -537,9 +770,14 @@
         "frog-52e1fe7a2bfa40e08a3d7eee26a4e982",
         "frog-b96ab4b07c884777abc7acadecf87fd5",
         "frog-fc10056017dd409692cbfe42f4bfb540",
-        "frog-36c6f90b35794163888118099b862911"
+        "frog-36c6f90b35794163888118099b862911",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc"
       ],
-      "last_used_task": "frog-36c6f90b35794163888118099b862911"
+      "last_used_task": "frog-757486a097d54fd193889669177872bc"
     },
     {
       "factor_id": "F-A-002",
@@ -558,8 +796,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 10,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 26,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -570,9 +808,25 @@
         "frog-a20f688b1fee43f3a955c4e836f88537",
         "frog-7931a4bc8bbb43cfb42f5f50640085a9",
         "frog-52e1fe7a2bfa40e08a3d7eee26a4e982",
-        "frog-36c6f90b35794163888118099b862911"
+        "frog-36c6f90b35794163888118099b862911",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-7337946f5ca5420f90ef1d5055e58dee",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-36c6f90b35794163888118099b862911"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-A-003",
@@ -591,8 +845,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 29,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 59,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -622,9 +876,39 @@
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-36c6f90b35794163888118099b862911",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-fb069eae4a384f74bf9bf191df4c1b16",
+        "frog-74d344cccfb44f18b1283cb79e41fd21",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-cd43ef5babf84af589fe4b12a3e4b858",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-45caa05036c848a79e433af7c66e6c32",
+        "frog-760e2ce2943e446da1f54d53a230ee66",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-6460ea320b6b4edf86cbbd147a2110cb",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-A-004",
@@ -644,8 +928,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 27,
-      "last_used_at": "2026-11-27 12:49:19",
+      "used_count": 64,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -673,9 +957,46 @@
         "frog-32896db6283b42b89657571a5ac3cb3e",
         "frog-36c6f90b35794163888118099b862911",
         "frog-c7a89ccd95234fb88c97e0c706b71b2f",
-        "frog-2fccd02d278f4e4ea47f1242374ba04f"
+        "frog-2fccd02d278f4e4ea47f1242374ba04f",
+        "frog-d216dabc80df4ac5b7eb934d3069c6fb",
+        "frog-df479ebcd038421ab0b67b90603f39c2",
+        "frog-54ace9252f084a9faef621b948d7d08c",
+        "frog-f098924969484b6a983f74083d04a338",
+        "frog-ae537470638340508a1345b78d8f3f84",
+        "frog-6237cef83cd74b888c5a83260adc4db8",
+        "frog-25d0d471d00242f8bb044eed63dcbcf3",
+        "frog-fadba8d27d4a46e695f12c80c0755d92",
+        "frog-27b28b0c29f64d40b5b96d46d070acb8",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-74d344cccfb44f18b1283cb79e41fd21",
+        "frog-b51774eb8c0c439c81983a24bf3dd233",
+        "frog-cfacaf6c1db34604980922644a0ab2f9",
+        "frog-22a3736a286c4d60af6443d8206795f7",
+        "frog-ed4828a29b614bd9bd47181697dfd774",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-73262e4e067b4d84905a8652fa0af47e",
+        "frog-7337946f5ca5420f90ef1d5055e58dee",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-45caa05036c848a79e433af7c66e6c32",
+        "frog-760e2ce2943e446da1f54d53a230ee66",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-0a5dec309c494020af41a863383bf3e2",
+        "frog-34ebca0dcca845cb9fe11c877d060ed9",
+        "frog-79bf26973c48448da75f8ff0d06d1ea4",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc",
+        "frog-6460ea320b6b4edf86cbbd147a2110cb",
+        "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-f61b34d0b68f418d9bfffeb691c18fc3",
+        "frog-c42604a9fdd842c387e00537af186107",
+        "frog-af704e6c5c1b4748a19439b0e425332b",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-2fccd02d278f4e4ea47f1242374ba04f"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-C-001",
@@ -696,14 +1017,16 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 3,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 5,
+      "last_used_at": "2026-12-07 14:23:02",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
-        "frog-36c6f90b35794163888118099b862911"
+        "frog-36c6f90b35794163888118099b862911",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e"
       ],
-      "last_used_task": "frog-36c6f90b35794163888118099b862911"
+      "last_used_task": "frog-179b1be729a944cdaf754433b89ff61e"
     },
     {
       "factor_id": "F-C-002",
@@ -754,14 +1077,17 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 3,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 6,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-b96ab4b07c884777abc7acadecf87fd5",
         "frog-fc10056017dd409692cbfe42f4bfb540",
-        "frog-36c6f90b35794163888118099b862911"
+        "frog-36c6f90b35794163888118099b862911",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-36c6f90b35794163888118099b862911"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-C-004",
@@ -803,8 +1129,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 10,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 13,
+      "last_used_at": "2026-12-09 15:42:10",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -815,9 +1141,12 @@
         "frog-35629534e5894c688c258bc5e730ebdd",
         "frog-a20f688b1fee43f3a955c4e836f88537",
         "frog-7931a4bc8bbb43cfb42f5f50640085a9",
-        "frog-36c6f90b35794163888118099b862911"
+        "frog-36c6f90b35794163888118099b862911",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "frog-f7e49f279fef435e8ed7de662925f400"
       ],
-      "last_used_task": "frog-36c6f90b35794163888118099b862911"
+      "last_used_task": "frog-f7e49f279fef435e8ed7de662925f400"
     },
     {
       "factor_id": "F-C-006",
@@ -892,8 +1221,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 45,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 50,
+      "last_used_at": "2026-12-07 14:29:07",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "SKU内容升级-20261112-194353",
@@ -939,9 +1268,14 @@
         "青蛙联动-DynamicPeer-20261124-144855-2",
         "青蛙联动-DynamicPeer-20261124-144855",
         "frog-36c6f90b35794163888118099b862911",
-        "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+        "青蛙联动-端到端回归-20261127-成稿-20261127-111331",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "青蛙联动-致清和1207-01-20261207-142904",
+        "青蛙联动-致清和1207-01-20261207-142904-2",
+        "青蛙联动-致清和1207-01-20261207-142904-3"
       ],
-      "last_used_task": "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+      "last_used_task": "青蛙联动-致清和1207-01-20261207-142904-3"
     },
     {
       "factor_id": "F-P-002",
@@ -959,8 +1293,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 36,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 41,
+      "last_used_at": "2026-12-07 14:29:07",
       "used_tasks": [
         "SKU内容升级-20261112-194353",
         "青蛙联动-botslab1112-01-20261112-195255",
@@ -997,9 +1331,14 @@
         "青蛙联动-DynamicPeer-20261124-144855-2",
         "青蛙联动-DynamicPeer-20261124-144855",
         "frog-36c6f90b35794163888118099b862911",
-        "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+        "青蛙联动-端到端回归-20261127-成稿-20261127-111331",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "青蛙联动-致清和1207-01-20261207-142904",
+        "青蛙联动-致清和1207-01-20261207-142904-2",
+        "青蛙联动-致清和1207-01-20261207-142904-3"
       ],
-      "last_used_task": "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+      "last_used_task": "青蛙联动-致清和1207-01-20261207-142904-3"
     },
     {
       "factor_id": "F-P-003",
@@ -1100,8 +1439,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 35,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 40,
+      "last_used_at": "2026-12-07 14:29:07",
       "used_tasks": [
         "SKU内容升级-20261112-194353",
         "青蛙联动-botslab1112-01-20261112-195255",
@@ -1137,9 +1476,14 @@
         "SKU内容升级-20261124-143651",
         "青蛙联动-DynamicPeer-20261124-144855-2",
         "青蛙联动-DynamicPeer-20261124-144855",
-        "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+        "青蛙联动-端到端回归-20261127-成稿-20261127-111331",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "青蛙联动-致清和1207-01-20261207-142904",
+        "青蛙联动-致清和1207-01-20261207-142904-2",
+        "青蛙联动-致清和1207-01-20261207-142904-3"
       ],
-      "last_used_task": "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+      "last_used_task": "青蛙联动-致清和1207-01-20261207-142904-3"
     },
     {
       "factor_id": "F-P-006",
@@ -1185,8 +1529,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 35,
-      "last_used_at": "2026-11-27 11:13:31",
+      "used_count": 40,
+      "last_used_at": "2026-12-07 14:29:07",
       "used_tasks": [
         "SKU内容升级-20261112-194353",
         "青蛙联动-botslab1112-01-20261112-195255",
@@ -1222,9 +1566,14 @@
         "SKU内容升级-20261124-143651",
         "青蛙联动-DynamicPeer-20261124-144855-2",
         "青蛙联动-DynamicPeer-20261124-144855",
-        "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+        "青蛙联动-端到端回归-20261127-成稿-20261127-111331",
+        "frog-40280b66c9a94d58b62c33607b11523d",
+        "frog-179b1be729a944cdaf754433b89ff61e",
+        "青蛙联动-致清和1207-01-20261207-142904",
+        "青蛙联动-致清和1207-01-20261207-142904-2",
+        "青蛙联动-致清和1207-01-20261207-142904-3"
       ],
-      "last_used_task": "青蛙联动-端到端回归-20261127-成稿-20261127-111331"
+      "last_used_task": "青蛙联动-致清和1207-01-20261207-142904-3"
     },
     {
       "factor_id": "F-A-005",
@@ -1283,7 +1632,7 @@
       "source": "task:frog-42a3f828d9604c62a7a0f44bb20dc20b",
       "created_at": "2026-11-13 16:20:37",
       "used_count": 4,
-      "last_used_at": "2026-11-20 14:57:10",
+      "last_used_at": "2026-12-03 10:55:16",
       "auto_added_from": "task:frog-42a3f828d9604c62a7a0f44bb20dc20b",
       "used_tasks": [
         "frog-42a3f828d9604c62a7a0f44bb20dc20b",
@@ -1324,7 +1673,7 @@
       "source": "task:frog-42a3f828d9604c62a7a0f44bb20dc20b",
       "created_at": "2026-11-13 16:20:37",
       "used_count": 2,
-      "last_used_at": "2026-11-20 14:57:10",
+      "last_used_at": "2026-12-03 10:55:16",
       "used_tasks": [
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8"
@@ -1436,8 +1785,8 @@
       "is_new": false,
       "source": "task:frog-a8e99e67739040de99376f269ffc4123",
       "created_at": "2026-11-19 19:36:46",
-      "used_count": 6,
-      "last_used_at": "2026-11-20 14:57:10",
+      "used_count": 12,
+      "last_used_at": "2026-12-08 14:46:33",
       "auto_added_from": "task:frog-a8e99e67739040de99376f269ffc4123",
       "used_tasks": [
         "frog-a8e99e67739040de99376f269ffc4123",
@@ -1445,9 +1794,15 @@
         "frog-fc10056017dd409692cbfe42f4bfb540",
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
-        "frog-b96ab4b07c884777abc7acadecf87fd5"
+        "frog-b96ab4b07c884777abc7acadecf87fd5",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-99a9813f4388496981d9c8bab4578009",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
+        "frog-d6fcbef4d984497686a530a84e1d99ee",
+        "frog-08356e3cb11b49b7866b02d8f16c70dc"
       ],
-      "last_used_task": "frog-f5e3a265c3a24198b03d610282a8feb8",
+      "last_used_task": "frog-08356e3cb11b49b7866b02d8f16c70dc",
       "merged_from": [
         "F-A-012"
       ],
@@ -1556,14 +1911,19 @@
       "is_new": false,
       "source": "task:frog-a8e99e67739040de99376f269ffc4123",
       "created_at": "2026-11-19 19:36:46",
-      "used_count": 2,
-      "last_used_at": "2026-11-19 20:05:06",
+      "used_count": 7,
+      "last_used_at": "2026-12-08 14:08:16",
       "auto_added_from": "task:frog-a8e99e67739040de99376f269ffc4123",
       "used_tasks": [
         "frog-a8e99e67739040de99376f269ffc4123",
-        "frog-1ba4f5e3d03948c882163f668f6c9c54"
+        "frog-1ba4f5e3d03948c882163f668f6c9c54",
+        "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
+        "frog-8f306e3969864461be8b3ebdb1793ad4",
+        "frog-0a5dec309c494020af41a863383bf3e2",
+        "frog-4730d307764345228152a6f08104d7fa",
+        "frog-8cfdbfdaf869404c9b7e8cd0e921bef5"
       ],
-      "last_used_task": "frog-1ba4f5e3d03948c882163f668f6c9c54",
+      "last_used_task": "frog-8cfdbfdaf869404c9b7e8cd0e921bef5",
       "restored_from": "github:F-A-010（原 id 与本地同名因子冲突）",
       "scope": {
         "industries": [
