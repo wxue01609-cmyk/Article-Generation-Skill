@@ -65,6 +65,32 @@ TITLE_ENUM_RE = re.compile(
 TITLE_BAD_PREFIX_RE = re.compile(r'^\s*(how to|what to|why\b|a guide to|guide to)', re.I)
 
 
+# 标题不得照抄 query：忽略大小写/标点/疑问词后，query 实词被标题覆盖 ≥85% 即视为复述
+TITLE_STOP = {
+    'which', 'what', 'where', 'who', 'how', 'the', 'and', 'for', 'with', 'under', 'from',
+    'are', 'can', 'could', 'should', 'would', 'is', 'to', 'of', 'in', 'on', 'at', 'a',
+    'an', 'or', 'also', 'my', 'your', 'our', 'their', 'its', 'be', 'do', 'does',
+}
+
+
+def _title_key(text):
+    """标题/query 比较键：忽略大小写、标点、空格和开头疑问词"""
+    key = re.sub(r'[^a-z0-9]+', ' ', str(text or '').lower()).strip()
+    return re.sub(r'^(?:which|what|where|who|how)\s+', '', key)
+
+
+def _is_query_echo(title, query):
+    """标题是否只是 query 的换序/换大小写版本"""
+    qa = [w for w in _title_key(query).split() if w not in TITLE_STOP and len(w) > 1]
+    if len(qa) < 4:
+        return False
+    tb = set(w for w in _title_key(title).split() if w not in TITLE_STOP and len(w) > 1)
+    if not tb:
+        return False
+    hit = sum(1 for w in set(qa) if w in tb)
+    return hit / float(len(set(qa))) >= 0.85
+
+
 def canon_asset_type(value):
     """资产类型归一：短名/中文标签/全名 → schema 全名"""
     raw = str(value or '').strip()
@@ -200,6 +226,14 @@ def main():
         if aid and not ASSET_ID_RE.match(str(aid)):
             check(results, 'warning', '%s asset_id 命名规范' % aid,
                   '应为 ^(blog|landing|sku|category|pr|review|qna|social|ecom|faq)-NN')
+        title_text = str(it.get('title') or '').strip()
+        query_text = str(it.get('primary_query') or '').strip()
+        if title_text and query_text and _is_query_echo(title_text, query_text):
+            check(results, 'blocking', '%s 标题照抄 query' % aid,
+                  'title 不得与 primary_query 逐字/换序相同，必须改写成带角度的陈述式标题，当前=%r' % title_text)
+        if len(title_text) > 65:
+            check(results, 'warning', '%s 标题超长' % aid,
+                  'title %d 字符，需精简到 65 字符内，当前=%r' % (len(title_text), title_text))
 
         # outline
         outline = it.get('outline') if isinstance(it.get('outline'), list) else []

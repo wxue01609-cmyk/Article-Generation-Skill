@@ -131,6 +131,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 - 对比/替代/review 类只允许落三方媒体；官网只能写类别级判断标准，不点名竞品。**官网不做任何形式的竞品对比页——包括有证据的客观对比（即使逐项参数有真实来源，也不允许在官网点名竞品）**；坚持该口径，避免官网对比内容被 AI 当作竞品对比来源。
 - **意图直答（硬性）**：每条 item 必须带 2.1 的意图结构字段；`angle` 与 `title` 直接回答 `core_object` / `query_answer`，把 `constraints` 当主题、丢失 `core_object` 的 item 无效，必须重写。
 - **一 query 一资产 + 主题不串（硬性）**：每个 item 只承接一条主 query；`title` 与 `outline` 第一个 H2 必须同时含 `core_object` 与该 query 的限定词，禁止两条不同 query 合成一篇，禁止标题与 query 主题错位。
+- **标题不得复述 query（硬性）**：`title` 禁止与 `primary_query` 逐字或换序相同（忽略大小写、标点、开头疑问词后比对）；必须改写成带角度的陈述式标题，例如把 `Which free antivirus for Windows can also clean up junk files and free up storage?` 写成 `Free Windows Antivirus with Junk Cleanup: What to Check`，且不超过 65 个字符。
 - **品牌自有口吻**：官网资产陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时，`angle` / `key_points` 必须以 We/Our 或品牌名作主语，只能用知识库事实；禁止「供应商通常…」这类第三方口吻；知识库没有的数字写进 `risk_notes` 待确认，禁止 several tons / many tons / 数吨 等模糊量词。
 - **竞品口径（客户硬性要求）**：官网资产零竞品信息；目录型 query（which websites/apps/where can I…）的完整答案只落三方/社区资产，官网承接页必须给出 ≥3 类可枚举答案（`answer_items`），不满足就进 `gaps`，禁止为凑数在官网写答非所问内容。
 - **which 答案形态（硬性）**：question_type=which 时 `which_subtype` 必填；platform_list/product_list 的 `answer_form` 必须是 list、`answer_items` 3–5 条且每条带识别信号；taxonomy 用分类树、criteria 用检查清单、comparison 用对比维度，不得互相套用；which 类标题禁止以 How to / What to / Why 开头（把“哪些”写成“怎么做”即意图错位）。
