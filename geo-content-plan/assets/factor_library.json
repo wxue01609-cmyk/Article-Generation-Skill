@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "updated_at": "2026-12-09 16:46:18",
+  "updated_at": "2026-12-09 16:50:35",
   "generated_at": "2026-11-11",
   "status": "draft_cold_start",
   "scenario": "dtc_ecommerce",
@@ -143,8 +143,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 86,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 87,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -231,9 +231,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-002",
@@ -249,8 +250,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 83,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 84,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -334,9 +335,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-003",
@@ -352,8 +354,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 63,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 64,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -417,9 +419,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-004",
@@ -435,8 +438,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 45,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 46,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -482,9 +485,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-005",
@@ -550,8 +554,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 55,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 56,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-0e197a9540b240e993590dcc4d24969a",
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
@@ -607,9 +611,10 @@
         "frog-c42604a9fdd842c387e00537af186107",
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-007",
@@ -651,8 +656,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 25,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 26,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
@@ -678,9 +683,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-G-009",
@@ -766,8 +772,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 20,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 21,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
         "frog-d7004b8a27cd4a96a1d8e208afff3b1f",
@@ -788,9 +794,10 @@
         "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
         "frog-757486a097d54fd193889669177872bc",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-A-002",
@@ -809,8 +816,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 28,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 29,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -839,9 +846,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-A-003",
@@ -860,8 +868,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 61,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 62,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -923,9 +931,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-A-004",
@@ -945,8 +954,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 66,
-      "last_used_at": "2026-12-09 16:46:18",
+      "used_count": 67,
+      "last_used_at": "2026-12-09 16:50:35",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -1013,9 +1022,10 @@
         "frog-af704e6c5c1b4748a19439b0e425332b",
         "frog-f7e49f279fef435e8ed7de662925f400",
         "frog-39c649cbbd5342ebb94b7c296ecef684",
-        "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+        "frog-d9b528bd28c34fc187a0fa0c6eaeea83",
+        "frog-45c972f9a4964f0580d3d1542f457caf"
       ],
-      "last_used_task": "frog-d9b528bd28c34fc187a0fa0c6eaeea83"
+      "last_used_task": "frog-45c972f9a4964f0580d3d1542f457caf"
     },
     {
       "factor_id": "F-C-001",
