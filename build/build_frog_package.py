@@ -73,7 +73,8 @@ PROMPT_WARN_BYTES = 63000
 
 # 超出上限的技能不再内联这两个数据块（因子库已在系统提示词里，词库只在成稿/质检用）
 SKIP_ASSET_INLINE = {
-    'geo-content-plan': ('factor_library.json', 'locale_profiles.json'),
+    # 企业类型档案由平台在任务提示词里按 fields.business_type 展开，无需整份内联
+    'geo-content-plan': ('factor_library.json', 'locale_profiles.json', 'business_profiles.json'),
 }
 
 # 分类器唯一实现（本地平台与青蛙工具共用这一段代码）
