@@ -154,7 +154,12 @@
             "\\bdual[- ]boot\\b",
             "\\bspring\\s+boot\\b",
             "\\bboot\\s+(?:clutter|speed|performance|process|session|drive|record|experience)\\b",
-            "\\b(?:reduce|slow|speed\\s+up|faster|quick)\\s+boot\\b"
+            "\\b(?:reduce|slow|speed\\s+up|faster|quick)\\s+boot\\b",
+            "\\b(?:can.t|won.t|cannot|unable\\s+to|fails?\\s+to|failed\\s+to)\\s+(?:even\\s+)?boot\\b",
+            "\\b(?:windows|the\\s+(?:pc|computer|laptop|system|device)|your\\s+(?:pc|computer|laptop|system|device))\\s+(?:won.t|can.t|cannot|doesn.t|didn.t|fails?\\s+to|failed\\s+to)\\s+boot\\b",
+            "\\b(?:windows|the\\s+(?:pc|computer|laptop|system|device)|your\\s+(?:pc|computer|laptop|system|device))\\s+boots\\b",
+            "\\bboot\\s+(?:failure|errors?|problems?|issues?)\\b",
+            "\\bboot\\s+back\\b"
           ]
         },
         {
