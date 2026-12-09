@@ -27,7 +27,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - P0 必答问题必须进入资产 Brief 的 FAQ 或 `key_points`（普通资产至少 3 条以买家原问句写 FAQ）；cover target 的缺口作为该资产补写清单；
    - **优先级说明**：画像只影响「内容角度、FAQ 问题、重点顺序」，不改变事实、证据与分层；词包 / 采样 / 知识库有真实来源时一律以真实内容为准，画像不替代、不改写任何真实数据；
    - 无 `research/` 产物时，读任务输入里的 `agent_params.persona_json`（青蛙通道由平台内联同一份产物，含 persona/questions/coverage summary）；两者都没有才跳过本节，回到按词包直接规划。
-1. **清洗 query**：`keyword_pack` 每行一条；`topics` 提供主题归属；按大小写/单复数/标点归一后去重，问句保留原始问法。
+1. **清洗 query**：`keyword_pack` 每行一条；`topics` 提供主题归属；只去掉归一化后完全相同的重复行（忽略大小写、首尾标点与多余空格），不做单复数/近义合并；问句保留原始问法，每条 query 独立成一个资产。
 2. **意图分类**：逐条按 [references/intent-map.md](references/intent-map.md) 判定，必须写 `intent_signals`（词面证据）与 `confidence`。
 2.1 **意图结构解析（每条 query 必做，写入 item）**：拆解 `primary_query`，输出 `question_type`（which/what/how/why/where/compare/price/buy）、`core_object`（用户真正要的答案对象，取自 query 宾语）、`constraints`（修饰条件数组：预算/距离/房型/学区等，只作筛选维度）、`answer_form`（list/tutorial/compare/definition/spec/buy，outline 按形态组织）、`query_answer`（一句话英文直答模板，覆盖 core_object 与 constraints）。
    - **which 子类型（question_type=which 必填 `which_subtype`，其余类型省略）**：`platform_list`（要网站/APP/平台/市场名单）、`product_list`（要产品/型号/供应商/服务商名单）、`taxonomy`（要类型/类别，如 which types of…）、`criteria`（要文件/检查项/功能/资质，如 which documents/features…）、`comparison`（在若干对象中选一个，如 which is better/cheaper…）。子类型决定答案载体与 outline 骨架：platform_list/product_list → 可枚举名单（官网零竞品时用「能力类型 + 官方源 + 自家示例」）；taxonomy → 分类树；criteria → 检查清单；comparison → 对比维度 + 判定规则（对比对象是竞品时只落三方）。不得把 taxonomy/criteria 写成平台名单，也不得把 platform_list/product_list 写成一整套 how-to。
@@ -35,14 +35,14 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - **outline 绑定**：platform_list/product_list 的 outline 必须为每个 `answer_items` 各留一节（H2 含该答案项），每节 points 至少覆盖「能确认什么 / 不能确认什么 / 在哪里看到」；方法论只能占 1 节，不能替代答案节。
    - 硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；which 类标题不得改成 How to / What to / Why 开头；把 `constraints` 当主题、丢 `core_object` 的 item 无效，必须重写。字段规则与示例见 [references/intent-map.md](references/intent-map.md)。
 
-2.2 **FAQ 问句来源与问法（硬性）**：FAQ 问题只能逐字取自 ①词包 `primary_query` / `secondary_queries` 里的疑问句 ②`persona_json.questions` 的 `question`（P0 优先，`from_query` 指回原 query）③采样 `answers.jsonl` 的原始 query。三者都没有时，用买家口语问法（Which… / Can I… / How do I…），禁止自造采购审查式问句（如「What documents should a supplier provide during onboarding?」）；以供应商/买家为主语的流程问句（How do suppliers… / What should a supplier…）改写成买家视角，query 本身是第三方问法时保留原问句。每条问题 ≤14 词、带问号；`outline` 的 FAQ 小节、`faq` 字段与成稿必须用同一批问句，不得改写。`answer_form` 按问法判定：which/who/where 或要名单 → list；how → tutorial；what is/meaning → definition；vs/compare/alternative → compare；price/cost → buy；specs/参数 → spec；「which suppliers can…」要的是名单，判 list。
+2.2 **FAQ 问句来源与问法（硬性）**：FAQ 问题只能逐字取自 ①本资产对应 query（`primary_query`）里的疑问句 ②`persona_json.questions` 的 `question`（P0 优先，`from_query` 指回原 query）③采样 `answers.jsonl` 的原始 query。三者都没有时，用买家口语问法（Which… / Can I… / How do I…），禁止自造采购审查式问句（如「What documents should a supplier provide during onboarding?」）；以供应商/买家为主语的流程问句（How do suppliers… / What should a supplier…）改写成买家视角，query 本身是第三方问法时保留原问句。每条问题 ≤14 词、带问号；`outline` 的 FAQ 小节、`faq` 字段与成稿必须用同一批问句，不得改写。`answer_form` 按问法判定：which/who/where 或要名单 → list；how → tutorial；what is/meaning → definition；vs/compare/alternative → compare；price/cost → buy；specs/参数 → spec；「which suppliers can…」要的是名单，判 list。
 > 青蛙打包说明：技能单字段上限 65535 字节；frog 包内本段压缩为短指针（详细判定放系统提示词 agent.md「四、方案阶段 2.1」），本地/GitHub 保留全量。
 
 2.2 **竞品口径与零竞品答案（客户硬性要求，官网零竞品）**：官网资产（blog/landing/category/sku/faq）任何情况禁止竞品品牌名、竞品平台名、竞品对比，以及“其他平台 / 主流平台 / 大多数网站 / other platforms / most platforms”这类泛化他者表述。目录型 query（which websites/apps/platforms/suppliers/products…）的完整点名答案只落 `thirdparty_pr` / `thirdparty_review` / `qna`（允许点名平台）；官网承接页不得写成纯 how-to 或只讲自家：必须用 `answer_items` 给出 ≥3 类可枚举答案（能力类型 / 品类 + 识别信号 + 官方权威源），其中必须有一条自家品牌项（全称 + 凭什么 + 适合谁），其余为能力类型；枚举不出 3 类就只落三方或进 `gaps`，禁止在官网硬凑。
 3. **节点归属（stage）**：逐条把 query 归到三层（`ai_exposure` AI曝光 / `pdp` 转化层 / `conversion` 对比决策）。存在 `plan/path_plan.json` 时直接用其 `stage` / `secondary_stage`；缺失时按 [references/stage-map.md](references/stage-map.md) 就地打标（1 主节点 + 1 次节点，次节点可 null）。stage 只决定「在哪层发力」，不替代渠道落位。
-4. **聚合 cluster**：同实体 + 同意图 + 同主题合并；一个 query 只能有一个 `primary_query` 归属。**每个 item 必须写 `cluster`**（同主题聚合标识，建议「主实体-主题」），平台按它做规模化检查。
-   - **规模化红线**：同一 `cluster` 最多 2 篇（1 篇 pillar + 1 篇 supporting）。同 cluster 超过 2 条 query 时，必须合并进同一资产的 `secondary_keywords` 或正文小节，禁止按 query 变体（同义改写、长尾堆叠）批量造页。
-   - 平台成稿后会做 cluster 上限与近重复（5-gram 相似度）检查，见 `qa/重复度检查.md`；新任务超限或判定为同构内容即阻断，需合并重写。
+4. **逐条落位（不聚合）**：一条 query 只对应一个资产（`primary_query` 唯一），禁止把多条 query 合并进同一资产，也不再使用 `secondary_queries` 承接其他 query。**每个 item 仍写 `cluster`**，但它只是主题标签（建议「主实体-主题」），用于分组展示，不限制同 cluster 的资产数量。
+   - 不同 query 即使同主题，也必须各自成篇；不得因 query 变体（同义改写、长尾堆叠）共用一篇，也不得把一条 query 塞进另一篇的正文小节。
+   - 平台成稿后只做近重复（5-gram 相似度）检查，见 `qa/重复度检查.md`；判定为同构内容即阻断，需按各自 query 重写角度，而不是合并。
 5. **渠道落位**：按 [references/channel-map.md](references/channel-map.md) 的决策树选择 `channel` / `asset_type`；只允许使用 `fields.asset_types` 里启用的类型；无法落位的进 `gaps`。
 5.5 **因子库（决定 Brief 的重点与排序）**：读取 `factor_library.json`（优先平台根目录实时库；skill 内 `assets/factor_library.json` 为 v1 草案兜底）。
    - 每个资产按 `stage` 选 2-4 个重点因子：全局因子（`category=global`）+ 本层因子（`category=stage` 且 `stage` 匹配），写入 item 的 `factors`（因子 id 数组）。
@@ -106,7 +106,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - **资产互链（必填）**：每个官网内容类资产（blog / category / landing / faq）至少写 1 条指向本次其他资产的 `internal_links`（优先 blog↔blog、blog↔category/landing/faq），不得只链商品页；锚文本必须具名，目标必须是本矩阵里已给 `target_url` 的其他资产，禁止自链与死链。
 8.5 **引用内容参考**：`research/citations.json`（或 `sampling.json.citations`）存在且有 `status=ok` 条目时，把与 item `stage` **同层**的引用条目写入该 item 的 `reference_citations`（`[{title, url, domain, headings, excerpt 前 200 字}]`），并把「AI 正在引用这类结构」的可借鉴点落进 `key_points`。使用规则严格按 [references/citation-usage.md](references/citation-usage.md)：只借鉴结构与证据点，禁止照抄原文句子；官网资产不因引用内容引入竞品品牌名。
 9. **自检**（必须全部通过）：
-   - 字段名必须与 schema 完全一致：`asset_id`（不是 id）、`primary_query`（不是 query）、`secondary_queries`、`intent`、`stage`、`secondary_stage`、`channel`、`asset_type`；字段名写错会导致平台勾选成稿失败，写完后逐项核对。
+   - 字段名必须与 schema 完全一致：`asset_id`（不是 id）、`primary_query`（不是 query）、`intent`、`stage`、`secondary_stage`、`channel`、`asset_type`；字段名写错会导致平台勾选成稿失败，写完后逐项核对。
    - `summary.total_queries == len(items) + len(gaps)`
    - 每个 `primary_query` 在 items 中唯一
    - `asset_id` 唯一，格式 `<type>-NN`（如 `blog-01`、`sku-03`）

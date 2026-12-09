@@ -16,7 +16,6 @@
     {
       "asset_id": "blog-01",
       "primary_query": "how to choose an outdoor led display",
-      "secondary_queries": ["outdoor led display buying guide"],
       "query_text": "how to choose an outdoor led display",
       "intent": "informational",
       "intent_label": "信息型",
@@ -62,7 +61,7 @@
     {"query": "best led wall reddit", "reason": "no_asset_type", "suggestion": "启用社区问答或三方评测"}
   ],
   "clusters": [
-    {"name": "outdoor-led-selection", "pillar": "blog-01", "supporting": ["blog-02", "faq-01"]}
+    {"name": "outdoor-led-selection", "assets": ["blog-01", "blog-02", "faq-01"]}
   ]
 }
 ```
@@ -83,6 +82,7 @@
 - `outline` 至少 3 项（sku/faq 可 2 项）；每项必须有 `h2` 与 `points`（≥1）
 - `word_count`：blog 700-1500；landing 300-700；sku 150-400；category 600-1000；faq 300-600；qna 150-350；pr 400-700；social ≤150；ecommerce 200-500
 - `confidence` 0-1；`<0.70` 时 `needs_review` 必须为 true
+- `secondary_queries`：禁止输出。一条 query 只对应一个资产，平台不再把多条 query 合并进同一篇；`cluster` 仅作主题标签，不限制同组资产数量
 - `summary` 必须与 items/gaps 实际统计一致
 - `summary.by_stage` 必须与 items 的 `stage` 统计一致；`secondary_stage` 不进 by_stage
 - `factors`：因子 id 数组（2-4 个），取自 `factor_library.json`；全局因子 + 本层因子各至少 1 个；只影响 Brief 的重点与排序，不改判事实；若引用了库中不存在的因子名，必须同步把该名称写进 `plan/factor_updates.json`（`action=add`，`name` 用该名称，`category`/`stage` 按资产层级填），平台会自动建条目并标“新增”，并把矩阵里的引用改写为正式 id

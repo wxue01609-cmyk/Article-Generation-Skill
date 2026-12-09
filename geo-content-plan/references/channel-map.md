@@ -32,12 +32,12 @@
 - `P0`：品牌/型号 + 交易意图；高商业价值的 comparison；核心品类大词；已有转化页缺失
 - `P1`：品类教育、主要 informational 词、关键 support 词
 - `P2`：长尾、低量、纯认知、可延后
-- 同 cluster 内：pillar 先于 supporting；有内链依赖的按 `publish_order` 排序
+- 多条 query 各自成篇时，按 `priority` 与 `publish_order` 排序；有内链依赖的先排
 
-## Cluster 与去重
-- 同实体 + 同意图 + 同主题 → 一个 cluster；选搜索需求最宽的一条做 pillar，其余做 supporting。
-- 一个 query 只能有一个 primary asset；其他资产可在 `secondary_queries` 中承接，但不得同标题、同角度。
-- 若两个 query 语义等价（单复数/拼写/词序），合并为一条，另一个写入 `secondary_queries`。
+## 主题标签与去重
+- 同实体 + 同意图 + 同主题可以打同一个 `cluster` 标签；`cluster` 只用于分组展示，不限制资产数量，也不合并 query。
+- 一条 query 对应一个资产（`primary_query` 唯一）；不使用 `secondary_queries`，禁止把多条 query 合并进同一篇。
+- 清洗时只去掉归一化后完全相同的重复 query（仅大小写/首尾标点/多余空格不同不算差异）；单复数、拼写变体、词序不同的 query 均按独立 query 规划，不得合并。
 
 ## 渠道硬约束
 - 官网 blog/landing/category/sku/faq：禁止竞品品牌名、竞品对比表、A vs B。

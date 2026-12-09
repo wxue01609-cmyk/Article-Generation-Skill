@@ -172,7 +172,6 @@ def main():
     check(results, 'warning' if pending else 'blocking', '站内内链 target_url 闭环',
           ('待发布回填: %s' % pending) if pending else (('死链: %s' % dead) if dead else ''))
 
-    seen_secondary = {}
     for idx, it in enumerate(items):
         if not isinstance(it, dict):
             continue
@@ -297,9 +296,10 @@ def main():
             if hit:
                 check(results, 'blocking', '%s 官网资产不点名竞品' % aid, '命中: %s' % hit)
 
-        # 次查询重复复用检查
-        for sq in it.get('secondary_queries') or []:
-            seen_secondary.setdefault(sq, []).append(aid)
+        # 逐条落位：禁止把多条 query 聚合成一个资产
+        if it.get('secondary_queries'):
+            check(results, 'blocking', '%s 禁止聚合 query' % aid,
+                  'secondary_queries 必须为空；一条 query 只对应一个资产')
 
     # summary 一致性
     if 'total_queries' in summary:

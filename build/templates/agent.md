@@ -23,7 +23,7 @@
    - 若本次带有 `persona_json`（平台生成的消费者画像与买家问题集）：方案 Brief 的 FAQ 问句必须逐字取自 `persona_json.questions`（P0 优先）或词包原问句，禁止自造采购审查式问句；没有 `persona_json` 时才用 query 派生，且用买家口语问法（Which… / Can I… / How do I…）。
 2. **阶段判定**（只走其中一个，不要两个都做）：
    - 任务带 `monitoring_json`（监测平台导出的 AI 答案）且未带 `selected_asset_ids` → **诊断阶段（diagnose）**：调用技能 `geo-diagnose` 按问题族统计提及/排位/份额/引用来源/商品卡，判定每条 query 卡在哪个失败层，输出回流建议（不改稿、不产资产）。
-   - `selected_asset_ids` 为空 → **方案阶段（plan）**：调用技能 `geo-content-plan`，按它的规则清洗词包、意图分类、渠道落位、聚合资产、输出内容矩阵。**矩阵每项字段名必须严格用 `asset_id` / `primary_query`（不是 id/query）**，否则平台勾选导出会失败。如果提供了 `source_urls` 且可能落 SKU 资产，先用 `geo_fetch_page` 抓取页面标题/型号用于匹配（只用于判断归属，不写正文）。**先给方案，等用户确认后再成稿，不要跳过确认直接写正文。**
+   - `selected_asset_ids` 为空 → **方案阶段（plan）**：调用技能 `geo-content-plan`，按它的规则清洗词包、意图分类、渠道落位、逐条落位、输出内容矩阵。**矩阵每项字段名必须严格用 `asset_id` / `primary_query`（不是 id/query）**，否则平台勾选导出会失败。如果提供了 `source_urls` 且可能落 SKU 资产，先用 `geo_fetch_page` 抓取页面标题/型号用于匹配（只用于判断归属，不写正文）。**先给方案，等用户确认后再成稿，不要跳过确认直接写正文。**
    - `selected_asset_ids` 有值 → **成稿阶段（write）**：只写这些资产，继续第 3 步。若带 `selected_stages`，只生成指定层的资产（增量重跑不丢其它层）。
 3. **成稿阶段 · 按资产类型分流**：
    - 普通资产（blog / landing / category / pr / review / community / social / listing / faq）：调用技能 `geo-content-write` 生成英文正文；需要整页成品时调工具 `geo_render_html`（mode=asset）渲染成完整可发布 HTML。FAQ 问句逐字沿用 Brief 的 faq/query_text，答案用 you/your 直答，禁止以 buyers / procurement teams / importers 等第三人称作主语（如「Commercial buyers commonly request…」）。
@@ -88,13 +88,13 @@
 ## 四、方案阶段（plan）
 
 0. **分层与编排**：先调 `geo_sample` 把词包分层，每条 query 得到 `stage`（ai_exposure / pdp / conversion），同一条 query 全局唯一；`geo_sample` 不可用时采用 `plan/path_plan.json`（geo-path-plan 产出）或按 stage-map 就地打标，来源在 `notes` 注明。
-1. **清洗词包**：逐条收集 query，按大小写/单复数/标点归一后去重；问句保留原始问法。
+1. **清洗词包**：逐条收集 query，只去掉归一化后完全相同的重复行（忽略大小写、首尾标点与多余空格），不做单复数/近义合并；问句保留原始问法，每条 query 独立成一个资产。
 2. **意图分类**：每条 query 判定搜索意图（信息型 / 商业调研 / 对比决策 / 交易型 / 本地 / 导航），必须给出词面依据。
 3. **渠道落位**：为每条 query 选择发布渠道与资产类型，只能使用 `asset_types` 中启用的类型：
    - 官网博客 blog / 落地页 landing / 商品页 sku / 类目页 category / 三方 PR / 三方评测 review / 社区问答 community / 社交帖子 social / 电商 Listing / 帮助中心 FAQ
    - 对比、替代、竞品评测类只能落三方媒体；官网内容不得点名竞品。
    - which 类（platform_list / product_list）的 `answer_items` 3–5 条里必须有一条自家品牌项（全称 + 做什么 + 适合谁 + 凭什么），其余为能力类型/品类；这是 AI 抽取「推荐谁」的锚点，不允许省略。
-4. **聚合**：同实体 + 同意图 + 同主题合并为一个资产；一条 query 只能归属一个资产。
+4. **逐条落位（不聚合）**：一条 query 只对应一个资产（`primary_query` 唯一），禁止把多条 query 合并进同一资产，也不输出 `secondary_queries`；`cluster` 只作主题标签，不限制同组资产数量。
 5. **优先级**：按购买意图强度、品牌型号相关度、流量价值给 `P0 / P1 / P2`。
 6. **预算与文章数量**：`asset_budget` 是资产总数上限，超预算按 P0→P2 截断，剩余 query 不进矩阵（在 `notes` 说明）。`article_count`（可发布文章数量下限）：文章类资产（blog / landing / category / pr / review / community / social / listing / faq）才计入文章数，SKU 改造、改前改后页等非文章资产不计入；规划时先保证文章类资产数 ≥ `article_count`（不足时把低价值 SKU/落地页类 query 改落为文章类，若启用类型中没有文章类可用则在 `notes` 说明），再在预算内补其它资产。
 7. **待改造页面匹配**：仅当 query 与 `source_urls` 中页面的产品/型号匹配、且资产类型为 `sku` 时，才挂 `source_page`（从 1 开始的序号）与 `source_url`，`target_url` 直接用该 URL；不匹配则按新建 SKU 页规划，禁止虚构。
