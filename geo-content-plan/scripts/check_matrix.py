@@ -63,6 +63,8 @@ TITLE_ENUM_RE = re.compile(
     r'(which|best|top|types of|options|sites|websites|apps|tools|platforms?|portals?|'
     r'suppliers?|manufacturers?|brands?|models?|devices?|software|services?|\b\d+\b)', re.I)
 TITLE_BAD_PREFIX_RE = re.compile(r'^\s*(how to|what to|why\b|a guide to|guide to)', re.I)
+# angle 里出现承诺类措辞时，提示逐条核对 outline 是否有对应小节
+PROMISE_RE = re.compile(r'(补充|单独写|写一节|再写|补一节|add a section|include a section|cover|explain how)', re.I)
 
 
 # 标题不得照抄 query：忽略大小写/标点/疑问词后，query 实词被标题覆盖 ≥85% 即视为复述
@@ -234,6 +236,12 @@ def main():
         if len(title_text) > 65:
             check(results, 'warning', '%s 标题超长' % aid,
                   'title %d 字符，需精简到 65 字符内，当前=%r' % (len(title_text), title_text))
+        angle_text = str(it.get('angle') or '')
+        promises = [x.strip() for x in re.split(r'[；;。\n]', angle_text) if PROMISE_RE.search(x)]
+        if promises:
+            check(results, 'warning', '%s angle 承诺需核对 outline 落位' % aid,
+                  '以下承诺必须在 outline 的 H2/points 找到对应落点，否则删掉该承诺：%s'
+                  % ' / '.join(x[:80] for x in promises[:3]))
 
         # outline
         outline = it.get('outline') if isinstance(it.get('outline'), list) else []
