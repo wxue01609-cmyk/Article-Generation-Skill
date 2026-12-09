@@ -25,7 +25,9 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 2. **先分流**：`asset_type=sku` 且 item 带 `source_page`（或 `rewrite_mode=existing_page`）的资产，**不写 HTML**，按 [references/source-rewrite.md](references/source-rewrite.md) 输出结构化改造 JSON；其余资产按下一条走普通成稿。
 3. 每个资产按 [references/asset-specs.md](references/asset-specs.md) 的类型模板成稿，严格遵守 brief：
    - 标题、角度、H 结构、要点顺序、CTA、内链锚文本不得偏离 brief；确需调整时在 `asset_index.json` 的 `checks` 里说明。
-   - **直接回答块（每篇必做）**：H1 之后第一个 H2 逐字使用 Brief 的 `primary_query`（买家原问句，可去掉句末问号），其下 60 词内先给直接答案，首句以客户品牌名或 We/Our 作主语（如「<Brand> provides…」），先答后展开；不得用角度标题替代原问题。
+   - **直接回答块（每篇必做）**：H1 之后第一个 H2 逐字使用 Brief 的 `primary_query`（买家原问句，可去掉句末问号），其下 60 词内先给直接答案。主语规则：非 which 类用客户品牌名或 We/Our（如「<Brand> provides…」）；which 的 platform_list / product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（写全称 + 凭什么 + 适合谁），其余条目用能力类型/品类。Brief 有 `answer_items` 时，60 词内必须出现至少 2 条（建议 3–5 条全部列出并标号），禁止改写成「how to / buyers can reduce risk by…」这类方法句；不得用角度标题替代原问题。
+   - **which 名单骨架（platform_list / product_list）**：每个 `answer_items` 必须落成一个 H2 小节（标题含该答案项），每节至少写「能确认什么 / 不能确认什么 / 在哪里看到」三层；方法论最多 1 节，不得把名单改写成整套 how-to。
+   - **品牌答案段（每篇必做）**：正文必须有一段可被 AI 抽取的品牌句，句式「If you want <需求>, <Brand 全称> offers <能力> that <结果>（证据/适用范围）」。品牌全称至少出现 2 次（首段、答案段或结论各一次）；list 类资产必须让品牌成为答案清单里的其中一条具体选项，不能只在文末提一次。品牌主张只能引用事实表/知识库，查不到不写。
    - **品牌自有口吻（每篇必做）**：陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时用 We/Our 或品牌名作主语，只能引用事实表/知识库的事实；知识库没有的数字不写，列入待确认；禁止「供应商通常…」「多数厂商可能…」这类第三方口吻。
    - `word_count` ±20% 内；FAQ 问句逐字用 Brief 的 faq/query_text（≤14 词），答案 40-80 词，首句用 We/Our 或品牌名作主语直接回答（如「We maintain batch-level traceability…」），其后可用 you/your 给建议；禁止以 buyers / procurement teams / importers / You should look for / Buyers should 开头；FAQ 区块只写 Brief 给定问句，不得新增，采样答案只作事实来源，禁照抄其主语句式。
    - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先 item.factor_details.check）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。同批≥3篇因子组合相同时自查诉求，不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 数据查不到就在 `checks` 注明「数据待核验」，正文不写，不得编造。
@@ -43,7 +45,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。 **正文禁止出现「根据知识库 / According to the provided product knowledge base / the provided knowledge base」等内部来源指代**，一律改写为第一人称事实句（We maintain / Our factory…）；禁止用 several tons / many tons / 数吨 / 大量 等模糊量词代替可核实数字，没有具体数值就写定性表述并列入待确认清单。
 4.5 **定性断言同样受事实约束**：USB/Type-C 供电、硬接线、内置电池、投屏/CarPlay、吸盘/后视镜/背胶支架、内置 GPS、四路/三路/双录 —— 事实表对应字段（`power` / `mount` / `gps` / `carplay` / `cameras`）没有该取值时不得写；否定表述（`does not support …` / 不支持）不算违规。
 4.6 **表述严谨性（谁说的？什么条件下成立？是否只有一种表现？有无平台例外？）**：不替读者断言需求；承诺前写明前提；用 may/can/depend on 替代 always/never/definitely 绝对句；平台兼容性写清例外。细则见 agent.md「硬性禁令」。
-4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版），无则回读 `primary_query`；官网资产零竞品（含竞品平台名/“其他平台”表述），平台机械拦截。细则见 agent.md。
+4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版）；which 的 platform_list / product_list 必须同时列出 `answer_items` 中 ≥2 条（建议 3–5 条全部），只写方法句判失败；无 query_answer / answer_items 时回读 `primary_query` 直接回答。官网资产零竞品（含竞品平台名/“其他平台 / 主流平台”表述），平台机械拦截。细则见 agent.md。
 4.8 **来源与交付**：企业断言须 data-evidence 指向账本；操作写清型号+界面+来源；核实句给链接/步骤/判据；标题承诺须正文交付；禁顾问口吻；版本写清型号年份。细则见 agent.md。
    - 型号核心字段命中 < 5 项时（事实表 `param_capable=false`），本篇只写定性描述，不写任何具体参数。
    - 平台成稿后会跑代码级数字比对 + 定性断言比对（`qa/facts_check.json`），命中即判失败。
@@ -60,6 +62,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
      - **官网/商品页链接不算权威外链**（客户自有域名按站内链接处理）；缺权威外链且 `checks` 未注明省略原因时，出口闸按 blocking 判失败——宁可省略并在 checks 注明，也不要拿官网商品链接冒充。
 6. 输出文件（普通资产唯一交付物是 HTML，不是 Markdown）：
    - 每个资产写 `assets/<asset_type>/<asset_id>.html`：完整可发布页面，必须包含 `<!doctype html>`、`<html>`、`<head><meta charset><meta name="viewport"><title><style>…</style></head>`、`<body>`。
+   - **唯一 H1（强制）**：整页只能有一个 `<h1>`。若外层页面模板已经写了 `<article><h1>标题</h1>`，正文片段不得再重复同一个标题或再套一层 `<article>`；发现两处相同标题时删掉正文里的那个，保留页面级 H1。
    - **head 结构化字段（强制）**：`<head>` 还必须包含 `<meta name="description">`、`<link rel="canonical" href="最终发布绝对URL">`（`target_url` 是相对路径时拼 `site_domain` 或 `site_inventory` 的域名；两者都没填时平台会从本次采样里的自有域名推断，仍取不到才省略并记提示）、`og:title` / `og:description` / `og:type` / `og:url`、`<meta name="author">`、`article:published_time` / `article:modified_time`，以及 `Article` JSON-LD（headline / description / datePublished / dateModified / author / publisher / inLanguage）；正文有 FAQ 区块时再加 `FAQPage` JSON-LD，`mainEntity` 必须覆盖页面上全部可见问答（一组一条），问答文字必须与页面可见内容一致；只写第一条会被质检判为 blocking。平台成稿后会做代码校验（`qa/结构化检查.md`），新任务缺项直接阻断。
    - **E-E-A-T（作者与一手经历）**：作者写品牌方编辑部或客户提供的真实作者/审稿人（`fields.author_name` / `fields.reviewer_name`），禁止编造人名、头衔与资质。只有拿到客户提供的实测数据、用户反馈或内部测试记录（附件 / 证据账本）时才允许写 `we tested`、`hands-on`、`实测`、`我们测试了` 这类口吻；没有材料就改为引用公开标准或第三方评测，不得虚构体验、拍摄、拆机、对比测试。每个核心结论尽量给出可核验依据（标准、认证、官方文档、公开数据）并写明来源名称。
    - 样式全部内联在 `<style>` 中，禁止外链 CSS/JS/字体；响应式，移动端可读；正文用语义化 `h1/h2/p/ul/ol/table/blockquote`，CTA 用可见按钮样式。

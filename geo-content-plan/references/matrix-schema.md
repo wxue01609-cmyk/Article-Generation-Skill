@@ -70,6 +70,9 @@
 ## 字段约束
 - `intent` 只能取：informational / commercial / transactional / navigational / support / community / news / local
 - `question_type` / `core_object` / `constraints` / `answer_form` / `query_answer`：意图结构解析（步骤 2.1）必填；`core_object` 必须直接来自 `primary_query` 的宾语；`constraints` 只作筛选维度不得作主题；`query_answer` 是成稿首段直答与质检意图关的基准（官网资产=无竞品版）
+- `which_subtype`：question_type=which 时必填，取 platform_list / product_list / taxonomy / criteria / comparison；其余 question_type 省略。判定与骨架见 [intent-map.md](intent-map.md)
+- `answer_items`：which 的 platform_list / product_list 必填，3–5 条字符串，每条「答案项 — 识别信号或依据」；官网资产只能用能力类型/品类/自有产品线，禁止竞品品牌名；`query_answer` 必须复述其中 ≥3 项，禁止只写方法句
+- `answer_form` 与 `which_subtype` 对应：platform_list/product_list→list；taxonomy→definition；criteria→spec；comparison→compare；which 类标题不得以 How to / What to / Why 开头
 - 竞品口径：官网资产（blog/landing/category/sku/faq）禁止任何竞品信息（品牌名/平台名/竞品对比/“其他平台”推荐）；目录型 query（which websites/apps/where can I…）的完整答案只落 `thirdparty_pr` / `thirdparty_review` / `qna`
 - `stage` 只能取：ai_exposure / pdp / conversion（转化路径三层：AI曝光 / 对比决策 / 转化层）；`secondary_stage` 同三值之一或省略（null 时省略），不得等于 `stage`
 - `funnel` 只能取：TOFU / MOFU / BOFU / Retention

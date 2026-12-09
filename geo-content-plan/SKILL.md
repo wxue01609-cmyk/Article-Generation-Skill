@@ -29,10 +29,16 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - 无 `research/` 产物时，读任务输入里的 `agent_params.persona_json`（青蛙通道由平台内联同一份产物，含 persona/questions/coverage summary）；两者都没有才跳过本节，回到按词包直接规划。
 1. **清洗 query**：`keyword_pack` 每行一条；`topics` 提供主题归属；按大小写/单复数/标点归一后去重，问句保留原始问法。
 2. **意图分类**：逐条按 [references/intent-map.md](references/intent-map.md) 判定，必须写 `intent_signals`（词面证据）与 `confidence`。
-2.1 **意图结构解析（每条 query 必做，写入 item）**：拆解 `primary_query`，输出 `question_type`（which/what/how/why/where/compare/price/buy）、`core_object`（用户真正要的答案对象，取自 query 宾语）、`constraints`（修饰条件数组：预算/距离/房型/学区等，只作筛选维度）、`answer_form`（list/tutorial/compare/definition/spec/buy，outline 按形态组织）、`query_answer`（一句话英文直答模板，覆盖 core_object 与 constraints）。硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；把 `constraints` 当主题、丢 `core_object` 的 item 无效，必须重写。字段规则与示例见 [references/intent-map.md](references/intent-map.md)。
+2.1 **意图结构解析（每条 query 必做，写入 item）**：拆解 `primary_query`，输出 `question_type`（which/what/how/why/where/compare/price/buy）、`core_object`（用户真正要的答案对象，取自 query 宾语）、`constraints`（修饰条件数组：预算/距离/房型/学区等，只作筛选维度）、`answer_form`（list/tutorial/compare/definition/spec/buy，outline 按形态组织）、`query_answer`（一句话英文直答模板，覆盖 core_object 与 constraints）。
+   - **which 子类型（question_type=which 必填 `which_subtype`，其余类型省略）**：`platform_list`（要网站/APP/平台/市场名单）、`product_list`（要产品/型号/供应商/服务商名单）、`taxonomy`（要类型/类别，如 which types of…）、`criteria`（要文件/检查项/功能/资质，如 which documents/features…）、`comparison`（在若干对象中选一个，如 which is better/cheaper…）。子类型决定答案载体与 outline 骨架：platform_list/product_list → 可枚举名单（官网零竞品时用「能力类型 + 官方源 + 自家示例」）；taxonomy → 分类树；criteria → 检查清单；comparison → 对比维度 + 判定规则（对比对象是竞品时只落三方）。不得把 taxonomy/criteria 写成平台名单，也不得把 platform_list/product_list 写成一整套 how-to。
+   - **可枚举答案 `answer_items`（platform_list / product_list 必填，3–5 条）**：每条写成「答案项 — 识别信号或依据」；答案项必须是用户能直接照着用的类型/品类/自有产品线，不能是「explain their process 的平台」这类空泛概括；官网资产不得出现竞品品牌名；`answer_items` 里必须有一条是自家品牌项（格式：`<Brand 全称> — 做什么；适合谁；凭什么（证据）`），其余为能力类型/品类——这是 AI 抽取「推荐谁」的锚点，不允许省略；`query_answer` 必须复述这组答案（≥3 项）并点名一次品牌全称，不得只写方法句。示例见 [references/intent-map.md](references/intent-map.md)。
+   - **outline 绑定**：platform_list/product_list 的 outline 必须为每个 `answer_items` 各留一节（H2 含该答案项），每节 points 至少覆盖「能确认什么 / 不能确认什么 / 在哪里看到」；方法论只能占 1 节，不能替代答案节。
+   - 硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；which 类标题不得改成 How to / What to / Why 开头；把 `constraints` 当主题、丢 `core_object` 的 item 无效，必须重写。字段规则与示例见 [references/intent-map.md](references/intent-map.md)。
 
 2.2 **FAQ 问句来源与问法（硬性）**：FAQ 问题只能逐字取自 ①词包 `primary_query` / `secondary_queries` 里的疑问句 ②`persona_json.questions` 的 `question`（P0 优先，`from_query` 指回原 query）③采样 `answers.jsonl` 的原始 query。三者都没有时，用买家口语问法（Which… / Can I… / How do I…），禁止自造采购审查式问句（如「What documents should a supplier provide during onboarding?」）；以供应商/买家为主语的流程问句（How do suppliers… / What should a supplier…）改写成买家视角，query 本身是第三方问法时保留原问句。每条问题 ≤14 词、带问号；`outline` 的 FAQ 小节、`faq` 字段与成稿必须用同一批问句，不得改写。`answer_form` 按问法判定：which/who/where 或要名单 → list；how → tutorial；what is/meaning → definition；vs/compare/alternative → compare；price/cost → buy；specs/参数 → spec；「which suppliers can…」要的是名单，判 list。
-2.2 **竞品口径（客户硬性要求，官网零竞品）**：官网资产（blog/landing/category/sku/faq）任何情况禁止竞品品牌名、竞品平台名、竞品对比与“其他平台”推荐。当 `query_answer` 需要点名第三方平台/竞品才能回答（目录型：which websites/apps/where can I…）：完整答案资产只落 `thirdparty_pr` / `thirdparty_review` / `qna`（允许点名平台）；官网最多产「自家能力」承接页（只讲自家与品类化表述，零竞品）；官网无可答内容则只落三方或进 `gaps`，禁止在官网硬凑。
+> 青蛙打包说明：技能单字段上限 65535 字节；frog 包内本段压缩为短指针（详细判定放系统提示词 agent.md「四、方案阶段 2.1」），本地/GitHub 保留全量。
+
+2.2 **竞品口径与零竞品答案（客户硬性要求，官网零竞品）**：官网资产（blog/landing/category/sku/faq）任何情况禁止竞品品牌名、竞品平台名、竞品对比，以及“其他平台 / 主流平台 / 大多数网站 / other platforms / most platforms”这类泛化他者表述。目录型 query（which websites/apps/platforms/suppliers/products…）的完整点名答案只落 `thirdparty_pr` / `thirdparty_review` / `qna`（允许点名平台）；官网承接页不得写成纯 how-to 或只讲自家：必须用 `answer_items` 给出 ≥3 类可枚举答案（能力类型 / 品类 + 识别信号 + 官方权威源），其中必须有一条自家品牌项（全称 + 凭什么 + 适合谁），其余为能力类型；枚举不出 3 类就只落三方或进 `gaps`，禁止在官网硬凑。
 3. **节点归属（stage）**：逐条把 query 归到三层（`ai_exposure` AI曝光 / `pdp` 转化层 / `conversion` 对比决策）。存在 `plan/path_plan.json` 时直接用其 `stage` / `secondary_stage`；缺失时按 [references/stage-map.md](references/stage-map.md) 就地打标（1 主节点 + 1 次节点，次节点可 null）。stage 只决定「在哪层发力」，不替代渠道落位。
 4. **聚合 cluster**：同实体 + 同意图 + 同主题合并；一个 query 只能有一个 `primary_query` 归属。**每个 item 必须写 `cluster`**（同主题聚合标识，建议「主实体-主题」），平台按它做规模化检查。
    - **规模化红线**：同一 `cluster` 最多 2 篇（1 篇 pillar + 1 篇 supporting）。同 cluster 超过 2 条 query 时，必须合并进同一资产的 `secondary_keywords` 或正文小节，禁止按 query 变体（同义改写、长尾堆叠）批量造页。
@@ -115,7 +121,7 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 11. **机械自检（有 python 时必须跑）**：写完矩阵后执行
     `python3 scripts/check_matrix.py --project <项目目录> --competitors "<已知竞品，逗号分隔>" --budget <asset_budget>`
     - 退出码非 0 时，按报出的 blocking 逐条修矩阵并重跑，直到 PASS；warning 记进 `risk_notes` 后放行。
-    - 脚本覆盖：字段名（`asset_id`/`primary_query`）、`stage`/`secondary_stage` 合法性、`intent`/`priority`、`asset_type` 启用范围、官网类 `target_url` 必填、站内内链闭环（防死链）、`outline` 结构与条数、`word_count` 档位、`confidence<0.70` 需 `needs_review`、`source_page`/`source_url`/`rewrite_mode` 关联、`summary` 三项统计、`gaps.reason`、`asset_budget` 截断、官网资产不点名竞品。
+    - 脚本覆盖：字段名（`asset_id`/`primary_query`）、`stage`/`secondary_stage` 合法性、`intent`/`priority`、`asset_type` 启用范围、官网类 `target_url` 必填、站内内链闭环（防死链）、`outline` 结构与条数、`which_subtype`/`answer_items` 与标题形态、`word_count` 档位、`confidence<0.70` 需 `needs_review`、`source_page`/`source_url`/`rewrite_mode` 关联、`summary` 三项统计、`gaps.reason`、`asset_budget` 截断、官网资产不点名竞品。
     - 平台（青蛙）环境无 python 时，按上面的清单人工逐条核对并在 `summary` 后注明「未跑 check_matrix.py」。
 
 ## 硬性规则
@@ -126,7 +132,8 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
 - **意图直答（硬性）**：每条 item 必须带 2.1 的意图结构字段；`angle` 与 `title` 直接回答 `core_object` / `query_answer`，把 `constraints` 当主题、丢失 `core_object` 的 item 无效，必须重写。
 - **一 query 一资产 + 主题不串（硬性）**：每个 item 只承接一条主 query；`title` 与 `outline` 第一个 H2 必须同时含 `core_object` 与该 query 的限定词，禁止两条不同 query 合成一篇，禁止标题与 query 主题错位。
 - **品牌自有口吻**：官网资产陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时，`angle` / `key_points` 必须以 We/Our 或品牌名作主语，只能用知识库事实；禁止「供应商通常…」这类第三方口吻；知识库没有的数字写进 `risk_notes` 待确认，禁止 several tons / many tons / 数吨 等模糊量词。
-- **竞品口径（客户硬性要求）**：官网资产零竞品信息；目录型 query（which websites/apps/where can I…）的完整答案只落三方/社区资产，官网最多产「自家能力」承接页（零竞品），不满足就进 `gaps`，禁止为凑数在官网写答非所问内容。
+- **竞品口径（客户硬性要求）**：官网资产零竞品信息；目录型 query（which websites/apps/where can I…）的完整答案只落三方/社区资产，官网承接页必须给出 ≥3 类可枚举答案（`answer_items`），不满足就进 `gaps`，禁止为凑数在官网写答非所问内容。
+- **which 答案形态（硬性）**：question_type=which 时 `which_subtype` 必填；platform_list/product_list 的 `answer_form` 必须是 list、`answer_items` 3–5 条且每条带识别信号；taxonomy 用分类树、criteria 用检查清单、comparison 用对比维度，不得互相套用；which 类标题禁止以 How to / What to / Why 开头（把“哪些”写成“怎么做”即意图错位）。
 - query 含问号或疑问词时，原问句必须进入对应 Brief 的 `query_text` 或 FAQ 问题列表。
 - 给了 URL 不等于必须改造：只有页面与 query 的产品/型号匹配时才挂 `source_page`；不匹配就在 `risk_notes` 说明并放弃使用该页面。
 - JSON 必须闭合、可被 `json.load` 解析；不要用 markdown 代码块包裹，不要写注释。

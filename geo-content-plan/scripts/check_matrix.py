@@ -49,6 +49,20 @@ WORD_COUNT_RANGE = {
     'social': (0, 150), 'ecommerce': (200, 500),
 }
 MIN_OUTLINE = {'sku': 2, 'faq': 2}  # 其余资产默认 3
+WHICH_SUBTYPES = {'platform_list', 'product_list', 'taxonomy', 'criteria', 'comparison'}
+WHICH_ANSWER_FORMS = {
+    'platform_list': 'list', 'product_list': 'list', 'taxonomy': 'definition',
+    'criteria': 'spec', 'comparison': 'compare',
+}
+# 官网零竞品下的泛化他者表述：点名不了竞品，也不能用「其他平台/主流平台」变相指代
+GENERIC_PLATFORM_RE = re.compile(
+    r'(其他平台|其它平台|主流平台|各大平台|大多数网站|大部分平台|'
+    r'other platforms?|other portals?|most platforms?|most portals?|leading platforms?|major portals?)',
+    re.I)
+TITLE_ENUM_RE = re.compile(
+    r'(which|best|top|types of|options|sites|websites|apps|tools|platforms?|portals?|'
+    r'suppliers?|manufacturers?|brands?|models?|devices?|software|services?|\b\d+\b)', re.I)
+TITLE_BAD_PREFIX_RE = re.compile(r'^\s*(how to|what to|why\b|a guide to|guide to)', re.I)
 
 
 def canon_asset_type(value):
@@ -198,6 +212,52 @@ def main():
                 check(results, 'blocking', '%s outline 结构' % aid, '每项需含 h2 与 points(≥1)')
                 break
 
+        # which 子类型与可枚举答案（平台名单 / 产品名单）
+        qt = str(it.get('question_type') or '').strip().lower()
+        subtype = str(it.get('which_subtype') or '').strip().lower()
+        if qt == 'which':
+            if subtype not in WHICH_SUBTYPES:
+                check(results, 'blocking', '%s which_subtype 合法' % aid,
+                      'question_type=which 必须写 which_subtype（platform_list/product_list/taxonomy/criteria/comparison），当前=%r' % it.get('which_subtype'))
+            else:
+                want = WHICH_ANSWER_FORMS.get(subtype)
+                if want and str(it.get('answer_form') or '').strip().lower() != want:
+                    check(results, 'blocking', '%s which answer_form 对应' % aid,
+                          '%s 应为 %s，当前=%r' % (subtype, want, it.get('answer_form')))
+                if TITLE_BAD_PREFIX_RE.search(str(it.get('title') or '')):
+                    check(results, 'blocking', '%s which 标题形态' % aid,
+                          'which 类标题不得以 How to / What to / Why 开头，当前=%r' % it.get('title'))
+                elif not TITLE_ENUM_RE.search(str(it.get('title') or '')):
+                    check(results, 'warning', '%s which 标题未体现枚举' % aid,
+                          '标题建议含 which/best/top/types/具体答案对象或数量，当前=%r' % it.get('title'))
+
+        if qt == 'which' and subtype in ('platform_list', 'product_list'):
+            items_answer = it.get('answer_items')
+            if not isinstance(items_answer, list) or not (3 <= len(items_answer) <= 5):
+                check(results, 'blocking', '%s answer_items 数量' % aid,
+                      '%s 需 3–5 条可枚举答案，当前=%s' % (subtype, items_answer if items_answer is not None else '缺失'))
+                items_answer = items_answer if isinstance(items_answer, list) else []
+            for n, entry in enumerate(items_answer, 1):
+                text = str(entry or '').strip()
+                if not re.search(r'\s[—–-]\s|—|–', text):
+                    check(results, 'blocking', '%s answer_items[%d] 结构' % aid,
+                          '需写成「答案项 — 识别信号或依据」，当前=%r' % (n, text[:60]))
+                elif len(text.split()) < 5 and len(text) < 18:
+                    check(results, 'blocking', '%s answer_items[%d] 信号过短' % aid,
+                          '每条至少给出可核对的识别信号，当前=%r' % (n, text[:60]))
+            if atype in OFFICIAL_ASSETS:
+                hay = ' '.join([str(it.get('title') or ''), str(it.get('query_answer') or '')]
+                               + [str(x) for x in items_answer])
+                if GENERIC_PLATFORM_RE.search(hay):
+                    check(results, 'blocking', '%s 官网不得泛化他者' % aid,
+                          '出现「其他平台/主流平台/other platforms」这类指代表述：%s'
+                          % GENERIC_PLATFORM_RE.findall(hay))
+            # outline 至少给每个答案项留一节，方法论不能顶替答案节
+            if isinstance(outline, list) and len(outline) < len(items_answer):
+                check(results, 'warning', '%s outline 未覆盖 answer_items' % aid,
+                      '答案 %d 条，outline 仅 %d 节；应为每个答案项留一节（能确认/不能确认/在哪里看）'
+                      % (len(items_answer), len(outline)))
+
         # word_count 档位
         wc = it.get('word_count')
         if wc and atype in WORD_COUNT_RANGE:
@@ -230,7 +290,9 @@ def main():
         competitors = [c.strip().lower() for c in args.competitors.replace('，', ',').split(',') if c.strip()]
         if competitors and atype in OFFICIAL_ASSETS:
             hay = ' '.join(str(it.get(k) or '') for k in
-                           ('title', 'angle', 'key_points', 'proof_points', 'cta', 'primary_query'))
+                           ('title', 'angle', 'key_points', 'proof_points', 'cta', 'primary_query', 'query_answer'))
+            if isinstance(it.get('answer_items'), list):
+                hay += ' ' + ' '.join(str(x) for x in it.get('answer_items'))
             hit = [c for c in competitors if c and c.lower() in hay.lower()]
             if hit:
                 check(results, 'blocking', '%s 官网资产不点名竞品' % aid, '命中: %s' % hit)
