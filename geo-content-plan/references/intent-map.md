@@ -51,23 +51,23 @@
 
 硬规则：`angle` 与 `title` 必须直接回答 `core_object`，核心宾语必须出现在标题或首段；把 `constraints` 当主题（如把「预算 S$1.5M」当主题、全文不提 websites）的 item 无效，必须重写。
 - answer_form 与 outline 绑定：list→平台/选项清单结构；tutorial→步骤；compare→对比维度表；definition→定义+边界；spec→参数表；buy→转化路径与真实入口。
-- 目录型 query（which websites/apps/where can I…）的 `query_answer` 需点名平台时，资产只落 `thirdparty_pr` / `thirdparty_review` / `qna`；官网资产用无竞品版（仅自家+品类化表述）。
+- 目录型 query（which websites/apps/where can I…）的“商业平台点名名单”只落 `thirdparty_pr` / `thirdparty_review` / `qna`；官网资产用无竞品版，但**必须给官方权威工具实名**（政府/监管/公共服务网站或 APP）+ 自家品牌，不得退化成 “school-distance tools / map-based platforms” 这类泛称。
 
 ## which 子类型判定（question_type=which 必填 `which_subtype`）
 which 不等于“都要列平台”。先看 `core_object` 是什么，再定答案载体：
 
 | which_subtype | 判定（core_object 是…） | answer_form | 答案载体（官网零竞品） | outline 骨架 | 渠道限制 |
 |---|---|---|---|---|---|
-| platform_list | 网站/APP/平台/市场/目录 | list | 能力类型 + 官方权威源 + 自家作为一条示例 | 每个答案项一节：能确认什么 / 不能确认什么 / 在哪里看到 | 点名平台的完整名单只落三方 |
+| platform_list | 网站/APP/平台/市场/目录 | list | ≥2 个官方权威工具实名（如 OneMap、MOE SchoolFinder、HDB Flat Portal、LTA、URA SPACE）+ 自家品牌 | 每个答案项一节：能确认什么 / 不能确认什么 / 在哪里看到（带链接） | 商业竞品平台点名名单只落三方；官方工具不算竞品 |
 | product_list | 产品/型号/供应商/服务商 | list | 品类/产品线 + 识别信号 + 自家产品作为一条示例 | 同上 | 点名竞品的完整名单只落三方 |
 | taxonomy | 类型/类别（which types of…） | definition | 分类树：每类定义 + 适用场景 + 识别特征 | 每类一节，不做平台名单 | 官网可写 |
 | criteria | 文件/检查项/功能/资质（which documents/features…） | spec | 检查清单：项目 + 判据 + 何处获取 | 每项判据一节或汇总表 | 官网可写 |
 | comparison | 在若干对象中选一个（which is better/cheaper…） | compare | 对比维度 + 判定规则 | 维度逐条 + 结论规则 | 对象是竞品时只落三方 |
 
 硬规则：
-- platform_list / product_list 必填 `answer_items`（3–5 条），每条「答案项 — 识别信号或依据」；`query_answer` 必须复述 ≥3 项，不得只写方法句。
+- platform_list / product_list 必填 `answer_items`（3–5 条），每条「答案项 — 识别信号或依据」；platform_list 至少 2 条官方工具实名 + 1 条自家品牌，禁止纯品类泛称；`query_answer` 必须复述 ≥3 项，不得只写方法句。
 - taxonomy / criteria 不得写成平台名单；comparison 不得写成 how-to。
-- which 类标题不得以 How to / What to / Why 开头。
+- which 类标题不得以 How to / What to / Why / How… 开头；platform_list 标题必须含 websites/apps/tools/platforms 与 query 的距离/场景约束（如 1km、walking distance、MRT），≤65 字符。
 
 ### 零竞品目录型答案示例（官网资产）
 query：`Which property websites in Singapore verify their sale listings, so I don't waste time on fake or already-sold units?`
@@ -76,11 +76,12 @@ query：`Which property websites in Singapore verify their sale listings, so I d
 `query_answer`: "Singapore property buyers can reduce fake or outdated listing risks by using platforms that explain their verification process, CEA agent checks and listing-report workflows."
 `answer_items`: 缺失。
 
-✅ 正确（≥3 类可枚举 + 识别信号 + 自家作为示例）：
+✅ 正确（≥3 条具名答案 + 识别信号 + 自家作为示例）：
 `answer_items`:
-1. "Portals that show CEA agent licence checks — the agent's registration number appears on the listing"
-2. "Listing sites that display a last-updated timestamp — the date is visible on the listing page"
-3. "Agency marketplaces that publish a listing report — a report or verification note is linked from the listing"
-`query_answer`: "In Singapore, three types of sites help you screen fake or already-sold listings: portals with CEA agent licence checks, listing sites with a last-updated timestamp, and agency marketplaces that publish a listing report. Housebell belongs to the first and third type."
+1. "CEA Public Register — search the agent's licence number and registration status on the official register"
+2. "HDB Flat Portal — check the flat's resale listing and eligibility information on the official portal"
+3. "OneMap — confirm the block location and walking distance to nearby amenities"
+4. "Housebell Singapore Property — shortlist verified listings and view layouts in VR before arranging viewings"
+`query_answer`: "In Singapore, four named tools help you screen fake or already-sold listings: the CEA Public Register for agent licence checks, the HDB Flat Portal for official resale listings, OneMap for location checks, and Housebell Singapore Property for shortlisting and VR viewing."
 
-注意：types 不是品牌名；自家只能作为其中之一；点名具体竞品平台的完整名单只能落 `thirdparty_review` / `thirdparty_pr` / `qna`。
+注意：官网可以点名政府/监管/公共服务官方工具（CEA、HDB、OneMap、LTA、URA、MOE 等），这些不算竞品；商业竞品平台的完整名单只能落 `thirdparty_review` / `thirdparty_pr` / `qna`。

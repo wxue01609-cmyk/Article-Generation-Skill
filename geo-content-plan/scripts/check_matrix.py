@@ -63,6 +63,80 @@ TITLE_ENUM_RE = re.compile(
     r'(which|best|top|types of|options|sites|websites|apps|tools|platforms?|portals?|'
     r'suppliers?|manufacturers?|brands?|models?|devices?|software|services?|\b\d+\b)', re.I)
 TITLE_BAD_PREFIX_RE = re.compile(r'^\s*(how to|what to|why\b|a guide to|guide to)', re.I)
+# platform_list 标题必须点名“网站/APP/工具/平台”，不能只写主题
+PLATFORM_OBJECT_RE = re.compile(
+    r'\b(websites?|web\s?sites?|apps?|applications?|tools?|platforms?|portals?|sites?|director(?:y|ies))\b', re.I)
+# platform_list 答案项必须是具名工具/平台，不能用纯品类泛称凑数
+GENERIC_ANSWER_NAME_RE = re.compile(
+    r'^(?:school[- ]distance|map[- ]based|resale|neighbourhood|neighborhood|property|listing|search|'
+    r'official|local|online|digital|marketplace|review|comparison|data|transaction|new[- ]launch|'
+    r'buyer|agent)\b.*\b(?:tools?|platforms?|apps?|websites?|sites?|portals?|resources?|services?|'
+    r'solutions?|workflows?|databases?|director(?:y|ies))$', re.I)
+GENERIC_NAME_TOKENS = {
+    'school', 'distance', 'property', 'search', 'tools', 'tool', 'platforms', 'platform',
+    'apps', 'app', 'websites', 'website', 'sites', 'site', 'portals', 'portal',
+    'resources', 'resource', 'services', 'service', 'solutions', 'solution',
+    'workflows', 'workflow', 'map', 'based', 'official', 'local', 'online', 'digital',
+    'listing', 'listings', 'marketplace', 'review', 'comparison', 'data', 'transaction',
+    'new', 'launch', 'buyer', 'buyers', 'agent', 'agents', 'best', 'top', 'free',
+    'flat', 'flats', 'condo', 'condos', 'singapore', 'malaysia', 'london',
+    'the', 'a', 'an', 'this', 'these', 'your', 'our',
+}
+
+
+def _name_keys(name, brand=''):
+    """答案项名称的可核对关键词（取专名 token，用于核对 outline 小节）"""
+    text = str(name or '')
+    keys = []
+    if brand and brand.lower() in text.lower():
+        keys.append(brand.lower())
+    for tok in re.findall(r"[A-Za-z][A-Za-z0-9.&'’-]*", text):
+        core = tok.strip('.,')
+        if core[:1].isupper() and core.lower() not in GENERIC_NAME_TOKENS:
+            keys.append(core.lower())
+    return keys
+
+
+def _answer_name(entry):
+    """取「答案项 — 识别信号」里的答案项名称"""
+    return re.split(r'\s*[—–]\s*|\s+-\s+', str(entry or ''), 1)[0].strip()
+
+
+def _named_answer_kind(name, brand=''):
+    """判断答案项是否具名：brand / named / ''（泛称）"""
+    text = str(name or '').strip()
+    if not text:
+        return ''
+    low = text.lower()
+    if brand and brand.lower() in low:
+        return 'brand'
+    if GENERIC_ANSWER_NAME_RE.match(text):
+        return ''
+    for tok in re.findall(r"[A-Za-z][A-Za-z0-9.&'’-]*", text):
+        core = tok.strip('.,')
+        if core[:1].isupper() and core.lower() not in GENERIC_NAME_TOKENS:
+            return 'named'
+    return ''
+
+
+def _missing_title_constraints(title, query):
+    """platform_list 标题必须覆盖 query 的距离/场景约束"""
+    t = str(title or '').lower()
+    q = str(query or '').lower()
+    pairs = []
+    if re.search(r'\b1\s*km\b', q):
+        pairs.append(('1km', ['1km', '1 km', 'within 1km', '1-kilometre', '1 kilometre']))
+    if re.search(r'walking distance|walk\s+distance|within walking', q):
+        pairs.append(('walking distance', ['walking distance', 'walk to', 'walking route', 'walk route']))
+    if re.search(r'\bmrt\b', q):
+        pairs.append(('MRT', ['mrt']))
+    if re.search(r'\bprimary school|\bschool\b', q):
+        pairs.append(('school', ['school']))
+    missing = []
+    for label, options in pairs:
+        if not any(o in t for o in options):
+            missing.append(label)
+    return missing
 # angle 里出现承诺类措辞时，提示逐条核对 outline 是否有对应小节
 PROMISE_RE = re.compile(r'(补充|单独写|写一节|再写|补一节|add a section|include a section|cover|explain how)', re.I)
 
@@ -140,6 +214,12 @@ def main():
     gaps = matrix.get('gaps') if isinstance(matrix.get('gaps'), list) else []
     summary = matrix.get('summary') if isinstance(matrix.get('summary'), dict) else {}
     fields = matrix.get('fields') if isinstance(matrix.get('fields'), dict) else {}
+    if not fields:
+        try:
+            pkg = json.loads((root / 'package.json').read_text(encoding='utf-8'))
+            fields = pkg.get('fields') if isinstance(pkg.get('fields'), dict) else {}
+        except Exception:
+            fields = {}
 
     # 字段名与唯一性
     ids, pqs = [], []
@@ -168,6 +248,9 @@ def main():
             for part in re.split(r'[,，、;；]', source):
                 part = part.strip()
                 if part:
+                    m = re.search(r'[（(]([a-z_]+)[)）]', part)
+                    if m:
+                        part = m.group(1)
                     enabled.add(canon_asset_type(part))
     if not enabled:
         enabled = set(ASSET_TYPE_ALL)
@@ -234,7 +317,7 @@ def main():
             check(results, 'blocking', '%s 标题照抄 query' % aid,
                   'title 不得与 primary_query 逐字/换序相同，必须改写成带角度的陈述式标题，当前=%r' % title_text)
         if len(title_text) > 65:
-            check(results, 'warning', '%s 标题超长' % aid,
+            check(results, 'blocking', '%s 标题超长' % aid,
                   'title %d 字符，需精简到 65 字符内，当前=%r' % (len(title_text), title_text))
         angle_text = str(it.get('angle') or '')
         promises = [x.strip() for x in re.split(r'[；;。\n]', angle_text) if PROMISE_RE.search(x)]
@@ -265,12 +348,26 @@ def main():
                 if want and str(it.get('answer_form') or '').strip().lower() != want:
                     check(results, 'blocking', '%s which answer_form 对应' % aid,
                           '%s 应为 %s，当前=%r' % (subtype, want, it.get('answer_form')))
-                if TITLE_BAD_PREFIX_RE.search(str(it.get('title') or '')):
+                title_raw = str(it.get('title') or '')
+                bad_prefix = TITLE_BAD_PREFIX_RE
+                if subtype in ('platform_list', 'product_list'):
+                    # list 类标题不能是「How/What/Why + 主题」的问句改写
+                    bad_prefix = re.compile(r'^\s*(how|what|why)\b', re.I)
+                if bad_prefix.search(title_raw):
                     check(results, 'blocking', '%s which 标题形态' % aid,
-                          'which 类标题不得以 How to / What to / Why 开头，当前=%r' % it.get('title'))
-                elif not TITLE_ENUM_RE.search(str(it.get('title') or '')):
-                    check(results, 'warning', '%s which 标题未体现枚举' % aid,
-                          '标题建议含 which/best/top/types/具体答案对象或数量，当前=%r' % it.get('title'))
+                          'which 类标题不得以 How to / What to / Why / How… 开头，当前=%r' % title_raw)
+                elif not TITLE_ENUM_RE.search(title_raw):
+                    check(results, 'blocking' if subtype in ('platform_list', 'product_list') else 'warning',
+                          '%s which 标题未体现枚举' % aid,
+                          '标题必须含 which/best/top/types/具体答案对象或数量，当前=%r' % title_raw)
+                if subtype == 'platform_list':
+                    if not PLATFORM_OBJECT_RE.search(title_raw):
+                        check(results, 'blocking', '%s 标题缺少平台对象' % aid,
+                              'platform_list 标题必须含 websites/apps/tools/platforms/sites/portals 之一，当前=%r' % title_raw)
+                    missing = _missing_title_constraints(title_raw, query_text)
+                    if missing:
+                        check(results, 'blocking', '%s 标题缺少 query 约束' % aid,
+                              '标题必须覆盖 query 的距离/场景约束 %s，当前=%r' % ('、'.join(missing), title_raw))
 
         if qt == 'which' and subtype in ('platform_list', 'product_list'):
             items_answer = it.get('answer_items')
@@ -286,6 +383,42 @@ def main():
                 elif len(text.split()) < 5 and len(text) < 18:
                     check(results, 'blocking', '%s answer_items[%d] 信号过短' % aid,
                           '每条至少给出可核对的识别信号，当前=%r' % (n, text[:60]))
+            if subtype == 'platform_list':
+                brand_raw = str(fields.get('company_name') or fields.get('brand') or '')
+                dom = str(fields.get('site_domain') or '')
+                m = re.search(r'(?:https?://)?(?:www\.)?([a-z0-9-]+)\.[a-z.]+', dom.lower())
+                brand_key = m.group(1) if m else brand_raw
+                kinds = [_named_answer_kind(_answer_name(e), brand_key) for e in items_answer]
+                named_n = sum(1 for k in kinds if k)
+                named_non_brand = sum(1 for k in kinds if k == 'named')
+                if not any(k == 'brand' for k in kinds):
+                    check(results, 'blocking', '%s 缺少自家品牌答案项' % aid,
+                          'platform_list 必须有 1 条自家品牌项（全称 + 凭什么 + 适合谁），当前品牌=%r' % brand_key)
+                if named_n < 3 or named_non_brand < 2:
+                    check(results, 'blocking', '%s 具名答案不足' % aid,
+                          'platform_list 至少 3 条具名答案，其中至少 2 条为官方权威工具实名；当前具名 %d 条（非品牌 %d 条）'
+                          % (named_n, named_non_brand))
+                for n, (entry, kind) in enumerate(zip(items_answer, kinds), 1):
+                    if not kind:
+                        check(results, 'blocking', '%s answer_items[%d] 是泛称' % (aid, n),
+                              '答案项必须是具名工具/平台（如 OneMap、MOE SchoolFinder、HDB Flat Portal、LTA、URA SPACE），'
+                              '不能写 school-distance tools / map-based platforms 这类泛称，当前=%r'
+                              % _answer_name(entry)[:80])
+                h2s = [str(sec.get('h2') or '') for sec in outline
+                       if isinstance(sec, dict) and 'faq' not in str(sec.get('h2') or '').lower()]
+                missing_sections = []
+                for entry in items_answer:
+                    keys = _name_keys(_answer_name(entry), brand_key)
+                    if keys and not any(any(k in h.lower() for k in keys) for h in h2s):
+                        missing_sections.append(_answer_name(entry)[:50])
+                if missing_sections:
+                    check(results, 'blocking', '%s outline 缺少答案项小节' % aid,
+                          '每个答案项都要有对应 H2（名称出现在小节标题里），缺少：%s'
+                          % ' / '.join(missing_sections[:4]))
+                if len(h2s) > len(items_answer) + 1:
+                    check(results, 'warning', '%s outline 小节偏多' % aid,
+                          '答案项 %d 个，outline 有 %d 节；最多再留 1 节方法论，超出部分容易写成偏题内容'
+                          % (len(items_answer), len(h2s)))
             if atype in OFFICIAL_ASSETS:
                 hay = ' '.join([str(it.get('title') or ''), str(it.get('query_answer') or '')]
                                + [str(x) for x in items_answer])

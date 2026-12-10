@@ -805,10 +805,9 @@
         },
         {
           "wrong": [
-            "expressway",
             "highway"
           ],
-          "right": "expressway (PIE/CTE) 或简称 highway",
+          "right": "expressway (PIE/CTE)",
           "level": "soft",
           "note": "新加坡高速有自己的简称",
           "zh": "高速公路"
