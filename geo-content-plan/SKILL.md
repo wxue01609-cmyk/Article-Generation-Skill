@@ -45,7 +45,8 @@ description: 海外内容建设第一阶段（策略规划）。读取 query 词
    - 平台成稿后只做近重复（5-gram 相似度）检查，见 `qa/重复度检查.md`；判定为同构内容即阻断，需按各自 query 重写角度，而不是合并。
 5. **渠道落位**：按 [references/channel-map.md](references/channel-map.md) 的决策树选择 `channel` / `asset_type`；只允许使用 `fields.asset_types` 里启用的类型；无法落位的进 `gaps`。
 5.5 **因子库（决定 Brief 的重点与排序）**：读取 `factor_library.json`（优先平台根目录实时库；skill 内 `assets/factor_library.json` 为 v1 草案兜底）。
-   - 每个资产按 `stage` 选 2-4 个重点因子：全局因子（`category=global`）+ 本层因子（`category=stage` 且 `stage` 匹配），写入 item 的 `factors`（因子 id 数组）。
+   - **必选因子（`mandatory=true`，F-G-012~F-G-016：主题相关性 / 语义相关性 / 条件匹配度 / 信息完整度 / 信息可信度）由平台对每个资产强制挂载，不占用下面的 2-4 个名额，也不参与「同层差异化」组合判断，模型不需要也不允许把它们删掉。**
+   - 除必选因子外，每个资产按 `stage` 再选 2-4 个重点因子：全局因子（`category=global`）+ 本层因子（`category=stage` 且 `stage` 匹配），写入 item 的 `factors`（因子 id 数组）。
    - 按所选因子的 `action` 写 `authority_actions`（权威建设动作，字符串数组），并让 `key_points` 能逐条对应到所选因子。
    - **同层差异化（必做）**：同一 `stage` 内先把 query 按诉求分组（导览盘点 / 预算筛选 / 规则步骤 / 规格差异 / 验证核验 / 对比决策），不同诉求必须用不同因子组合；同一 cluster 或确实同诉求的批量资产允许复用组合，但要在 item 里写 `factor_reason`（为什么复用）。禁止为凑差异硬拆同构资产，也禁止不同诉求套同一组合。
    - **因子对着瓶颈**：每个 item 的 `factors` 要能答出「这条 query 的瓶颈对应哪条因子」，说不清瓶颈就只挂真正需要的因子。
