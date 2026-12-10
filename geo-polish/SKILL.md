@@ -117,8 +117,8 @@ th { background: #f6f8fa; font-weight: 600; }
 ### 3.5 因子核验与打分卡（先于五关跑，按因子库逐条核验）
 读取 `factor_library.json`（优先平台根目录实时库；青蛙端读系统提示词 agent.md 末尾内置的「因子库数据」块（与本地实时库同源，全阶段可读）；本地无独立文件时直接读平台根目录实时库，禁止自造因子定义），只对「本层因子 + 全局因子」逐条核验（矩阵 item 带 `factor_details` 时以其 `check` 为准，不必再找文件）：
 1. **准入因子（`admission_factors`，一票否决）**：a-01 核心 claim 全部 verified 且可发布（查证据账本；平台会在成稿收尾自动用「抓取事实表 + 客户知识库」生成最小账本。**未建账本时：正文含具体数字/政策/认证 → `blocking`；纯定性 → `not_applicable`**，并在报告标 `ledger_missing=true`）；a-02 官网类资产零竞品点名；a-03 正文零照抄（引用 excerpt 比对）；a-04 无禁用 claim / 合规限制；a-05 页面可抓取（**仅对已存在页面**：site_audit 200 且无 noindex/robots 拦截；本次新写、尚未发布的资产记 `not_applicable`，发布后再回测）；a-06 电商参数/价格可追溯到账本（无账本但改后属性写了参数/价格 → `blocking`；没有任何参数与价格时才记 `not_applicable`，缺失字段一律留空）。任一失败 → `blocking`，写进 `factor_audit.admission`，该资产不得交付。
-2. **增益因子逐条核验**：对每个资产 Brief `factors` 的因子，按库中 `check` 检查正文/JSON 是否做到，逐条记 `pass` / `warning` / `blocking`；`used_factors` 未覆盖 Brief 因子时记「未落实」warning，覆盖 <2/3 升 blocking。
-3. **打分**：`score = 100 × 命中因子的 weight 之和 ÷ Brief factors 的 weight 之和`；grade：≥85 excellent、≥70 pass、<70 fail。**总判定以 blocking 为准**：准入因子失败或因子覆盖率 <2/3 任一出现，该资产整体判 `blocking`，score 只用于排序与修复建议，不得用 ≥70 反推为“通过”。
+2. **增益因子逐条核验**：对每个资产 Brief `factors` 的因子，按库中 `check` 检查正文/JSON 是否做到，逐条记 `pass` / `warning` / `blocking`；`used_factors` 未覆盖 Brief 因子时记「未落实」warning，其余因子覆盖 <2/3 升 blocking；**Brief 标注【必选·不可跳过】的因子（mandatory=true，F-G-012~F-G-016）必须 100% 出现在 `used_factors`，缺任何一条直接判 blocking，不接受「本类型不适用」豁免**。
+3. **打分**：`score = 100 × 命中因子的 weight 之和 ÷ Brief factors 的 weight 之和`（必选因子 weight=0，不参与加分也不占分母，只做一票否决）；grade：≥85 excellent、≥70 pass、<70 fail。**总判定以 blocking 为准**：准入因子失败、必选因子未全覆盖、或其余因子覆盖率 <2/3 任一出现，该资产整体判 `blocking`，score 只用于排序与修复建议，不得用 ≥70 反推为“通过”。
 4. **fail 处理**：只重写命中失败因子的段落，最多 2 轮；2 轮后仍 <70 标 `needs_human`，不得整篇重写掩盖问题。
 5. **组合重复与套话（保留为 warning）**：同一 `stage` 内 ≥3 个资产、且 ≥80% 的因子组合完全相同 → warning「因子组合疑似套模板」，附复用理由（item.factor_reason）时放行；同一批 `authority_actions` 命中通用套话 ≥2 条（如「首段直答 / 拆 H2 / 列表/表格承载 / 只写可核验事实 / 单一主 CTA」）→ warning「权威动作过于通用，需按 query 具体化」。
 第 5 关的结构化与重复度以平台代码校验结果为准：`qa/head_check.json`、`qa/similarity_check.json` 为 blocking 时，不得在报告里放行；模型只负责修复，不负责改判。

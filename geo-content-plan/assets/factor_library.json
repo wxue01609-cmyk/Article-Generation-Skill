@@ -1,6 +1,6 @@
 {
   "version": "v1",
-  "updated_at": "2026-12-10 15:19:00",
+  "updated_at": "2026-12-10 17:52:18",
   "generated_at": "2026-11-11",
   "status": "draft_cold_start",
   "scenario": "dtc_ecommerce",
@@ -50,6 +50,12 @@
       "action": "scope",
       "note": "因子加适用范围（scope.industries/markets）：自动沉淀的房产/洗鼻/行车记录仪因子不再跨行业复用；a-05 明确未发布资产记 not_applicable；补全 F-A-011 的 check/action",
       "factors": 9
+    },
+    {
+      "at": "2026-12-10",
+      "action": "add_mandatory",
+      "note": "新增 5 条必选因子 F-G-012~016（主题相关性 / 语义相关性 / 条件匹配度 / 信息完整度 / 信息可信度），weight=0、mandatory=true，成稿与方案均强制挂载，不得跳过",
+      "factors": 5
     }
   ],
   "admission_factors": [
@@ -143,8 +149,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 94,
-      "last_used_at": "2026-12-10 15:19:00",
+      "used_count": 100,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -239,9 +245,15 @@
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
         "frog-125c703a23d0440c96c7ef95d5ead6c9",
         "frog-bd1cc2ccbdcc4918bcb9f71983328750",
-        "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+        "frog-2040cbba14c14e4a93b5a1a0098ba7ef",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-002",
@@ -257,8 +269,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 91,
-      "last_used_at": "2026-12-10 15:19:00",
+      "used_count": 97,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -350,9 +362,15 @@
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
         "frog-125c703a23d0440c96c7ef95d5ead6c9",
         "frog-bd1cc2ccbdcc4918bcb9f71983328750",
-        "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+        "frog-2040cbba14c14e4a93b5a1a0098ba7ef",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-003",
@@ -368,8 +386,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 69,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 75,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -439,9 +457,15 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-004",
@@ -457,8 +481,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 51,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 56,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -510,9 +534,14 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-005",
@@ -528,8 +557,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 35,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 39,
+      "last_used_at": "2026-12-10 17:44:18",
       "used_tasks": [
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
         "frog-d7004b8a27cd4a96a1d8e208afff3b1f",
@@ -565,9 +594,13 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-9c6d479a6e5041adb2aab379c9030997"
     },
     {
       "factor_id": "F-G-006",
@@ -583,8 +616,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 63,
-      "last_used_at": "2026-12-10 15:19:00",
+      "used_count": 69,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-0e197a9540b240e993590dcc4d24969a",
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
@@ -648,9 +681,15 @@
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
         "frog-125c703a23d0440c96c7ef95d5ead6c9",
         "frog-bd1cc2ccbdcc4918bcb9f71983328750",
-        "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+        "frog-2040cbba14c14e4a93b5a1a0098ba7ef",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-007",
@@ -666,8 +705,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 11,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 15,
+      "last_used_at": "2026-12-10 17:44:18",
       "used_tasks": [
         "frog-e7225d2e336c418bb71f0ed7cb1a7744",
         "frog-b96ab4b07c884777abc7acadecf87fd5",
@@ -679,9 +718,13 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-9c6d479a6e5041adb2aab379c9030997"
     },
     {
       "factor_id": "F-G-008",
@@ -697,8 +740,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 31,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 37,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-e34e25c1184341de87ee7c0b261e7b24",
         "frog-f5e3a265c3a24198b03d610282a8feb8",
@@ -730,9 +773,15 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-009",
@@ -748,8 +797,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 10,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 11,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
         "frog-b96ab4b07c884777abc7acadecf87fd5",
@@ -760,9 +809,10 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-G-010",
@@ -778,8 +828,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 20,
-      "last_used_at": "2026-12-09 14:55:17",
+      "used_count": 24,
+      "last_used_at": "2026-12-10 17:44:18",
       "used_tasks": [
         "frog-0e197a9540b240e993590dcc4d24969a",
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
@@ -800,9 +850,13 @@
         "frog-ff7e8347e14b4641b9253b4f8d6e2ba9",
         "frog-99a9813f4388496981d9c8bab4578009",
         "frog-5fd3b0b6af9246cead8a0df089d8fd9b",
-        "frog-757486a097d54fd193889669177872bc"
+        "frog-757486a097d54fd193889669177872bc",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997"
       ],
-      "last_used_task": "frog-757486a097d54fd193889669177872bc"
+      "last_used_task": "frog-9c6d479a6e5041adb2aab379c9030997"
     },
     {
       "factor_id": "F-A-001",
@@ -823,8 +877,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 26,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 30,
+      "last_used_at": "2026-12-10 17:44:18",
       "used_tasks": [
         "frog-16eb3e5ed7644ecfac9b7e14d11afab6",
         "frog-d7004b8a27cd4a96a1d8e208afff3b1f",
@@ -851,9 +905,13 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-9c6d479a6e5041adb2aab379c9030997"
     },
     {
       "factor_id": "F-A-002",
@@ -872,8 +930,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 34,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 38,
+      "last_used_at": "2026-12-10 17:44:18",
       "used_tasks": [
         "frog-46f17ba9484a4614a73c7cdc0bd79ecc",
         "frog-d6e3e691ccbd46d2ac36e5f71916b0f7",
@@ -908,9 +966,13 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-9c6d479a6e5041adb2aab379c9030997"
     },
     {
       "factor_id": "F-A-003",
@@ -929,8 +991,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 67,
-      "last_used_at": "2026-12-09 18:41:18",
+      "used_count": 73,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -998,9 +1060,15 @@
         "frog-53ad3770e3c14ae7aecb37a7959f3c4b",
         "frog-2dc2fcb08e36449ea1d74bf18857acc7",
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
-        "frog-125c703a23d0440c96c7ef95d5ead6c9"
+        "frog-125c703a23d0440c96c7ef95d5ead6c9",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-125c703a23d0440c96c7ef95d5ead6c9"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-A-004",
@@ -1020,8 +1088,8 @@
       "is_new": false,
       "source": "v1_draft",
       "created_at": "2026-11-11",
-      "used_count": 74,
-      "last_used_at": "2026-12-10 15:19:00",
+      "used_count": 80,
+      "last_used_at": "2026-12-10 17:52:18",
       "used_tasks": [
         "frog-11dd7f3ff1bd489f94f4b02a2f2fb577",
         "frog-0e197a9540b240e993590dcc4d24969a",
@@ -1096,9 +1164,15 @@
         "frog-2b55a906d7b94ca0815dd0f9ea148f1e",
         "frog-125c703a23d0440c96c7ef95d5ead6c9",
         "frog-bd1cc2ccbdcc4918bcb9f71983328750",
-        "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+        "frog-2040cbba14c14e4a93b5a1a0098ba7ef",
+        "frog-494bd73e8ea54ed78add455f087a3941",
+        "frog-3ce62c60fbdf4dedb71362267746afc9",
+        "frog-b562b90a48544d8f8968a5ad6a7e63fe",
+        "frog-aa10ea32812e43f8ab3f7979d2f2f8a8",
+        "frog-9c6d479a6e5041adb2aab379c9030997",
+        "frog-03723125efa049fc8c30b2922316b016"
       ],
-      "last_used_task": "frog-2040cbba14c14e4a93b5a1a0098ba7ef"
+      "last_used_task": "frog-03723125efa049fc8c30b2922316b016"
     },
     {
       "factor_id": "F-C-001",
@@ -2046,6 +2120,86 @@
           "sg"
         ]
       }
+    },
+    {
+      "factor_id": "F-G-012",
+      "name": "主题相关性：正文主题与 query 同一件事",
+      "category": "global",
+      "stage": null,
+      "asset_types": [],
+      "weight": 0.0,
+      "mandatory": true,
+      "definition": "文章主题必须与主 query 指向同一搜索对象与场景；Title、H1、Meta Description、正文主题、核心关键词说的是同一件事，不能用相邻话题替换。",
+      "check": "只看 Title + H1 + meta + 前 200 词：能否用 query 的核心名词复述本文主题；标题、H1、第一个 H2 三者主题是否一致；是否出现标题问 A、正文写 B。",
+      "action": "先按 query 的核心对象确定标题与 H1，首段复述 query 主题；每个 H2 都要能挂回 query，挂不回的段落删掉或改写。",
+      "status": "active",
+      "is_new": true,
+      "source": "user_defined_2026-12-10",
+      "created_at": "2026-12-10"
+    },
+    {
+      "factor_id": "F-G-013",
+      "name": "语义相关性：表达与 query 意图一致",
+      "category": "global",
+      "stage": null,
+      "asset_types": [],
+      "weight": 0.0,
+      "mandatory": true,
+      "definition": "不靠关键词字面重合，而是正文表达与用户搜索意图同一；用同义词、相关术语和上下文把同一意思说透。",
+      "check": "是否用到了 query 的同义/上位/下位术语；是否回答了用户问这句话时真正想解决的问题；是否只是重复关键词却没有推进答案。",
+      "action": "写前先写一句「用户问这句话其实想知道___」，正文用同义术语自然展开，禁止关键词堆砌。",
+      "status": "active",
+      "is_new": true,
+      "source": "user_defined_2026-12-10",
+      "created_at": "2026-12-10"
+    },
+    {
+      "factor_id": "F-G-014",
+      "name": "条件匹配度：query 限定条件逐条落地",
+      "category": "global",
+      "stage": null,
+      "asset_types": [],
+      "weight": 0.0,
+      "mandatory": true,
+      "definition": "query 里的限定条件（产品属性、认证、地区、价格、使用场景、距离等）必须在页面中被明确写出，且逐条可核对。",
+      "check": "把 query 拆成约束清单，逐条在正文找到明确落点（同口径的词，如 1km、MRT、Singapore）；缺任一条即不通过，模糊成「附近 / 相关」也算缺失。",
+      "action": "在 H2、表格或要点里逐条回应约束，使用与 query 相同口径的表述，不放大也不缩小条件。",
+      "status": "active",
+      "is_new": true,
+      "source": "user_defined_2026-12-10",
+      "created_at": "2026-12-10"
+    },
+    {
+      "factor_id": "F-G-015",
+      "name": "信息完整度：回答到可决策颗粒度",
+      "category": "global",
+      "stage": null,
+      "asset_types": [],
+      "weight": 0.0,
+      "mandatory": true,
+      "definition": "覆盖用户真正关心的问题：参数、数据、案例、操作步骤、后续疑问，达到可以直接据此决策的颗粒度。",
+      "check": "对照 query 与 answer_items：是否给出可执行步骤、可比较参数或具体数字；FAQ 是否接住主要后续疑问；是否存在只给结论不给依据的空段。",
+      "action": "每个答案项补齐「是什么—为什么—怎么做/怎么判断」三层；缺数据写定性并列入待确认，不写空话。",
+      "status": "active",
+      "is_new": true,
+      "source": "user_defined_2026-12-10",
+      "created_at": "2026-12-10"
+    },
+    {
+      "factor_id": "F-G-016",
+      "name": "信息可信度：有来源且全篇一致",
+      "category": "global",
+      "stage": null,
+      "asset_types": [],
+      "weight": 0.0,
+      "mandatory": true,
+      "definition": "关键信息要有可核验来源（官方资料、权威机构、第三方认证、数据出处），且同一事实在全文保持一致。",
+      "check": "每个具体数字、认证、政策是否有来源或事实表条目；同一事实在正文、FAQ、JSON-LD 是否一致；有无无出处的绝对化断言。",
+      "action": "给关键结论配官方或权威链接；查不到来源的改定性或删除；同一参数全篇统一口径。",
+      "status": "active",
+      "is_new": true,
+      "source": "user_defined_2026-12-10",
+      "created_at": "2026-12-10"
     }
   ]
 }

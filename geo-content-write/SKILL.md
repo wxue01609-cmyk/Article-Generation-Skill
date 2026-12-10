@@ -32,7 +32,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - **品牌答案段（每篇必做）**：正文必须有一段可被 AI 抽取的品牌句，句式「If you want <本资产的具体需求>, <Brand 全称> offers <能力> that <结果>（证据/适用范围）」。品牌全称至少出现 2 次（首段、答案段或结论各一次），**每篇品牌名总出现不超过 6 次**；list 类资产必须让品牌成为**首个答案清单（H1 后第一个 ul/ol/table）里的其中一条具体选项**，或紧跟在清单后的解释段，不能只在文末提一次。每个品牌段落必须绑定本资产 `core_object` 或 `constraints`（如「1km 找房」「MRT 步行距离」），禁止只写 AI-assisted / VR / HD / 3D 这类通用自夸；品牌主张只能引用事实表/知识库，查不到不写。
    - **品牌自有口吻（每篇必做）**：陈述客户自有能力（茶园/工厂/产能/批次记录/认证）时用 We/Our 或品牌名作主语，只能引用事实表/知识库的事实；知识库没有的数字不写，列入待确认；禁止「供应商通常…」「多数厂商可能…」这类第三方口吻。
    - `word_count` ±20% 内；FAQ 问句逐字用 Brief 的 faq/query_text（≤14 词），答案 40-80 词，首句用 We/Our 或品牌名作主语直接回答（如「We maintain batch-level traceability…」）——仅当事实表/账本里能查到对应产品名称、功能或入口时；事实表为空或查不到该产品时，首句改为类别定义（如「A duplicate file finder is…」），禁止用「We provide/offer + 产品」编造不存在的产品；**禁止生成「How much does <品牌> cost?」这类公司收费问句，除非知识库里有明确价格/套餐表**；FAQ 问题必须来自 Brief 给定问句或 persona/sampling 原始问句，答案首句必须包含问题的核心对象，禁止答非所问；其后可用 you/your 给建议；禁止以 buyers / procurement teams / importers / You should look for / Buyers should 开头；FAQ 区块只写 Brief 给定问句，不得新增，采样答案只作事实来源，禁照抄其主语句式。
-   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先 item.factor_details.check）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。同批≥3篇因子组合相同时自查诉求，不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 数据查不到就在 `checks` 注明「数据待核验」，正文不写，不得编造。
+   - **因子落实**：先按 id 查 `factor_library.json` 的 `definition` / `check` / `action`，再逐条落进正文（如 F-G-001 首段直接答案 → 首段 60 词内给结论；F-C-005 售后政策模块 → 独立政策小节），并用该因子的 `check`（优先 item.factor_details.check）自检是否真的做到；`authority_actions` 逐条执行，无法执行在 `checks` 写明原因。`used_factors` 写实际落实的因子 id，未落实的写进 `checks` 说明，不得静默跳过。**Brief 标注【必选·不可跳过】的因子（F-G-012 主题相关性 / F-G-013 语义相关性 / F-G-014 条件匹配度 / F-G-015 信息完整度 / F-G-016 信息可信度）对每篇资产强制适用，必须全部落实并全部写进 `used_factors`，不得以「本类型不适用」豁免；缺一条即判本资产失败。** 同批≥3篇因子组合相同时自查诉求，不同诉求按 `factor_reason` 调整重点段落。`authority_actions` 数据查不到就在 `checks` 注明「数据待核验」，正文不写，不得编造。
    - **互链开关**：`internal_links` 以「否」开头时，禁止站内互链与编造 `/blog/...`、`/landing/...`；提及其他文章只写文字不加链接；真实外链与 `site_inventory` 不受影响。
    - 内链只允许三类目标：本次生成（`selected_asset_ids` 内且有 `assets/<type>/<id>.html`）、`site_inventory` 真实站内页、真实 https 外部页；Brief 中未勾选/未生成且不在 `site_inventory` 的路径一律不写（平台成稿后统一清洗）。
    - 官网内容类资产（blog/landing/category/faq）至少带 1 条 `site_inventory` 真实页链接（锚文本具名）；社区问答 0 链接；无 `site_inventory` 时省略，不得用未发布路径凑数。
@@ -97,7 +97,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - HTML 完整闭合，可直接打开发布；无外链依赖、无 Markdown 残留（`**`、`| 表格 |` 等）。
 - 改造类 SKU：`changes` ≥6 条，`before` 必须引用抓取原文（缺失写“（页面无此模块）”），`after` 为实际改后文案，`problem` 说明解决的问题；参数表不得出现“待核验”行。
 - 带 `reference_citations` 的资产：正文可借鉴其标题层级组织与证据点类型（让文章更贴近 AI 正在引用的形态），但任何句子、列表、段落不得照搬引用页原文；与知识库冲突时以知识库为准。
-- 因子覆盖：`used_factors` 至少覆盖 Brief `factors` 的 2/3；未覆盖的因子在 `checks` 说明（例如本资产类型不适用），不得静默跳过。
+- 因子覆盖：Brief 中标【必选·不可跳过】的因子必须 100% 出现在 `used_factors`，缺任何一条即判 blocking；其余因子至少覆盖 2/3，未覆盖的在 `checks` 说明（例如本资产类型不适用），不得静默跳过。
 
 ## 输出控制
 - 内部推理 ≤6000 token，直接写作，不写草稿再改。
