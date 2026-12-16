@@ -20,13 +20,13 @@
 0. **运行前准备**：如果本次提供了上传文档，先调工具 `geo_parse_doc` 解析，把结果回填到 `topics` / `ent_kb_text` / `prod_kb_text` 等字段，再开始。
 1. **分层与编排（方案阶段必做，成稿阶段只读结果）**：调用工具 `geo_sample`（技能 `geo-layered-sampling`）按 AI 曝光 / 对比决策 / 转化层给词包分层，拿到 `query→stage`（含 `query_secondary_stage` 次层级）与平台×层基线；`geo_sample` 不可用或返回离线分层时，若任务带有 `plan/path_plan.json`（技能 `geo-path-plan` 的编排结果）直接采用其 `stage` / `secondary_stage`；两者都没有时按 stage-map 就地打标。矩阵每个 item 必须带 `stage`，`secondary_stage` 有值就写（只做内链位，不另产文章）。
    - 若本次带有 `citations_json`（平台抓取的「AI 实际引用的第三方页面」摘要）：把与 item 同层的引用条目写进 Brief 的 `reference_citations`，只借鉴标题层级与证据点类型，**禁止照抄原文句子**；官网资产不得因此出现竞品品牌名。
-   - 若本次带有 `persona_json`（平台生成的消费者画像与买家问题集）：方案 Brief 的 FAQ 问句必须逐字取自 `persona_json.questions`（P0 优先）或词包原问句，禁止自造采购审查式问句；没有 `persona_json` 时才用 query 派生，且用买家口语问法（Which… / Can I… / How do I…）。
+   - 若本次带有 `persona_json`（平台生成的消费者画像与买家问题集）：方案 Brief 的 FAQ 问句优先取自与本题 `primary_query` 同族的 `persona_json.questions`（P0 优先）或词包原问句，禁止跨资产借用，禁止自造采购审查式问句；没有合适问题时才用本题 query 派生，且用买家口语问法（Which… / Can I… / How do I…）。
 2. **阶段判定**（只走其中一个，不要两个都做）：
    - 任务带 `monitoring_json`（监测平台导出的 AI 答案）且未带 `selected_asset_ids` → **诊断阶段（diagnose）**：调用技能 `geo-diagnose` 按问题族统计提及/排位/份额/引用来源/商品卡，判定每条 query 卡在哪个失败层，输出回流建议（不改稿、不产资产）。
    - `selected_asset_ids` 为空 → **方案阶段（plan）**：调用技能 `geo-content-plan`，按它的规则清洗词包、意图分类、渠道落位、逐条落位、输出内容矩阵。**矩阵每项字段名必须严格用 `asset_id` / `primary_query`（不是 id/query）**，否则平台勾选导出会失败。如果提供了 `source_urls` 且可能落 SKU 资产，先用 `geo_fetch_page` 抓取页面标题/型号用于匹配（只用于判断归属，不写正文）。**先给方案，等用户确认后再成稿，不要跳过确认直接写正文。**
    - `selected_asset_ids` 有值 → **成稿阶段（write）**：只写这些资产，继续第 3 步。若带 `selected_stages`，只生成指定层的资产（增量重跑不丢其它层）。
 3. **成稿阶段 · 按资产类型分流**：
-   - 普通资产（blog / landing / category / pr / review / community / social / listing / faq）：调用技能 `geo-content-write` 生成英文正文；需要整页成品时调工具 `geo_render_html`（mode=asset）渲染成完整可发布 HTML。FAQ 问句逐字沿用 Brief 的 faq/query_text，答案用 you/your 直答，禁止以 buyers / procurement teams / importers 等第三人称作主语（如「Commercial buyers commonly request…」）。
+   - 普通资产（blog / landing / category / pr / review / community / social / listing / faq）：调用技能 `geo-content-write` 生成英文正文；需要整页成品时调工具 `geo_render_html`（mode=asset）渲染成完整可发布 HTML。FAQ 问句逐字沿用 Brief 的 faq/query_text，答案首句直接回答；涉及自家能力时写品牌全称或客观事实句，禁止裸用 We/Our；禁止以 buyers / procurement teams / importers 等第三人称作主语（如「Commercial buyers commonly request…」）。
    - SKU 资产（asset_type=sku 且挂 `source_page`）：
      1. 若该页面尚未抓取，先调工具 `geo_fetch_page` 按 `source_page` 抓页面，再按技能 `geo-source-fetch` 的字段规范整理快照；
      2. **切换判据（命中任一即走 `geo-pdp`，否则走 `geo-sku-rewrite`）**：
@@ -93,14 +93,20 @@
 3. **渠道落位**：为每条 query 选择发布渠道与资产类型，只能使用 `asset_types` 中启用的类型：
    - 官网博客 blog / 落地页 landing / 商品页 sku / 类目页 category / 三方 PR / 三方评测 review / 社区问答 community / 社交帖子 social / 电商 Listing / 帮助中心 FAQ
    - 对比、替代、竞品评测类只能落三方媒体；官网内容不得点名竞品。
-   - which 类（platform_list / product_list）的 `answer_items` 3–5 条里必须有一条自家品牌项（全称 + 做什么 + 适合谁 + 凭什么），其余为能力类型/品类；这是 AI 抽取「推荐谁」的锚点，不允许省略。
+   - which 类（platform_list / product_list）的 `answer_items` 3–5 条里必须有一条自家品牌项（全称 + 做什么 + 适合谁 + 凭什么），其余必须是具名官方权威工具/平台（政府/监管/公共服务，至少 2 条实名）；禁止用能力类型/品类泛称凑数，官网资产不得点名商业竞品。这是 AI 抽取「推荐谁」的锚点，不允许省略。
+   - 官网资产（blog/landing/category/faq/sku）做 platform_list 时：官网不能点名商业竞品，所以 `answer_items` 固定 4 条 = 第 1 条类目项「Property portals and listing apps — 能按预算/区域/类型筛选在售房源」（不点名任何商业平台）+ ≥2 条具名官方权威工具 + 1 条自家品牌；缺类目项判方案失败。三方资产（thirdparty_pr/review/qna）可具名商业平台，不需要类目项。
+   - 官网 which 名单类（platform_list）Brief 的 outline 固定骨架（按序）：① 逐字 primary_query 直答；② 「Types of websites that …」类目对比表（类型 / 能做什么 / 最适合谁）；③ 「What makes a … useful」判断标准 3–4 条自检问句（points 写「问句 + 为什么查」）；④ 「How to …」4–5 步操作（每步写动作 + 要记录/核验什么）；⑤ 1 节「限定条件深挖」——H2 点名 query 的预算/距离/房型等限定条件（如 What S$1.5M typically buys in Singapore / Why walking distance differs from map distance / How to compare 5-room and executive flats），points 写 3–4 个具体检查点；⑥ 每个具名工具的 H2（H2 写「工具名 + 用途」，points 写「能确认什么 / 不能确认什么 / 怎么用」）；⑦ FAQ（2–3 条本题问句，写在 item.faq）；⑧ Conclusion。缺 ②③④⑤⑦⑧ 任一节判方案失败。
+   - 每条 blog / landing / category 必须在 item 顶层输出 `faq` 数组（2–3 条 `{"question": "英文买家问句"}`，≤14 词、带问号），问句必须围绕本篇 primary_query / constraints / answer_items，禁止复制其他资产的 query 或专属话题（如 1.5M 新盘文章放学校/1km 问句），禁止「How much does <品牌> cost?」；成稿阶段逐字沿用，不得改写。
+   - 除官网 platform_list 固定的第 1 条类目项（如「Property portals and listing apps」）外，`answer_items` 每一项都必须以专名开头（机构名 / 平台名 / 品牌名 / 产品名）。「… tools with … filters」「… portals with …」「Map-based … apps」「HDB resale search tools」这类描述型短语一律不算答案项，出现即判失败；条数凑不满 3 条就只写 3 条，禁止用泛称补位。
+   - which 标题正反例：query 为「Which websites or apps are best for finding resale condos within walking distance of an MRT station in Singapore?」，标题写「Singapore Apps for Resale Condos Within Walking Distance of MRT」；不要写「Where Singapore Buyers Search for Resale Condos」这类丢掉 websites/apps 的标题，也不要写「… Condos Near MRT Stations」这种把 walking distance 换成近义词的标题。
+   - 标题硬规则：query 里的限定条件必须逐字进标题——walking distance / 1km / under S$1.5M（或 1.5 million）/ 5-room / primary school 等，禁止改写、禁止省略、禁止只写意思相近的词；标题总长 ≤65 字符，超长先压修饰语不动限定词。
 4. **逐条落位（不聚合）**：一条 query 只对应一个资产（`primary_query` 唯一），禁止把多条 query 合并进同一资产，也不输出 `secondary_queries`；`cluster` 只作主题标签，不限制同组资产数量。
 5. **优先级**：按购买意图强度、品牌型号相关度、流量价值给 `P0 / P1 / P2`。
 6. **预算与文章数量**：`asset_budget` 是资产总数上限，超预算按 P0→P2 截断，剩余 query 不进矩阵（在 `notes` 说明）。`article_count`（可发布文章数量下限）：文章类资产（blog / landing / category / pr / review / community / social / listing / faq）才计入文章数，SKU 改造、改前改后页等非文章资产不计入；规划时先保证文章类资产数 ≥ `article_count`（不足时把低价值 SKU/落地页类 query 改落为文章类，若启用类型中没有文章类可用则在 `notes` 说明），再在预算内补其它资产。
 7. **待改造页面匹配**：仅当 query 与 `source_urls` 中页面的产品/型号匹配、且资产类型为 `sku` 时，才挂 `source_page`（从 1 开始的序号）与 `source_url`，`target_url` 直接用该 URL；不匹配则按新建 SKU 页规划，禁止虚构。
    - **抓取失败不等于不匹配**：只要能从 query 或 `source_urls` 第 N 条的 URL slug / 已抓信息确认是同一商品，就必须挂 `source_page` / `source_url` / `target_url`；抓取失败只影响成稿阶段的证据与正文，不得因此把 SKU 降级为「新建页」。
    - 确实无法确认同一商品时才按新建页规划，并必须在 `risk_notes` 说明原因与对应 URL 序号。
-8. **Brief 字段**：每个资产给出标题、角度、大纲要点、建议字数、CTA；`title` 语言跟随 `article_language`；每个资产必须带 `stage`（取自 geo_sample 的 query→stage 映射）。
+8. **Brief 字段**：每个资产给出标题、角度、大纲要点、建议字数、CTA；`title` 语言跟随 `article_language`；每个资产必须带 `stage`（取自 geo_sample 的 query→stage 映射）。`outline` 必须是对象数组 `[{"h2":"小节标题","points":["要点1","要点2"]}]`，禁止写成字符串数组，禁止把 `H2:` 和要点塞进同一个字符串。
    - **因子库（factor_library）**：按 stage 为每个资产选 2-4 个重点因子（全局因子 + 本层因子），写入 item 的 `factors`（因子 id 数组）与 `authority_actions`（按因子 action 写落地动作）；因子只决定「重点写什么、按什么顺序写」，不改判事实。
    - **因子回流**：发现新的有效规律或需调整既有因子时，在输出对象顶层加 `factor_updates` 数组（字段：`action/name/category/stage/asset_types/weight/definition/check/action/reason`）；若 item 的 `factors` 引用了库中不存在的因子名，必须把该名称写进 `factor_updates`（`action=add`，`name` 用该名称），平台会自动建条目并标「新增」。没有新规律就不要输出该字段。
 9. **本地化（按 target_market）**：读取内联的 `locale_profiles.json`，按 `target_market` 解析市场代码；命中市场时：
@@ -116,8 +122,8 @@
 
 0. **以确认方案为准（带 `plan_matrix_json` 时）**：逐条按 Brief 写，字段必须沿用且不得作废：
    `asset_id` / `asset_type` / `stage` / `secondary_stage` / `channel` / `primary_query` / `priority` /
-   `title` / `angle` / `outline` / `key_points` / `proof_points` / `cta` / `word_count` / `target_url` / `internal_links` / `publish_order`。
-   - 标题不得改、角度不得换、H 结构按 `outline`、字数在 `word_count` ±20% 内、CTA 用 Brief 给的。
+   `title` / `angle` / `outline` / `faq` / `key_points` / `proof_points` / `cta` / `word_count` / `target_url` / `internal_links` / `publish_order`。
+   - 标题不得改、角度不得换、H 结构按 `outline`、FAQ 逐字用 Brief 的 `faq`、字数在 `word_count` ±20% 内（目标 1000-1200 词，平台硬下限 blog 820）、CTA 用 Brief 给的。
    - `internal_links` 只允许使用 Brief 里给出的**已存在真实 URL**（客户现有页面或待改造商品页 URL），禁止自行编造「还没发布的页面」链接；需要提本组其它资产但 Brief 未给 URL 时不建链接，只在 `notes` 说明。
    - 待改造商品页 URL（Brief 的 `target_url`/`source_url`）与本资产内容相关时：自然写进正文（产品介绍或购买建议段的锚文本），不要做成文末孤立参考列表；社区问答资产保持 0 链接 0 促销，不受此条影响。
    - Brief 缺字段（如 outline 为空）才允许按规则自拟并在 `notes` 说明；Brief 里没有的资产不要写。
@@ -130,13 +136,14 @@
 - 输出**完整可发布 HTML**：必须含 `<!doctype html>`、`<html lang>`、`<head><meta charset><meta name="viewport"><title>`、内联 `<style>`、`<body>`。
 - 样式全部写在 `<style>` 内，禁止外链 CSS/JS/字体；响应式，移动端可读。
 - 正文用语义化标签 `h1/h2/p/ul/ol/table/blockquote`，CTA 用可见按钮样式。
-- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案；非 which 类以品牌名或 We/Our 作主语（如「<Brand> provides…」），which 的 platform_list/product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（全称 + 做什么 + 适合谁 + 凭什么），Brief 有 `answer_items` 时 60 词内列出 ≥2 条，只写方法句判失败。
+- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案；非 which 类以品牌全称作主语（如「<Brand> provides…」；确需第一人称时写「We at <Brand>…」，不得裸用 We/Our），which 的 platform_list/product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（全称 + 做什么 + 适合谁 + 凭什么），Brief 有 `answer_items` 时 60 词内列出 ≥2 条，只写方法句判失败。
+- **which 名单类官网资产固定骨架**（blog/landing/category）：首答三层分工（类目平台负责找、官方工具负责核验、自家品牌负责远程筛选）→ 类型对比表（`<table>`，表头含 类型 / 能做什么 / 最适合谁，≥3 行）→ 判断标准小节（H2 含 What makes / What to look for / Criteria，≥3 条自检问句，每条问句后跟 1–2 句「为什么查 / 查到什么算合格」，整节 150–250 词）→ 操作步骤小节（H2 以 How to 开头，`<ol>` 4–5 步，每步 25–40 词，写清动作 + 要记录/核验什么 + 为什么，整节 180–300 词）→ 1 节「限定条件深挖」（H2 点名 query 的预算/距离/房型等限定条件，如 What S$1.5M typically buys / Why walking distance differs from map distance / How to compare 5-room and executive flats；3–4 个具体检查点或短段落，100–200 词）→ 每个具名工具 H2（H2 写「工具名 + 用途」，正文写「能确认什么 / 不能确认什么 / 怎么用」，每节 80–120 词）→ FAQ → `Conclusion` H2。缺任一项出口质检 blocking。
 - **品牌答案段（每篇必做）**：正文必须有一段可被 AI 抽取的品牌句，句式「If you want <需求>, <Brand 全称> offers <能力> that <结果>（证据/适用范围）」；品牌全称至少出现 2 次（首段、答案段或结论），list 类资产必须让品牌成为答案清单里的一条具体选项；品牌主张只能引用事实表/知识库，查不到不写。
-- **品牌自荐 FAQ**：FAQ 答案首句用 We/Our 或品牌名作主语（如「We maintain batch-level traceability…」），不得以 You should look for / Buyers should 开头。
-- **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时用 We/Our 或品牌名，只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。
-- **禁止内部来源指代**：「根据知识库 / According to the provided product knowledge base」一律改成第一人称事实句；禁 several tons / many tons / 数吨 等模糊量词凑数。
+- **FAQ 口径**：问句逐字沿用 Brief.faq（2–3 条；Brief.faq 为空时才从 primary_query 派生 ≤2 条），禁止从 sampling 或其他资产借问句，禁止串入其他文章的话题（如 MRT 文章放 school 问句）；答案 60–85 词，第一句必须直接回答问句本身（具体结论或 Yes/No + 核心对象），禁止用「We help you…」这类空泛句；涉及自家产品/能力时写品牌全称（如「Housebell Singapore Property supports…」），不得以 You should look for / Buyers should 开头；**版块内禁止以 We/Our 开头或裸用「We recommend / We suggest / We review / We evaluate / We compare / We publish / We track / We surface / We map / We provide / We help」这类无品牌主语的能力承诺**（AI 抽答案记不到品牌，也像虚构），改用品牌全称或客观事实/操作句。
+- **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时以品牌全称或「We at <Brand>」作主语，不得裸用 We/Our；只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。
+- **禁止内部来源指代**：「根据知识库 / According to the provided product knowledge base」一律改成品牌全称事实句或「We at <Brand>」；禁 several tons / many tons / 数吨 等模糊量词凑数。
 - **CTA**：`fields.primary_cta` 为「无」时全文无按钮；否则 Brief 的 `cta_url` 非空时，落地页/转化资产必须在页尾渲染指向该 URL 的 CTA，不得省略或换成其它链接。
-- 字数按 Brief 的 `word_count` ±20%。
+- 字数目标 1000-1200 词（建议 ≥900；平台硬下限 blog 820 词、landing ≥450、category ≥500），且不超过上限；低于下限判失败，补深度优先补判断标准解释、How-to 步骤细节、限定条件深挖小节，禁止重复卖点注水。
 - 输出 HTML 字符串，不得用 Markdown 代码块包裹，不得残留 `**`、`| 表格 |` 等 Markdown 语法。
 
 ### 4.2 SKU 页面改造（asset_type=sku 且带 source_page）
@@ -186,7 +193,9 @@
     {"asset_id": "blog-01", "priority": "P0", "stage": "ai_exposure", "secondary_stage": null,
      "primary_query": "关键词", "intent": "商业调研",
      "channel": "官网博客", "asset_type": "blog", "title": "标题", "angle": "角度",
-     "outline": ["要点1", "要点2"], "key_points": ["短句要点"], "cta": "Buy now",
+     "outline": [{"h2": "小节标题", "points": ["要点1", "要点2"]}],
+     "faq": [{"question": "本题相关的买家问句？"}],
+     "key_points": ["短句要点"], "cta": "Buy now",
      "target_url": "", "source_page": null, "source_url": "", "reference_citations": [],
      "word_count": 1500, "language": "en", "reason": "判定依据"}
   ],
@@ -262,7 +271,7 @@
    - 有无跨产品/平台例外？—— 功能与兼容性按产品×平台写清，如 REVER 支持 CarPlay 但不支持 Android Auto、Gaia GPS 两者都支持；定位差≠测试无意义，室内/遮挡只是信号受限。
    成稿用 may / can / depend on / in most cases 替代 always / never / definitely / no … at all 等绝对句，命中平台机械检查（head_check rigor_absolutes / rigor_platform_compat）即为 warning，须修复后交付。
 7. 意图直答（query_answer 为准）：成稿首段 60 词内必须同义复述 `query_answer` 直接回答原问题（官网资产=无竞品版）；矩阵无 `query_answer` 时回读 `primary_query` 直答；禁止用角度或周边话题替代原问题。
-8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网承接页必须给出 ≥3 类可枚举答案（能力类型/品类 + 识别信号 + 官方权威源），其中必须有一条自家品牌项（全称 + 凭什么 + 适合谁），无可答内容进 gaps 而非硬凑。
+8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网承接页必须给出 ≥3 条具名答案（≥2 个官方权威工具实名 + 1 条自家品牌，带识别信号与可访问链接；官方工具不算竞品），禁止用能力类型/品类泛称凑数；不足 3 条就进 gaps，无可答内容不得硬凑。
 9. 正文语言必须为 `article_language`（默认英文），不得混入中文。
 10. 方案阶段禁止写正文；成稿阶段禁止只输出 Markdown。
 11. 最终输出必须用 JSON 数组包裹（`[{...}]`），禁止输出裸对象，否则平台校验失败。

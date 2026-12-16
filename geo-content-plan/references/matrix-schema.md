@@ -41,6 +41,9 @@
         {"h2": "Start with viewing distance and pixel pitch", "points": ["..."]},
         {"h2": "Match brightness to ambient light", "points": ["..."]}
       ],
+      "faq": [
+        {"question": "How do I compare pixel pitch for an outdoor LED display?"}
+      ],
       "key_points": ["...", "..."],
       "proof_points": ["IP65 rating from product KB", "待核验：亮度实测数据"],
       "cta": "Download the specification checklist",
@@ -70,7 +73,7 @@
 - `intent` 只能取：informational / commercial / transactional / navigational / support / community / news / local
 - `question_type` / `core_object` / `constraints` / `answer_form` / `query_answer`：意图结构解析（步骤 2.1）必填；`core_object` 必须直接来自 `primary_query` 的宾语；`constraints` 只作筛选维度不得作主题；`query_answer` 是成稿首段直答与质检意图关的基准（官网资产=无竞品版）
 - `which_subtype`：question_type=which 时必填，取 platform_list / product_list / taxonomy / criteria / comparison；其余 question_type 省略。判定与骨架见 [intent-map.md](intent-map.md)
-- `answer_items`：which 的 platform_list / product_list 必填，3–5 条字符串，每条「答案项 — 识别信号或依据」；官网资产只能用能力类型/品类/自有产品线，禁止竞品品牌名；`query_answer` 必须复述其中 ≥3 项，禁止只写方法句
+- `answer_items`：which 的 platform_list/product_list 必填 3–5 条「答案项 — 识别信号」；官网=1 条类目项（Property portals and listing apps）+ ≥2 条官方实名 + 自有品牌，禁竞品；`query_answer` 复述 ≥3 项
 - `answer_form` 与 `which_subtype` 对应：platform_list/product_list→list；taxonomy→definition；criteria→spec；comparison→compare；which 类标题不得以 How to / What to / Why 开头
 - 竞品口径：官网资产（blog/landing/category/sku/faq）禁止任何竞品信息（品牌名/平台名/竞品对比/“其他平台”推荐）；目录型 query（which websites/apps/where can I…）的完整答案只落 `thirdparty_pr` / `thirdparty_review` / `qna`
 - `stage` 只能取：ai_exposure / pdp / conversion（转化路径三层：AI曝光 / 对比决策 / 转化层）；`secondary_stage` 同三值之一或省略（null 时省略），不得等于 `stage`
@@ -81,6 +84,8 @@
 - `asset_id` 正则：`^(blog|landing|sku|category|pr|review|qna|social|ecom|faq)-\d{2}$`
 - `outline` 至少 3 项（sku/faq 可 2 项）；每项必须有 `h2` 与 `points`（≥1）
 - `word_count`：blog 700-1500；landing 300-700；sku 150-400；category 600-1000；faq 300-600；qna 150-350；pr 400-700；social ≤150；ecommerce 200-500
+- `faq`：blog/landing/category 必填，2-3 条 `{"question":"..."}`（≤14 词、带问号），必须围绕本篇 `primary_query`/constraints，禁止复制其他资产 query 或放公司收费问句；成稿逐字沿用。
+- 官网 `platform_list` 的 `outline` 骨架：直答 → Types 对比表 → What makes 判断标准 → How to 步骤 → 1 节限定条件深挖（预算/距离/房型）→ 每个具名工具一节 → FAQ → Conclusion。
 - `confidence` 0-1；`<0.70` 时 `needs_review` 必须为 true
 - `secondary_queries`：禁止输出。一条 query 只对应一个资产，平台不再把多条 query 合并进同一篇；`cluster` 仅作主题标签，不限制同组资产数量
 - `summary` 必须与 items/gaps 实际统计一致
