@@ -19,6 +19,9 @@
 - `customer_proof`（客户名、案例、证言）必须有客户授权的书面依据。
 - `price` 一律注明币种、市场与抓取日期；价格易变，`valid_until` 不超过 30 天。
 - `review_stat` 注明平台与日期；schema 中使用的评分必须与页面真实展示一致。
+- **平台预建账本优先**：任务输入带 `evidence_ledger_json` 时，以其中 claims 为唯一初始账本并原样沿用 `claim_id`；不得因缺证书扫描件/官网快照重新判 blocked，补充 claim 时沿用同一编号体系。
+- **知识库认证/检测 claim**：客户知识库 `kb` 属 A 级来源，认证、检测、产能等有原文摘录即可标 `verified` + `approved_for_publication=true`；缺证书编号、有效期、审核范围等细节时保留 claim 可发布，并把缺口写入 `pending_confirmations`，不得因此阻断整批文章。
+- **site_inventory 边界**：只用于站内存量去重、内链与 URL 复用，不是产品事实/认证 claim 的必备来源。
 
 ## 二、状态
 

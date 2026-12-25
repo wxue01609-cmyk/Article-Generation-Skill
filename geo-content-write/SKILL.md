@@ -14,6 +14,7 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
 - `selected_stages`（可选）：只跑指定层，缺省三层全跑；用于「改一层只重跑一层」
 - `package.json` 的 `fields`：article_language / target_market / primary_cta / company_name / industry
 - `attachments/ent`、`attachments/prod` 知识库；`fields.ent_kb_text` / `prod_kb_text` 补充文本
+- `evidence_ledger_json`（成稿阶段平台预建账本）：直接消费其中 `verified` + `approved_for_publication=true` 的 claim，`claim_id` 原样沿用；不得因缺证书扫描件/官网快照重判未建账本。
 - 若存在 `site_inventory`：已知 URL 只能用于 internal_links，禁止伪造站点结构
 - `source/`：用户提供的待改造页面（`index.json` + `page-NN/page.html` / `page.txt` / `meta.json`），仅带 `source_page` 的 sku 资产使用
 - 矩阵 item 的 `reference_citations`：AI 实际引用的同层页面摘要（结构/证据参考，禁止照抄原文句子；官网资产不由此引入竞品品牌名）
@@ -45,10 +46,10 @@ description: 海外内容建设第二阶段（成稿）。读取 plan/content_ma
    - `whitelist`（白名单词）命中时不算 wrong 词误报；备注方括号里的中文含义（如【共管公寓】）出现却没用白名单词时，改用 `whitelist` 里的说法；
    - 本地化只改说法、单位、案例与本地引用，产品事实、参数、价格、证据规则不变。
 
-4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照；**brief 不是事实源**。正文每个具体数字/参数/价格必须能在事实表里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。 **正文禁止出现「根据知识库 / According to the provided product knowledge base / the provided knowledge base」等内部来源指代**，一律改写为带品牌全称的事实句或第一人称品牌句（Housebell Singapore Property… / We at <Brand>…，同句必须出现品牌名）；禁止用 several tons / many tons / 数吨 / 大量 等模糊量词代替可核实数字，没有具体数值就写定性表述并列入待确认清单。品牌产品主张（<Brand> provides/offers/sells/has 或 We at <Brand> + 产品/工具）必须能在事实表、客户资料或账本中找到对应产品名称与入口；找不到一律改为类别定义或删除，禁止声称提供不存在的产品。
+4. 事实铁律：只能来自 `facts/<brand>-<model>.json` 事实表、`attachments/` 客户资料、`source/` 抓取快照、`evidence_ledger_json` / `evidence/ledger.json`；**brief 不是事实源**。客户知识库/附件原文属于 A 级来源，可直接支撑认证、检测、产能等 claim，但正文企业级断言必须用 `data-evidence="c-xxx"` 绑定账本中 `verified` + `approved_for_publication=true` 的 claim；缺证书编号/有效期等细节写进 `pending_confirmations`，不阻断整批。正文每个具体数字/参数/价格必须能在事实表或账本里找到同型号同单位条目，并用 `data-fact="<fact_id>"` 或 `data-evidence="c-xxx"` 标注；对不上的一律不写（改定性或省略）；平台成稿后做代码级数字比对，不通过判失败。**正文不得出现「待核验 / pending verification / 来源备注」等审核语（只允许在 Brief 或 `checks` 备注出现）**；SKU 改造资产按 [references/source-rewrite.md](references/source-rewrite.md) 的发布规则处理，查不到同样省略；禁止编造参数、价格、案例、客户。 **正文禁止出现「根据知识库 / According to the provided product knowledge base / the provided knowledge base」等内部来源指代**，一律改写为带品牌全称的事实句或第一人称品牌句（Housebell Singapore Property… / We at <Brand>…，同句必须出现品牌名）；禁止用 several tons / many tons / 数吨 / 大量 等模糊量词代替可核实数字，没有具体数值就写定性表述并列入待确认清单。品牌产品主张（<Brand> provides/offers/sells/has 或 We at <Brand> + 产品/工具）必须能在事实表、客户资料或账本中找到对应产品名称与入口；找不到一律改为类别定义或删除，禁止声称提供不存在的产品。
 4.5 **定性断言同样受事实约束**：USB/Type-C 供电、硬接线、内置电池、投屏/CarPlay、吸盘/后视镜/背胶支架、内置 GPS、四路/三路/双录 —— 事实表对应字段（`power` / `mount` / `gps` / `carplay` / `cameras`）没有该取值时不得写；否定表述（`does not support …` / 不支持）不算违规。
 4.6 **表述严谨性（谁说的？什么条件下成立？是否只有一种表现？有无平台例外？）**：不替读者断言需求；承诺前写明前提；用 may/can/depend on 替代 always/never/definitely 绝对句；平台兼容性写清例外。细则见 agent.md「硬性禁令」。
-4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版）；which 的 platform_list / product_list 必须同时列出 `answer_items` 中 ≥2 条（建议 3–5 条全部），只写方法句判失败；无 query_answer / answer_items 时回读 `primary_query` 直接回答。官网资产零竞品（含竞品平台名/“其他平台 / 主流平台”表述），平台机械拦截。细则见 agent.md。
+4.7 **首段直答**：首段 60 词内同义复述 `query_answer`（官网=无竞品版）；which 的 platform_list / product_list 必须同时列出 `answer_items` 中 ≥2 条（建议 3–5 条全部逐条原样点名，交付前逐条核对专名不得改写或省略），只写方法句判失败；无 query_answer / answer_items 时回读 `primary_query` 直接回答。英文稿品牌名优先使用 `brand_name`（缺省用 Brief.brand_name），不得照抄 `company_name` 的中文工商名或中英括注。官网资产零竞品（含竞品平台名/“其他平台 / 主流平台”表述），平台机械拦截。细则见 agent.md。
 4.8 **来源与交付**：企业断言须 data-evidence 指向账本；操作写清型号+界面+来源；核实句给链接/步骤/判据；标题承诺须正文交付；禁顾问口吻；版本写清型号年份。细则见 agent.md。
 4.9 **FAQ 与字数硬约束**：FAQ 问句只能来自本篇 query / outline 同话题（cost/price、lease、floor plan/layout、eligibility、agent、transaction 等），禁止把同组其它文章的问句串进来；FAQ 与首段禁止任何裸用「We/Our」的表述（We recommend / We review / We evaluate / We compare / We price / We publish / We provide 等），改用品牌全称或客观事实句；FAQ 答案 60-85 词，首句直接回答；成稿字数目标 1000-1200 词，不得低于平台硬下限（blog 820、landing 450、category 500；若 Brief.word_count 更低则以 Brief 为准），低于判失败，补深度小节而不是重复卖点。
    - 型号核心字段命中 < 5 项时（事实表 `param_capable=false`），本篇只写定性描述，不写任何具体参数。

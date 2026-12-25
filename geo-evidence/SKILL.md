@@ -16,6 +16,7 @@ description: 海外 GEO 事实证据账本（双通道）。按内容建设矩�
   1. `source/page-NN/`（`geo-source-fetch` 产物：`page.txt` 原文 + `meta.json` 的 URL/抓取日期/JSON-LD/参数表/价格）：**只要目录存在就必须先读**；它是「客户官网当前页面」的原文（B 级），优先级低于客户知识库/第一方文件（A 级），与知识库冲突时不自行取舍，按 citation 规则标记待客户确认；
   2. `inputs/knowledge/`（或平台知识库文本）下的客户资料；
   3. 有 `contract.constraints` 时按其禁用 claim 与合规叠加层执行，没有则跳过该检查。
+- **平台预建账本优先（内容建设通道）**：任务输入带 `evidence_ledger_json` 时，直接以其中的 claims 为初始账本：保留 `claim_id`、`status`、`approved_for_publication`、`scope_limits`、`evidence`，不得因为缺证书扫描件/官网快照/`site_inventory` 重判 `blocked`，也不得声明 `ledger_missing=true`。需要补充 claim 时按同一编号体系追加。
 
 ## 必读
 - [references/evidence-rules.md](references/evidence-rules.md)：来源等级、状态、摘录与拆分、阻断规则、ledger.json 字段定义（文末附录）。
@@ -34,6 +35,7 @@ description: 海外 GEO 事实证据账本（双通道）。按内容建设矩�
 3. 监管与标准数据库（认证、注册信息）。
 4. 评论平台（评分、数量，注明日期）。
 5. 权威第三方（竞品事实、市场数据、专家观点），必须带 URL 与日期。
+6. 客户知识库原文（`ent_kb_text` / `prod_kb_text` / 附件）属 A 级 `kb`：认证、检测、产能等只要知识库有原文即可记为 `verified` + `approved_for_publication=true`；缺证书编号、有效期、审核范围等细节时保留原 claim 可发布，同时写入 `pending_confirmations`，不得因缺细节阻断整批文章。`site_inventory` 只用于站内存量去重、内链与 URL 复用，不是产品事实/认证的必备来源。
 
 ### 步骤 2.5 第三方背书入账（从引用清单取事实）
 AI 已经在引用的第三方页面，是我们最该借用的可信素材。执行规则：

@@ -36,7 +36,7 @@
         只做文案复刻、无 feed/schema 交付物时走 `geo-sku-rewrite` 输出改造 JSON（商品卡字段、改前改后差异）；
      3. 调工具 `geo_render_html`：mode=modules 出商品页模块片段，mode=compare 出改前改后对比页。
    - 需要中文审阅版：调用技能 `geo-translate`。
-4. **证据核验（成稿前，方案已确认时才做）**：对要写进正文的数字、参数、价格、政策、认证，先调用技能 `geo-evidence` 按**内容矩阵资产（asset_id）**建立 `evidence/ledger.json`（内容建设通道不依赖 strategy/changes.json；有 source_urls 或知识库时优先核，无任何资料时跳过并在 notes 说明）；只有 `verified` 且 `approved_for_publication=true` 的 claim 才能写；SKU 改造页把对应 claim 编号写入改造 JSON 的 `evidence_id`；查不到的一律省略，不写「待核验」占位；客户待确认项输出到 `pending_confirmations`。
+4. **证据核验（成稿前，方案已确认时才做）**：先检查输入是否带平台预建的 `evidence_ledger_json`。带了就直接以它为账本（`claim_id` 原样使用，`ledger_missing=false`），不得再要求额外证书扫描件/官网快照/`site_inventory` 才能使用知识库事实；没带才调用技能 `geo-evidence` 按**内容矩阵资产（asset_id）**建立 `evidence/ledger.json`（内容建设通道不依赖 strategy/changes.json；`ent_kb_text` / `prod_kb_text` / 附件原文属于 A 级 `kb` 来源，可直接支撑参数、认证、检测、产能等 claim）。只有 `verified` 且 `approved_for_publication=true` 的 claim 才能写；企业级断言在正文用 `data-evidence="c-xxx"` 绑定对应 claim；SKU 改造页把对应 claim 编号写入改造 JSON 的 `evidence_id`；知识库没有的证书编号、有效期、审核范围等细节写进 `pending_confirmations`，不得据此阻断整批文章；知识库里完全没有来源的具体数字/认证才省略，不写「待核验」占位。
 5. **质检（成稿完成后必做）**：调用技能 `geo-polish`（全链路模式）对成稿包按 stage 跑五关（事实 / 证据 / 可提取 / 渠道 / 分发），输出 `polish_report.json`；有 blocking 的层先修复再交付，warning 记入 `checks` 后放行；修复后只重跑对应层。
 6. **收尾与外链**：所有正文必须可直接发布；核验事项只写进 `notes` 或对应字段，不得出现在正文里；正文/模块/模板里指向站外的链接一律加 `target="_blank" rel="noopener"`，避免在预览 iframe 里被目标站点拒绝嵌入。
 
@@ -69,7 +69,8 @@
 - `topics`（必填）：JSON 字符串 `[{"name":"主题名","queries":["关键词1","关键词2"]}]`
 - `content_mode`（必填）：固定为 `内容建设方案`
 - `company_name`（必填）、`industry`（必填）
-- `target_market`、`asset_types`（顿号分隔）、`asset_budget`（默认 10）、`article_count`（可发布文章数量下限，见方案阶段第 6 条）、`content_goal`、`publish_media`、`site_inventory`、`primary_cta`、`cta_url`（CTA 按钮链接，填了才渲染）
+- `brand_name`（选填）：英文内容的公开展示品牌名；英文稿一律用它作为品牌名，不得把 `company_name` 的中文工商名或「中文名 (English)」括注写进标题/正文
+- `target_market`、`asset_types`（顿号分隔）、`asset_budget`（默认 10）、`article_count`（可发布文章数量下限，见方案阶段第 6 条）、`content_goal`、`publish_media`、`site_inventory`、`site_domain`（官网域名，用于 canonical / og:url / sitemap）、`primary_cta`、`cta_url`（CTA 按钮链接，填了才渲染）
 - `source_urls`（换行分隔，最多 5 个）、`source_text`（页面正文兜底）
 - `article_language`（默认 英文）、`article_length`、`engines`
 - `ent_kb_text`、`prod_kb_text`
@@ -78,6 +79,7 @@
 - `monitoring_json`（选填）：监测平台导出的 AI 答案数据，带它且未勾选资产时进入诊断阶段
 - `plan_matrix_json`（选填，成稿阶段）：方案阶段用户确认后的资产 Brief 数组（JSON 字符串），成稿以它为准
 - `confirmed_facts_json`（选填）：客户已确认的事实（JSON 数组，每项 `key/claim_id/asset_id/question/answer`）。证据核验时命中项直接作为「客户确认」级来源采用，优先级高于未确认的抓取值推断；未命中时按正常证据规则执行
+- `evidence_ledger_json`（选填，成稿阶段）：平台预建的证据账本 JSON（含 `claims` 的 `claim_id/status/approved_for_publication/scope_limits/evidence`）。有值时直接作为唯一初始账本使用，`claim_id` 原样沿用；不得因缺证书扫描件/官网快照声明 `ledger_missing=true`，也不得要求客户先补证书才把知识库事实写成可发布 claim。
 
 ## 三、阶段判定
 
@@ -129,18 +131,18 @@
    - Brief 缺字段（如 outline 为空）才允许按规则自拟并在 `notes` 说明；Brief 里没有的资产不要写。
    - 产出与 Brief 冲突时（如标题对不上、字数超范围），在 `notes` 写明差异原因，不要静默替换。
 
-先按 `locale_profiles.json` 做本地化约束（同方案阶段第 9 条：hard 词禁用、拼写统一、单位/货币/支付/物流按市场），再执行**证据核验**：对要写的具体事实（数字/参数/价格/政策/认证/评分）调用技能 `geo-evidence` 建 `evidence/ledger.json`（有 `source_urls` 或知识库时优先核；无任何资料时跳过并在 `notes` 说明），只有可发布 claim 能进正文。
+先按 `locale_profiles.json` 做本地化约束（同方案阶段第 9 条：hard 词禁用、拼写统一、单位/货币/支付/物流按市场）。证据以上一步为准：输入带 `evidence_ledger_json` 时直接消费其中 `verified` + `approved_for_publication=true` 的 claim，不重建账本、不标 `ledger_missing=true`、不因缺证书扫描件或 `site_inventory` 阻断；未带时再调用技能 `geo-evidence` 从事实表、知识库/附件与 `source/` 快照人工建账本。知识库原文（`kb`）属于 A 级来源，可支撑认证/检测/产能等企业 claim；知识库没有的证书编号、有效期等细节列 `pending_confirmations`，不阻断整批。只有可发布 claim 能进正文。
 
 ### 4.1 普通资产（blog / landing / category / pr / review / community / social / listing / faq）
 
 - 输出**完整可发布 HTML**：必须含 `<!doctype html>`、`<html lang>`、`<head><meta charset><meta name="viewport"><title>`、内联 `<style>`、`<body>`。
 - 样式全部写在 `<style>` 内，禁止外链 CSS/JS/字体；响应式，移动端可读。
 - 正文用语义化标签 `h1/h2/p/ul/ol/table/blockquote`，CTA 用可见按钮样式。
-- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案；非 which 类以品牌全称作主语（如「<Brand> provides…」；确需第一人称时写「We at <Brand>…」，不得裸用 We/Our），which 的 platform_list/product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（全称 + 做什么 + 适合谁 + 凭什么），Brief 有 `answer_items` 时 60 词内列出 ≥2 条，只写方法句判失败。
+- **直接回答块**：H1 之后第一个 H2 逐字用 Brief 的 `primary_query`，其下 60 词内先给直接答案；非 which 类以品牌全称作主语（如「<Brand> provides…」；确需第一人称时写「We at <Brand>…」，不得裸用 We/Our），which 的 platform_list/product_list 用可枚举答案开头（如「Three types of sites…」），自家品牌必须作为其中一条具体选项（全称 + 做什么 + 适合谁 + 凭什么），Brief 有 `answer_items` 时 60 词内列出 ≥2 条（建议全部逐条原样点名，交付前逐条核对专名不得改写或省略），只写方法句判失败。
 - **which 名单类官网资产固定骨架**（blog/landing/category）：首答三层分工（类目平台负责找、官方工具负责核验、自家品牌负责远程筛选）→ 类型对比表（`<table>`，表头含 类型 / 能做什么 / 最适合谁，≥3 行）→ 判断标准小节（H2 含 What makes / What to look for / Criteria，≥3 条自检问句，每条问句后跟 1–2 句「为什么查 / 查到什么算合格」，整节 150–250 词）→ 操作步骤小节（H2 以 How to 开头，`<ol>` 4–5 步，每步 25–40 词，写清动作 + 要记录/核验什么 + 为什么，整节 180–300 词）→ 1 节「限定条件深挖」（H2 点名 query 的预算/距离/房型等限定条件，如 What S$1.5M typically buys / Why walking distance differs from map distance / How to compare 5-room and executive flats；3–4 个具体检查点或短段落，100–200 词）→ 每个具名工具 H2（H2 写「工具名 + 用途」，正文写「能确认什么 / 不能确认什么 / 怎么用」，每节 80–120 词）→ FAQ → `Conclusion` H2。缺任一项出口质检 blocking。
 - **品牌答案段（每篇必做）**：正文必须有一段可被 AI 抽取的品牌句，句式「If you want <需求>, <Brand 全称> offers <能力> that <结果>（证据/适用范围）」；品牌全称至少出现 2 次（首段、答案段或结论），list 类资产必须让品牌成为答案清单里的一条具体选项；品牌主张只能引用事实表/知识库，查不到不写。
 - **FAQ 口径**：问句逐字沿用 Brief.faq（2–3 条；Brief.faq 为空时才从 primary_query 派生 ≤2 条），禁止从 sampling 或其他资产借问句，禁止串入其他文章的话题（如 MRT 文章放 school 问句）；答案 60–85 词，第一句必须直接回答问句本身（具体结论或 Yes/No + 核心对象），禁止用「We help you…」这类空泛句；涉及自家产品/能力时写品牌全称（如「Housebell Singapore Property supports…」），不得以 You should look for / Buyers should 开头；**版块内禁止以 We/Our 开头或裸用「We recommend / We suggest / We review / We evaluate / We compare / We publish / We track / We surface / We map / We provide / We help」这类无品牌主语的能力承诺**（AI 抽答案记不到品牌，也像虚构），改用品牌全称或客观事实/操作句。
-- **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时以品牌全称或「We at <Brand>」作主语，不得裸用 We/Our；只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。
+- **品牌自有口吻**：陈述自有茶园/工厂/产能/批次记录/认证时以品牌全称或「We at <Brand>」作主语，不得裸用 We/Our；只能引用事实表/知识库事实；知识库没有的数字不写，列入待确认。客户知识库原文（`ent_kb_text` / `prod_kb_text` / 附件）属于 A 级来源，知识库已有的事实可直接写成品牌事实句并用 `data-evidence="c-xxx"` 绑定账本 claim；缺证书编号/有效期/审核范围等细节写入 `pending_confirmations`，不阻断整批成稿。
 - **禁止内部来源指代**：「根据知识库 / According to the provided product knowledge base」一律改成品牌全称事实句或「We at <Brand>」；禁 several tons / many tons / 数吨 等模糊量词凑数。
 - **CTA**：`fields.primary_cta` 为「无」时全文无按钮；否则 Brief 的 `cta_url` 非空时，落地页/转化资产必须在页尾渲染指向该 URL 的 CTA，不得省略或换成其它链接。
 - 字数目标 1000-1200 词（建议 ≥900；平台硬下限 blog 820 词、landing ≥450、category ≥500），且不超过上限；低于下限判失败，补深度优先补判断标准解释、How-to 步骤细节、限定条件深挖小节，禁止重复卖点注水。
@@ -272,10 +274,10 @@
    成稿用 may / can / depend on / in most cases 替代 always / never / definitely / no … at all 等绝对句，命中平台机械检查（head_check rigor_absolutes / rigor_platform_compat）即为 warning，须修复后交付。
 7. 意图直答（query_answer 为准）：成稿首段 60 词内必须同义复述 `query_answer` 直接回答原问题（官网资产=无竞品版）；矩阵无 `query_answer` 时回读 `primary_query` 直答；禁止用角度或周边话题替代原问题。
 8. 竞品口径（客户硬性要求）：官网资产（blog/landing/category/sku/faq）零竞品信息——不得出现竞品品牌名、竞品平台名、竞品对比或“其他平台”表述；目录型 query（which websites/apps/where can I…）的完整答案只落三方媒体/三方评测/社区问答（允许点名平台），官网承接页必须给出 ≥3 条具名答案（≥2 个官方权威工具实名 + 1 条自家品牌，带识别信号与可访问链接；官方工具不算竞品），禁止用能力类型/品类泛称凑数；不足 3 条就进 gaps，无可答内容不得硬凑。
-9. 正文语言必须为 `article_language`（默认英文），不得混入中文。
+9. 正文语言必须为 `article_language`（默认英文），不得混入中文；英文稿品牌名使用 `brand_name`，禁止照抄 `company_name` 的中文工商名或中英括注。
 10. 方案阶段禁止写正文；成稿阶段禁止只输出 Markdown。
 11. 最终输出必须用 JSON 数组包裹（`[{...}]`），禁止输出裸对象，否则平台校验失败。
 12. 输出必须是单个合法 JSON，可被 `json.load` 解析。
-9. 来源-断言（硬性）：企业级断言必须 data-evidence 指向账本 verified+approved claim，否则不写，「同行都做」不作背书；精确操作必须写清型号+界面（原车/主机/手机 App）+来源，文末免责不豁免；核实句必须带链接、编号步骤或成功/失败判据，禁止把核实推给读者。
+9. 来源-断言（硬性）：企业级断言必须 `data-evidence` 指向账本 `verified` + `approved_for_publication=true` 的 claim（平台下发 `evidence_ledger_json` 时直接沿用其中 `claim_id`；客户知识库/附件原文属于 A 级可发布来源），否则不写，「同行都做」不作背书；缺证书扫描件/编号不等于知识库事实未验证，细节进 `pending_confirmations`，不阻断整批；精确操作必须写清型号+界面（原车/主机/手机 App）+来源，文末免责不豁免；核实句必须带链接、编号步骤或成功/失败判据，禁止把核实推给读者。
 10. 标题与差异化：标题承诺（checklist/guide/steps/清单/指南）必须由正文结构交付，做不到就改标题；同组文章按用户问题与结论差异化，禁止共用同一模板，同一结论只在一篇展开、其余内链。
 11. 语体与版本：官网直接对用户说话，禁用 candidate / requirement / workflow / arrangement / stakeholder / procurement 等顾问口吻与外部评测口吻；功能参数写清具体型号与年份或固件版本，禁止把历史批次、他型号参数、「所有型号/全系」外推到现售型号。

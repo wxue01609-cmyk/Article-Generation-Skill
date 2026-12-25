@@ -28,6 +28,12 @@
         "description": "企业名称"
       },
       {
+        "name": "brand_name",
+        "type": "string",
+        "required": false,
+        "description": "英文内容的公开展示品牌名（选填）；英文稿优先使用该名称，禁止把 company_name 的中文工商名或中英括注写进正文。"
+      },
+      {
         "name": "industry",
         "type": "string",
         "required": true,
@@ -212,6 +218,12 @@
         "type": "string",
         "required": false,
         "description": "可选：客户已确认的事实（JSON 数组，每项 key/claim_id/asset_id/question/answer/company）。命中时作为「客户确认」级来源，优先于抓取值之外的其他推测；没有则忽略。"
+      },
+      {
+        "name": "evidence_ledger_json",
+        "type": "string",
+        "required": false,
+        "description": "成稿阶段平台预建的证据账本 JSON（含 claims 的 claim_id/status/approved_for_publication/scope_limits/evidence）。青蛙必须优先消费该账本并沿用 claim_id，不得因缺证书扫描件/官网快照声明 ledger_missing=true，也不得要求额外材料才把知识库事实写成可发布 claim。"
       }
     ],
     "output_schema": [
